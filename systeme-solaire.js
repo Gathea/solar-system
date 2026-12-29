@@ -827,7 +827,16 @@ function computeMoonOffset3D(a, days) {
     };
 }
 
-function drawMoonBody(ctx, mx, my, mr, lightAngleRad) {
+function computeMoonEclipseFactor(moonOffset, earthR, moonR, sunDirX, sunDirY, sunDirZ) {
+    const alongShadow = -(moonOffset.x * sunDirX + moonOffset.y * sunDirY + moonOffset.z * sunDirZ);
+    if (alongShadow <= 0) return 0;
+    const lenSq = moonOffset.x * moonOffset.x + moonOffset.y * moonOffset.y + moonOffset.z * moonOffset.z;
+    const perpDist = Math.sqrt(Math.max(0, lenSq - alongShadow * alongShadow));
+    if (perpDist >= earthR + moonR) return 0;
+    return Math.min(1, (earthR + moonR - perpDist) / (2 * moonR));
+}
+
+function drawMoonBody(ctx, mx, my, mr, lightAngleRad, eclipseFactor = 0) {
     ctx.save();
     ctx.beginPath();
     ctx.arc(mx, my, mr, 0, Math.PI * 2);
@@ -837,22 +846,32 @@ function drawMoonBody(ctx, mx, my, mr, lightAngleRad) {
     ctx.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
 
     // Ombre côté opposé au Soleil
+    ctx.save();
     ctx.translate(mx, my);
     ctx.rotate(lightAngleRad);
     ctx.fillStyle = 'rgba(2, 6, 23, 0.78)';
     ctx.fillRect(-mr - 1, -mr - 1, mr + 1, mr * 2 + 2);
     ctx.restore();
 
-    ctx.strokeStyle = 'rgba(226, 232, 240, 0.45)';
+    // Ombre portée de la Terre lors d'une éclipse de Lune
+    if (eclipseFactor > 0) {
+        ctx.fillStyle = `rgba(2, 6, 23, ${(0.84 * eclipseFactor).toFixed(3)})`;
+        ctx.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
+        ctx.fillStyle = `rgba(153, 27, 27, ${(0.36 * eclipseFactor).toFixed(3)})`;
+        ctx.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
+    }
+    ctx.restore();
+
+    ctx.strokeStyle = eclipseFactor > 0.5 ? 'rgba(252, 165, 165, 0.45)' : 'rgba(226, 232, 240, 0.45)';
     ctx.lineWidth = 0.8;
     ctx.beginPath();
     ctx.arc(mx, my, mr, 0, Math.PI * 2);
     ctx.stroke();
 
     ctx.font = '600 10px Inter, sans-serif';
-    ctx.fillStyle = '#e2e8f0';
+    ctx.fillStyle = eclipseFactor > 0.5 ? '#fca5a5' : '#e2e8f0';
     ctx.textAlign = 'center';
-    ctx.fillText('Lune', mx, my - mr - 5);
+    ctx.fillText(eclipseFactor > 0.5 ? 'Lune (éclipse)' : 'Lune', mx, my - mr - 5);
 }
 
 function drawEarthAnglesView(ctx, w, h) {
@@ -926,8 +945,9 @@ function drawEarthAnglesView(ctx, w, h) {
     ctx.setLineDash([]);
     ctx.restore();
 
+    const moonEclipseAngles = computeMoonEclipseFactor(moonPos, R, moonR, -1, 0, 0);
     if (moonPos.z < 0) {
-        drawMoonBody(ctx, cx + moonPos.x, cy - moonPos.y, moonR, Math.PI);
+        drawMoonBody(ctx, cx + moonPos.x, cy - moonPos.y, moonR, Math.PI, moonEclipseAngles);
     }
 
     // 2. Globe terrestre (base océanique, continents, parallèles et ombre nocturne)
@@ -1062,7 +1082,7 @@ function drawEarthAnglesView(ctx, w, h) {
     }
 
     if (moonPos.z >= 0) {
-        drawMoonBody(ctx, cx + moonPos.x, cy - moonPos.y, moonR, Math.PI);
+        drawMoonBody(ctx, cx + moonPos.x, cy - moonPos.y, moonR, Math.PI, moonEclipseAngles);
     }
 }
 
@@ -1374,7 +1394,15 @@ function drawEarthFocus() {
 
     const drawMoon = () => {
         const lightAngle = Math.atan2(cy - moonSy, cx - moonSx);
-        drawMoonBody(ctx, moonSx, moonSy, moonR, lightAngle);
+        const eclipseFactor = computeMoonEclipseFactor(
+            moonOffset,
+            earthR,
+            moonR,
+            -Math.sin(seasonAngle),
+            0,
+            -Math.cos(seasonAngle)
+        );
+        drawMoonBody(ctx, moonSx, moonSy, moonR, lightAngle, eclipseFactor);
     };
 
     const drawEarthSystem = () => {
