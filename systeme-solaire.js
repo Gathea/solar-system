@@ -492,6 +492,7 @@ function drawSolarSystem() {
         ctx.setLineDash([]);
 
         // Repères Périhélie & Aphélie pour l'astre sélectionné
+        let apsesToLabel = null;
         if (isSelected) {
             const periX = a - c;
             const aphX = -a - c;
@@ -503,9 +504,30 @@ function drawSolarSystem() {
             ctx.beginPath();
             ctx.arc(aphX, 0, 3, 0, Math.PI * 2);
             ctx.fill();
+            if (showLabels) {
+                apsesToLabel = { periX, aphX, omega };
+            }
         }
 
         ctx.restore();
+
+        if (apsesToLabel) {
+            const cosO = Math.cos(apsesToLabel.omega);
+            const sinO = Math.sin(apsesToLabel.omega);
+            const drawApseLabel = (localX, text, color, dirSign) => {
+                const sx = cx + localX * cosO;
+                const sy = cy + localX * sinO;
+                const ox = dirSign * cosO * 9;
+                const oy = dirSign * sinO * 9;
+                ctx.font = '500 9.5px Inter, sans-serif';
+                ctx.fillStyle = color;
+                ctx.textAlign = Math.abs(cosO) > 0.35 ? (dirSign * cosO > 0 ? 'left' : 'right') : 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, sx + ox, sy + oy);
+            };
+            drawApseLabel(apsesToLabel.periX, 'Périhélie', '#fb923c', 1);
+            drawApseLabel(apsesToLabel.aphX, 'Aphélie', '#60a5fa', -1);
+        }
     });
 
     // 2. Soleil au centre (foyer commun)
