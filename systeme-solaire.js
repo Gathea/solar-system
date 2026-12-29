@@ -648,6 +648,108 @@ function drawSolarSystem() {
 // =========================================================================
 // 5. RENDU VUE 2 : FOCUS TERRE (PSEUDO-3D, UNE SEULE TERRE EN ORBITE)
 // =========================================================================
+// Polylignes géographiques des continents (lat°, lon° — sans frontières de pays)
+const CONTINENT_POLYGONS = [
+    // Amérique du Nord & Centrale
+    [[65,-166],[70,-156],[69,-135],[70,-95],[62,-78],[58,-64],[47,-53],[44,-66],[41,-70],[35,-75],[25,-80],[29,-85],[29,-95],[20,-97],[21,-87],[15,-84],[9,-79],[8,-83],[14,-92],[20,-105],[32,-117],[40,-124],[49,-125],[58,-136],[60,-150],[55,-162]],
+    // Groenland
+    [[60,-44],[65,-40],[72,-22],[81,-18],[83,-35],[78,-68],[70,-54],[64,-52]],
+    // Amérique du Sud
+    [[11,-75],[10,-62],[5,-52],[0,-50],[-5,-35],[-15,-39],[-23,-42],[-34,-53],[-42,-65],[-54,-68],[-52,-74],[-40,-73],[-18,-71],[-5,-81],[5,-77]],
+    // Afrique
+    [[35,-6],[37,10],[32,15],[31,32],[22,37],[12,44],[11,51],[2,45],[-10,40],[-25,33],[-34,25],[-34,18],[-22,14],[-6,12],[4,9],[5,-4],[12,-17],[22,-17],[30,-10]],
+    // Madagascar
+    [[-12,49],[-16,50],[-25,47],[-25,44],[-17,44]],
+    // Eurasie (Europe + Asie)
+    [[36,-9],[43,-9],[44,-2],[48,-5],[51,2],[54,8],[58,5],[64,10],[71,26],[69,42],[72,70],[76,105],[72,140],[66,170],[60,164],[52,156],[54,140],[42,131],[35,129],[38,122],[31,122],[22,114],[20,106],[12,109],[9,105],[13,100],[2,103],[8,98],[16,96],[22,91],[16,81],[8,77],[22,69],[25,62],[26,56],[29,48],[13,43],[28,35],[36,36],[41,29],[38,24],[40,19],[45,14],[40,18],[44,9],[41,2],[36,-5]],
+    // Îles Britanniques
+    [[50,-5],[53,-3],[58,-5],[58,-2],[53,1],[51,1]],
+    // Japon
+    [[31,130],[35,136],[40,141],[44,145],[42,140],[35,140],[33,133]],
+    // Australie
+    [[-12,131],[-12,136],[-15,136],[-12,142],[-20,149],[-28,153],[-38,148],[-38,140],[-33,135],[-34,115],[-22,114],[-15,124]],
+    // Antarctique
+    [[-70,0],[-71,30],[-68,60],[-67,90],[-68,120],[-70,150],[-74,175],[-76,-150],[-73,-120],[-72,-90],[-65,-62],[-75,-45],[-72,-20]]
+];
+
+function drawGlobeContinents(ctx, cx, cy, R, nx, ny, nz, u1x, u1y, u1z, u2x, u2y, u2z, spinAngle, rotateFn) {
+    ctx.fillStyle = 'rgba(16, 185, 129, 0.58)';
+    ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)';
+    ctx.lineWidth = 0.8;
+
+    CONTINENT_POLYGONS.forEach(poly => {
+        const pts = poly.map(([latDeg, lonDeg]) => {
+            const latR = (latDeg * Math.PI) / 180;
+            const lon = (lonDeg * Math.PI) / 180 + spinAngle;
+            const cosL = Math.cos(latR), sinL = Math.sin(latR);
+            const cLon = Math.cos(lon), sLon = Math.sin(lon);
+            const wx = R * (cosL * (cLon * u1x + sLon * u2x) + sinL * nx);
+            const wy = R * (cosL * (cLon * u1y + sLon * u2y) + sinL * ny);
+            const wz = R * (cosL * (cLon * u1z + sLon * u2z) + sinL * nz);
+            return rotateFn(wx, wy, wz);
+        });
+
+        // Découpage sur l'hémisphère visible (z >= 0)
+        const clipped = [];
+        for (let i = 0; i < pts.length; i++) {
+            const a = pts[i];
+            const b = pts[(i + 1) % pts.length];
+            const aIn = a.z >= 0;
+            const bIn = b.z >= 0;
+            if (aIn) clipped.push({ x: a.x, y: a.y, rim: false });
+            if (aIn !== bIn) {
+                const t = a.z / (a.z - b.z);
+                const ix = a.x + (b.x - a.x) * t;
+                const iy = a.y + (b.y - a.y) * t;
+                const len = Math.hypot(ix, iy) || 1;
+                clipped.push({ x: (ix / len) * R, y: (iy / len) * R, rim: true });
+            }
+        }
+        if (clipped.length < 3) return;
+
+        ctx.beginPath();
+        for (let i = 0; i < clipped.length; i++) {
+            const p = clipped[i];
+            if (i === 0) {
+                ctx.moveTo(cx + p.x, cy - p.y);
+            } else {
+                const prev = clipped[i - 1];
+                if (prev.rim && p.rim) {
+                    const a1 = Math.atan2(prev.y, prev.x);
+                    let a2 = Math.atan2(p.y, p.x);
+                    let da = a2 - a1;
+                    while (da > Math.PI) da -= Math.PI * 2;
+                    while (da < -Math.PI) da += Math.PI * 2;
+                    const steps = 6;
+                    for (let s = 1; s <= steps; s++) {
+                        const ang = a1 + (da * s) / steps;
+                        ctx.lineTo(cx + Math.cos(ang) * R, cy - Math.sin(ang) * R);
+                    }
+                } else {
+                    ctx.lineTo(cx + p.x, cy - p.y);
+                }
+            }
+        }
+        const last = clipped[clipped.length - 1];
+        const first = clipped[0];
+        if (last.rim && first.rim) {
+            const a1 = Math.atan2(last.y, last.x);
+            let a2 = Math.atan2(first.y, first.x);
+            let da = a2 - a1;
+            while (da > Math.PI) da -= Math.PI * 2;
+            while (da < -Math.PI) da += Math.PI * 2;
+            const steps = 6;
+            for (let s = 1; s <= steps; s++) {
+                const ang = a1 + (da * s) / steps;
+                ctx.lineTo(cx + Math.cos(ang) * R, cy - Math.sin(ang) * R);
+            }
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+    });
+}
+
 function drawEarthAnglesView(ctx, w, h) {
     drawStarfield(ctx, w, h);
 
@@ -717,26 +819,8 @@ function drawEarthAnglesView(ctx, w, h) {
     ctx.translate(cx, cy);
     ctx.rotate(tiltView);
 
-    // Continents stylisés en rotation
-    const continents = [
-        { lat: 24, lon: 0.4, rx: 0.34, ry: 0.26 },
-        { lat: -18, lon: 1.5, rx: 0.30, ry: 0.36 },
-        { lat: 38, lon: 3.1, rx: 0.40, ry: 0.25 },
-        { lat: -22, lon: 4.7, rx: 0.28, ry: 0.24 }
-    ];
-    continents.forEach(c => {
-        const latR = (c.lat * Math.PI) / 180;
-        const lon = c.lon + earthSpinAngle;
-        if (Math.cos(lon) > -0.15) {
-            const px = R * Math.cos(latR) * Math.sin(lon);
-            const py = -R * Math.sin(latR);
-            const squash = Math.max(0.25, Math.cos(lon));
-            ctx.fillStyle = 'rgba(16, 185, 129, 0.55)';
-            ctx.beginPath();
-            ctx.ellipse(px, py, R * c.rx * squash, R * c.ry, 0, 0, Math.PI * 2);
-            ctx.fill();
-        }
-    });
+    // Continents réalistes en rotation (repère incliné de tiltView)
+    drawGlobeContinents(ctx, 0, 0, R, 0, 1, 0, 1, 0, 0, 0, 0, 1, earthSpinAngle, (wx, wy, wz) => ({ x: wx, y: wy, z: wz }));
 
     // Équateur
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
@@ -1049,29 +1133,8 @@ function drawEarthFocus() {
             ctx.setLineDash([]);
         };
 
-        // Continents stylisés en rotation 3D
-        const continents = [
-            { lat: 25, lon: 0.3, rx: 0.42, ry: 0.32 },
-            { lat: -15, lon: 1.4, rx: 0.35, ry: 0.45 },
-            { lat: 40, lon: 3.1, rx: 0.50, ry: 0.30 },
-            { lat: -25, lon: 4.6, rx: 0.32, ry: 0.28 }
-        ];
-        continents.forEach(c => {
-            const latR = (c.lat * Math.PI) / 180;
-            const lon = c.lon + earthSpinAngle;
-            const cosL = Math.cos(latR), sinL = Math.sin(latR);
-            const wx = earthR * (cosL * (Math.cos(lon) * u1x + Math.sin(lon) * u2x) + sinL * nx);
-            const wy = earthR * (cosL * (Math.cos(lon) * u1y + Math.sin(lon) * u2y) + sinL * ny);
-            const wz = earthR * (cosL * (Math.cos(lon) * u1z + Math.sin(lon) * u2z) + sinL * nz);
-            const camP = rotateToCam(wx, wy, wz);
-            if (camP.z > 0) {
-                const foreshorten = Math.max(0.25, camP.z / earthR);
-                ctx.fillStyle = 'rgba(16, 185, 129, 0.55)';
-                ctx.beginPath();
-                ctx.ellipse(earthSx + camP.x, earthSy - camP.y, earthR * c.rx * foreshorten, earthR * c.ry, 0, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        });
+        // Continents réalistes en rotation 3D
+        drawGlobeContinents(ctx, earthSx, earthSy, earthR, nx, ny, nz, u1x, u1y, u1z, u2x, u2y, u2z, earthSpinAngle, rotateToCam);
 
         // Équateur, Tropiques et Latitude observée
         drawLatitudeCircle(0, 'rgba(255, 255, 255, 0.75)', 1.4);
