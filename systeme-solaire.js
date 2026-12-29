@@ -1551,14 +1551,26 @@ function initEventListeners() {
 
     // Contrôles Focus Terre
     const btnOrbitPlay = document.getElementById('btn-earth-orbit-play');
+    const btnOrbitSliderPlay = document.getElementById('btn-orbit-slider-play');
     const updateOrbitPlayBtn = () => {
-        if (!btnOrbitPlay) return;
-        btnOrbitPlay.textContent = isEarthOrbitPlaying ? '⏸ Pause orbite' : '▶ Animer l\'orbite';
+        if (btnOrbitPlay) {
+            btnOrbitPlay.textContent = isEarthOrbitPlaying ? '⏸ Pause orbite' : '▶ Animer l\'orbite';
+        }
+        if (btnOrbitSliderPlay) {
+            btnOrbitSliderPlay.textContent = isEarthOrbitPlaying ? '⏸' : '▶';
+            const label = isEarthOrbitPlaying
+                ? 'Mettre en pause l\'animation de l\'année'
+                : 'Relancer l\'animation de l\'année';
+            btnOrbitSliderPlay.setAttribute('aria-label', label);
+            btnOrbitSliderPlay.title = label;
+        }
     };
-    btnOrbitPlay?.addEventListener('click', () => {
+    const toggleEarthOrbit = () => {
         isEarthOrbitPlaying = !isEarthOrbitPlaying;
         updateOrbitPlayBtn();
-    });
+    };
+    btnOrbitPlay?.addEventListener('click', toggleEarthOrbit);
+    btnOrbitSliderPlay?.addEventListener('click', toggleEarthOrbit);
 
     const orbitSlider = document.getElementById('orbit-day-slider');
     orbitSlider?.addEventListener('input', () => {
@@ -1719,6 +1731,12 @@ window.onload = function () {
         if (txt) txt.textContent = 'Lecture';
         const btnOrbitPlay = document.getElementById('btn-earth-orbit-play');
         if (btnOrbitPlay) btnOrbitPlay.textContent = '▶ Animer l\'orbite';
+        const btnOrbitSliderPlay = document.getElementById('btn-orbit-slider-play');
+        if (btnOrbitSliderPlay) {
+            btnOrbitSliderPlay.textContent = '▶';
+            btnOrbitSliderPlay.setAttribute('aria-label', 'Relancer l\'animation de l\'année');
+            btnOrbitSliderPlay.title = 'Relancer l\'animation de l\'année';
+        }
     }
 
     buildPlanetQuickBar();
