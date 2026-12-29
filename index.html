@@ -288,9 +288,17 @@
                             <div class="text-[10px] text-slate-400 uppercase">Inclinaison axiale</div>
                             <div id="info-tilt" class="text-xs sm:text-sm font-semibold text-emerald-300 mt-0.5 font-mono">23,44°</div>
                         </div>
-                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5 col-span-2">
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5">
                             <div class="text-[10px] text-slate-400 uppercase">Argument périhélie</div>
                             <div id="info-perihelion-arg" class="text-xs sm:text-sm font-semibold text-purple-300 mt-0.5 font-mono">103°</div>
+                        </div>
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">3ᵉ loi (T² / a³)</div>
+                            <div id="info-kepler3" class="text-xs sm:text-sm font-semibold text-cyan-200 mt-0.5 font-mono">1,000</div>
+                        </div>
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5 col-span-2">
+                            <div class="text-[10px] text-slate-400 uppercase">Distance moyenne au Soleil</div>
+                            <div id="info-distance" class="text-xs sm:text-sm font-semibold text-amber-200 mt-0.5 font-mono">1,00 UA (150 M km)</div>
                         </div>
                     </div>
 
@@ -555,6 +563,55 @@
                             <li><a href="https://fr.wikipedia.org/wiki/Point_de_Lagrange" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Point de Lagrange sur Wikipédia</a> : l'article complet pour approfondir la mécanique céleste.</li>
                             <li><a href="https://www.polytechnique-insights.com/tribunes/espace/satellites-limportance-des-points-de-lagrange/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Satellites : l'importance des « points de Lagrange » sur Polytechnique Insights</a> : un dossier sur l'usage concret de ces zones par les agences spatiales.</li>
                         </ul>
+                    </div>
+                </section>
+
+                <!-- Section 6 : Échelles réelles, 3e loi de Kepler & Précession -->
+                <section class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-amber-300">📏 6. Échelles réelles, 3ᵉ loi de Kepler &amp; Précession</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
+                        <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                            <h4 class="text-xs sm:text-sm font-semibold text-white">Ordres de grandeur (distances compressées à l'écran)</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Pour que toutes les orbites restent visibles ensemble, les rayons sont compressés. En réalité, si le Soleil mesurait <strong class="text-white">1 m</strong> de diamètre, la Terre ne ferait que <strong class="text-white">9 mm</strong> à <strong class="text-white">107 m</strong> de distance, et Neptune se trouverait à <strong class="text-white">3,2 km</strong> !
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                            <h4 class="text-xs sm:text-sm font-semibold text-white">3ᵉ loi de Kepler (T² / a³ ≈ 1) &amp; Précession</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Le carré de la période orbitale (<strong class="text-white">T</strong> en années) divisé par le cube de la distance moyenne (<strong class="text-white">a</strong> en UA) vaut toujours <strong class="text-cyan-300">~1,000</strong>. Par ailleurs, l'axe de la Terre décrit lentement un cône en <strong class="text-white">25 800 ans</strong> (précession des équinoxes), faisant varier l'étoile polaire au fil des millénaires.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7 : Tableau comparatif des 8 planètes -->
+                <section class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-cyan-300">📊 7. Tableau comparatif des 8 planètes</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-300">
+                            <caption class="text-left text-[11px] text-slate-400 mb-2">Données orbitales et rotationnelles principales des huit planètes du Système solaire</caption>
+                            <thead>
+                                <tr class="border-b border-white/10 text-slate-200">
+                                    <th scope="col" class="py-2 px-2">Planète</th>
+                                    <th scope="col" class="py-2 px-2">Distance</th>
+                                    <th scope="col" class="py-2 px-2">Année</th>
+                                    <th scope="col" class="py-2 px-2">Jour</th>
+                                    <th scope="col" class="py-2 px-2">Inclinaison</th>
+                                    <th scope="col" class="py-2 px-2">Lunes</th>
+                                </tr>
+                            </thead>
+                            <tbody class="font-mono">
+                                <tr class="border-b border-white/5"><th scope="row" class="py-1.5 px-2 text-white">Mercure</th><td class="py-1.5 px-2">0,39 UA</td><td class="py-1.5 px-2">88,0 j</td><td class="py-1.5 px-2">58,6 j</td><td class="py-1.5 px-2">0,03°</td><td class="py-1.5 px-2">0</td></tr>
+                                <tr class="border-b border-white/5"><th scope="row" class="py-1.5 px-2 text-white">Vénus</th><td class="py-1.5 px-2">0,72 UA</td><td class="py-1.5 px-2">224,7 j</td><td class="py-1.5 px-2">243 j (rétro.)</td><td class="py-1.5 px-2">177,4°</td><td class="py-1.5 px-2">0</td></tr>
+                                <tr class="border-b border-white/5"><th scope="row" class="py-1.5 px-2 text-cyan-300">Terre</th><td class="py-1.5 px-2">1,00 UA</td><td class="py-1.5 px-2">365,25 j</td><td class="py-1.5 px-2">23h 56m</td><td class="py-1.5 px-2">23,44°</td><td class="py-1.5 px-2">1</td></tr>
+                                <tr class="border-b border-white/5"><th scope="row" class="py-1.5 px-2 text-white">Mars</th><td class="py-1.5 px-2">1,52 UA</td><td class="py-1.5 px-2">687,0 j</td><td class="py-1.5 px-2">24h 37m</td><td class="py-1.5 px-2">25,19°</td><td class="py-1.5 px-2">2</td></tr>
+                                <tr class="border-b border-white/5"><th scope="row" class="py-1.5 px-2 text-white">Jupiter</th><td class="py-1.5 px-2">5,20 UA</td><td class="py-1.5 px-2">11,9 ans</td><td class="py-1.5 px-2">9h 55m</td><td class="py-1.5 px-2">3,13°</td><td class="py-1.5 px-2">95</td></tr>
+                                <tr class="border-b border-white/5"><th scope="row" class="py-1.5 px-2 text-white">Saturne</th><td class="py-1.5 px-2">9,58 UA</td><td class="py-1.5 px-2">29,5 ans</td><td class="py-1.5 px-2">10h 39m</td><td class="py-1.5 px-2">26,73°</td><td class="py-1.5 px-2">146</td></tr>
+                                <tr class="border-b border-white/5"><th scope="row" class="py-1.5 px-2 text-white">Uranus</th><td class="py-1.5 px-2">19,20 UA</td><td class="py-1.5 px-2">84,0 ans</td><td class="py-1.5 px-2">17h 14m (rétro.)</td><td class="py-1.5 px-2">97,77°</td><td class="py-1.5 px-2">28</td></tr>
+                                <tr><th scope="row" class="py-1.5 px-2 text-white">Neptune</th><td class="py-1.5 px-2">30,05 UA</td><td class="py-1.5 px-2">164,8 ans</td><td class="py-1.5 px-2">16h 06m</td><td class="py-1.5 px-2">28,32°</td><td class="py-1.5 px-2">16</td></tr>
+                            </tbody>
+                        </table>
                     </div>
                 </section>
 

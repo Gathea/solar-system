@@ -27,6 +27,7 @@ const CELESTIAL_BODIES = [
         color: '#94a3b8',
         radiusPx: 4.5,
         orbitRadiusRatio: 0.13,
+        distanceAU: 0.387,
         orbitalPeriodDays: 87.97,
         orbitalSpeedKms: 47.36,
         eccentricity: 0.2056,
@@ -45,6 +46,7 @@ const CELESTIAL_BODIES = [
         color: '#eab308',
         radiusPx: 7.5,
         orbitRadiusRatio: 0.20,
+        distanceAU: 0.723,
         orbitalPeriodDays: 224.7,
         orbitalSpeedKms: 35.02,
         eccentricity: 0.0068,
@@ -63,6 +65,7 @@ const CELESTIAL_BODIES = [
         color: '#38bdf8',
         radiusPx: 8.5,
         orbitRadiusRatio: 0.28,
+        distanceAU: 1.000,
         orbitalPeriodDays: 365.25,
         orbitalSpeedKms: 29.78,
         eccentricity: 0.0167,
@@ -81,6 +84,7 @@ const CELESTIAL_BODIES = [
         color: '#f87171',
         radiusPx: 6,
         orbitRadiusRatio: 0.36,
+        distanceAU: 1.524,
         orbitalPeriodDays: 687.0,
         orbitalSpeedKms: 24.07,
         eccentricity: 0.0934,
@@ -99,6 +103,7 @@ const CELESTIAL_BODIES = [
         color: '#d97706',
         radiusPx: 17,
         orbitRadiusRatio: 0.50,
+        distanceAU: 5.204,
         orbitalPeriodDays: 4332.6, // ~11,86 ans
         orbitalSpeedKms: 13.07,
         eccentricity: 0.0489,
@@ -117,6 +122,7 @@ const CELESTIAL_BODIES = [
         color: '#fcd34d',
         radiusPx: 14,
         orbitRadiusRatio: 0.65,
+        distanceAU: 9.582,
         orbitalPeriodDays: 10759.0, // ~29,46 ans
         orbitalSpeedKms: 9.68,
         eccentricity: 0.0565,
@@ -136,6 +142,7 @@ const CELESTIAL_BODIES = [
         color: '#67e8f9',
         radiusPx: 10.5,
         orbitRadiusRatio: 0.79,
+        distanceAU: 19.201,
         orbitalPeriodDays: 30688.0, // ~84 ans
         orbitalSpeedKms: 6.80,
         eccentricity: 0.0457,
@@ -154,6 +161,7 @@ const CELESTIAL_BODIES = [
         color: '#3b82f6',
         radiusPx: 10,
         orbitRadiusRatio: 0.92,
+        distanceAU: 30.047,
         orbitalPeriodDays: 60182.0, // ~164,8 ans
         orbitalSpeedKms: 5.43,
         eccentricity: 0.0113,
@@ -176,6 +184,7 @@ const DWARF_PLANETS = [
         color: '#cbd5e1',
         radiusPx: 3.5,
         orbitRadiusRatio: 0.42,
+        distanceAU: 2.768,
         orbitalPeriodDays: 1681.6, // ~4,6 ans
         orbitalSpeedKms: 17.9,
         eccentricity: 0.0758,
@@ -195,6 +204,7 @@ const DWARF_PLANETS = [
         color: '#e2c4a8',
         radiusPx: 4.5,
         orbitRadiusRatio: 1.08,
+        distanceAU: 39.482,
         orbitalPeriodDays: 90560, // ~248 ans
         orbitalSpeedKms: 4.67,
         eccentricity: 0.2488,
@@ -214,6 +224,7 @@ const DWARF_PLANETS = [
         color: '#a5b4fc',
         radiusPx: 4,
         orbitRadiusRatio: 1.18,
+        distanceAU: 43.218,
         orbitalPeriodDays: 103774, // ~284 ans
         orbitalSpeedKms: 4.48,
         eccentricity: 0.1912,
@@ -233,6 +244,7 @@ const DWARF_PLANETS = [
         color: '#fca5a5',
         radiusPx: 4,
         orbitRadiusRatio: 1.28,
+        distanceAU: 45.715,
         orbitalPeriodDays: 111845, // ~306 ans
         orbitalSpeedKms: 4.42,
         eccentricity: 0.1559,
@@ -252,6 +264,7 @@ const DWARF_PLANETS = [
         color: '#f1f5f9',
         radiusPx: 4.5,
         orbitRadiusRatio: 1.48,
+        distanceAU: 67.864,
         orbitalPeriodDays: 203830, // ~558 ans
         orbitalSpeedKms: 3.43,
         eccentricity: 0.4407,
@@ -337,6 +350,20 @@ const stars = Array.from({ length: 180 }, () => ({
     y: Math.random(),
     r: Math.random() * 1.4 + 0.3,
     alpha: Math.random() * 0.7 + 0.2
+}));
+
+// Ceinture principale d'astéroïdes (entre Mars et Jupiter) et ceinture de Kuiper (au-delà de Neptune)
+const asteroidBelt = Array.from({ length: 240 }, (_, i) => ({
+    ratio: 0.395 + ((i * 37) % 100) * 0.00055,
+    angle: (i * 2.39996) % (Math.PI * 2),
+    r: (i % 3 === 0 ? 1.1 : 0.7),
+    alpha: 0.16 + ((i * 13) % 10) * 0.02
+}));
+const kuiperBelt = Array.from({ length: 260 }, (_, i) => ({
+    ratio: 0.99 + ((i * 41) % 100) * 0.0034,
+    angle: (i * 2.39996 + 0.7) % (Math.PI * 2),
+    r: (i % 4 === 0 ? 1.2 : 0.75),
+    alpha: 0.14 + ((i * 17) % 10) * 0.018
 }));
 
 // Vignettes locales des astres (sans dépendance externe)
@@ -454,6 +481,23 @@ function drawSolarSystem() {
 
     const bodies = getVisibleBodies();
     bodyScreenPositions = {};
+
+    // 0. Ceinture d'astéroïdes principale & Ceinture de Kuiper
+    const drawBelt = (belt, colorRgb, angularSpeed) => {
+        for (let i = 0; i < belt.length; i++) {
+            const pt = belt[i];
+            const rad = pt.ratio * scaleR;
+            const ang = pt.angle - simDays * angularSpeed;
+            ctx.fillStyle = `rgba(${colorRgb}, ${pt.alpha})`;
+            ctx.beginPath();
+            ctx.arc(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad, pt.r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    };
+    drawBelt(asteroidBelt, '148, 163, 184', 0.0037);
+    if (showDwarfPlanets) {
+        drawBelt(kuiperBelt, '192, 132, 252', 0.00007);
+    }
 
     // 1. Tracé des orbites elliptiques de Kepler
     bodies.forEach(body => {
@@ -1254,6 +1298,8 @@ function updateInfoPanel(body) {
         setTxt('info-orbital-speed', '230 km/s (galaxie)');
         setTxt('info-eccentricity', '—');
         setTxt('info-perihelion-arg', 'Foyer central');
+        setTxt('info-distance', '0 UA (centre)');
+        setTxt('info-kepler3', '—');
         setTxt('info-speed-ratio', '100%');
         const bar = document.getElementById('info-speed-bar');
         if (bar) bar.style.width = '100%';
@@ -1265,6 +1311,16 @@ function updateInfoPanel(body) {
         setTxt('info-orbital-speed', `${body.orbitalSpeedKms.toFixed(2).replace('.', ',')} km/s`);
         setTxt('info-eccentricity', body.eccentricity.toFixed(4).replace('.', ','));
         setTxt('info-perihelion-arg', `${body.perihelionArgDeg}°`);
+
+        const distMkm = body.distanceAU * 149.6;
+        const distLabel = distMkm >= 1000
+            ? `${(distMkm / 1000).toFixed(2).replace('.', ',')} Md km`
+            : `${Math.round(distMkm)} M km`;
+        setTxt('info-distance', `${body.distanceAU.toFixed(2).replace('.', ',')} UA (${distLabel})`);
+
+        const tYears = body.orbitalPeriodDays / 365.25;
+        const k3 = (tYears * tYears) / Math.pow(body.distanceAU, 3);
+        setTxt('info-kepler3', `${k3.toFixed(3).replace('.', ',')}`);
 
         const ratioPct = Math.min(100, Math.round((body.orbitalSpeedKms / 47.36) * 100));
         setTxt('info-speed-ratio', `${ratioPct}%`);
@@ -1374,6 +1430,8 @@ function updateEarthFocusUI() {
         lifeEl.innerHTML = `
             <p>• <strong>Rayonnement :</strong> avec un soleil culminant à <strong>${maxAltDeg.toFixed(0)}°</strong>, l'énergie reçue au sol atteint <strong>${insolationPct}%</strong> du maximum tropical.</p>
             <p>• <strong>Écosystèmes :</strong> la durée du jour (${formatHours(dayHours)}) rythme la photosynthèse, la floraison et les migrations animales.</p>
+            <p>• <strong>Rôle de la Lune :</strong> sa masse agit comme un gyroscope qui stabilise l'inclinaison autour de 23,4° (sans elle, l'axe oscillerait chaotiquement comme Mars).</p>
+            <p>• <strong>Zone habitable :</strong> à 1,00 UA, la Terre conserve de l'eau liquide en surface entre une Vénus surchauffée et une Mars glacée.</p>
         `;
     }
 }
