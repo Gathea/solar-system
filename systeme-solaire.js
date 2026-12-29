@@ -754,12 +754,12 @@ function drawEarthAnglesView(ctx, w, h) {
     drawStarfield(ctx, w, h);
 
     const isCompact = w < 768 || h < 360;
-    const cx = isCompact ? w * 0.58 : w * 0.52;
+    const cx = isCompact ? w * 0.58 : w * 0.53;
     const cy = isCompact ? h * 0.50 : h * 0.53;
     const availH = Math.max(120, h - (isCompact ? 96 : 60));
     const R = isCompact
-        ? Math.max(42, Math.min(w * 0.21, availH * 0.34, 96))
-        : Math.max(70, Math.min(w * 0.24, h * 0.34, 165));
+        ? Math.max(50, Math.min(w * 0.24, availH * 0.38, 120))
+        : Math.max(90, Math.min(w * 0.28, h * 0.38, 220));
 
     const seasonAngle = ((earthDayOfYear - 80) / 365.25) * Math.PI * 2;
     const declDeg = earthTiltDeg * Math.sin(seasonAngle);
@@ -962,14 +962,14 @@ function drawEarthFocus() {
     const cx = w * 0.5;
     const cy = isCompact ? h * 0.51 : h * 0.5;
     const orbitR = isCompact
-        ? Math.min(w * 0.33, h * 0.30, 150)
-        : Math.min(w * 0.36, h * 0.36, 230);
+        ? Math.min(w * 0.36, h * 0.33, 180)
+        : Math.min(w * 0.40, h * 0.38, 300);
     const sunR = isCompact
-        ? Math.max(18, Math.min(30, orbitR * 0.21))
-        : Math.max(26, Math.min(44, orbitR * 0.21));
+        ? Math.max(20, Math.min(34, orbitR * 0.21))
+        : Math.max(28, Math.min(50, orbitR * 0.19));
     const earthR = isCompact
-        ? Math.max(19, Math.min(30, orbitR * 0.22))
-        : Math.max(28, Math.min(44, orbitR * 0.22));
+        ? Math.max(24, Math.min(40, orbitR * 0.25))
+        : Math.max(36, Math.min(64, orbitR * 0.25));
     const tiltRad = (earthTiltDeg * Math.PI) / 180;
 
     // Angle orbital : 0 = 21 Mars (devant, +Z), π/2 = 21 Juin (droite, +X),
