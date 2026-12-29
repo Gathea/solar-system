@@ -465,13 +465,24 @@
 
                 <!-- Section 1 : Orbites elliptiques de Kepler -->
                 <section class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
-                    <h3 class="text-base sm:text-lg font-semibold text-cyan-300">🪐 1. Les orbites elliptiques de Kepler</h3>
-                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        Contrairement aux anciennes représentations en cercles parfaits, les planètes décrivent des <strong class="text-white">ellipses</strong> dont le Soleil occupe l'un des deux foyers (1<sup>re</sup> loi de Kepler). L'écart par rapport au cercle se mesure par l'<strong class="text-white">excentricité (e)</strong> : plus <em>e</em> est proche de 0, plus l'orbite ressemble à un cercle.
-                    </p>
-                    <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
-                        <li><strong class="text-orange-300">Périhélie</strong> : point de l'orbite le plus proche du Soleil. La planète y accélère (2<sup>e</sup> loi de Kepler).</li>
-                        <li><strong class="text-blue-300">Aphélie</strong> : point de l'orbite le plus éloigné du Soleil. La planète y ralentit légèrement.</li>
+                    <h3 class="text-base sm:text-lg font-semibold text-cyan-300">🪐 1. Les orbites elliptiques et lois de Kepler</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
+                        <div class="bg-slate-900/60 rounded-xl p-4 border border-cyan-400/25 space-y-1.5">
+                            <h4 class="text-xs sm:text-sm font-semibold text-cyan-300">1<sup>re</sup> loi de Kepler — Loi des orbites</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Les planètes ne décrivent pas des cercles parfaits, mais des <strong class="text-white">ellipses</strong> dont le Soleil occupe l'un des deux foyers. L'aplatissement de l'ellipse se mesure par l'<strong class="text-white">excentricité (e)</strong> : plus <em>e</em> est proche de 0, plus l'orbite se rapproche d'un cercle.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/60 rounded-xl p-4 border border-amber-400/25 space-y-1.5">
+                            <h4 class="text-xs sm:text-sm font-semibold text-amber-300">2<sup>e</sup> loi de Kepler — Loi des aires</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Le segment reliant le Soleil à une planète balaie des <strong class="text-white">surfaces égales en des temps égaux</strong>. Conséquence directe : la vitesse d'une planète n'est pas constante ; elle <strong class="text-white">accélère</strong> près du Soleil et <strong class="text-white">ralentit</strong> lorsqu'elle s'en éloigne.
+                            </p>
+                        </div>
+                    </div>
+                    <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed pt-1">
+                        <li><strong class="text-orange-300">Périhélie</strong> : point de l'orbite le plus proche du Soleil — la planète y atteint sa <strong class="text-white">vitesse maximale</strong>.</li>
+                        <li><strong class="text-blue-300">Aphélie</strong> : point de l'orbite le plus éloigné du Soleil — la planète y atteint sa <strong class="text-white">vitesse minimale</strong>.</li>
                         <li><strong class="text-white">Pourquoi exagérer l'excentricité (1× à 4×) ?</strong> Pour la Terre (<em>e</em> = 0,0167) ou Vénus (<em>e</em> = 0,0068), l'aplatissement réel est presque invisible à l'œil nu. L'amplification permet de bien visualiser la différence avec le cercle de référence en pointillés.</li>
                     </ul>
                 </section>
