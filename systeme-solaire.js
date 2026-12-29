@@ -461,6 +461,29 @@ function drawStarfield(ctx, w, h) {
     }
 }
 
+function drawCurvedLabel(ctx, text, cx, cy, radius, centerAngle, color, font = '500 9.5px Inter, sans-serif') {
+    if (radius <= 20) return;
+    ctx.save();
+    ctx.font = font;
+    ctx.fillStyle = color;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const chars = [...text];
+    const widths = chars.map(ch => ctx.measureText(ch).width + 0.6);
+    const totalAngle = widths.reduce((sum, w) => sum + w, 0) / radius;
+    let curAngle = centerAngle - totalAngle / 2;
+    for (let i = 0; i < chars.length; i++) {
+        const charAngle = curAngle + widths[i] / (2 * radius);
+        ctx.save();
+        ctx.translate(cx + Math.cos(charAngle) * radius, cy + Math.sin(charAngle) * radius);
+        ctx.rotate(charAngle + Math.PI / 2);
+        ctx.fillText(chars[i], 0, 0);
+        ctx.restore();
+        curAngle += widths[i] / radius;
+    }
+    ctx.restore();
+}
+
 function drawSolarSystem() {
     const rect = solarCanvas.parentElement.getBoundingClientRect();
     const w = rect.width;
@@ -496,22 +519,12 @@ function drawSolarSystem() {
     };
     drawBelt(asteroidBelt, '148, 163, 184', 0.0037);
     if (showLabels) {
-        const abRad = 0.425 * scaleR;
-        const abAng = -Math.PI * 0.22;
-        ctx.font = '500 10px Inter, sans-serif';
-        ctx.fillStyle = '#94a3b8';
-        ctx.textAlign = 'left';
-        ctx.fillText("Ceinture d'astéroïdes", cx + Math.cos(abAng) * abRad + 6, cy + Math.sin(abAng) * abRad - 4);
+        drawCurvedLabel(ctx, "Ceinture d'astéroïdes", cx, cy, 0.456 * scaleR, -Math.PI / 2, '#94a3b8');
     }
     if (showDwarfPlanets) {
         drawBelt(kuiperBelt, '196, 181, 253', 0.00007);
         if (showLabels) {
-            const kbRad = 1.12 * scaleR;
-            const kbAng = Math.PI * 0.22;
-            ctx.font = '500 10px Inter, sans-serif';
-            ctx.fillStyle = '#c4b5fd';
-            ctx.textAlign = 'left';
-            ctx.fillText('Ceinture de Kuiper', cx + Math.cos(kbAng) * kbRad + 8, cy + Math.sin(kbAng) * kbRad + 4);
+            drawCurvedLabel(ctx, 'Ceinture de Kuiper', cx, cy, 1.35 * scaleR, -Math.PI * 0.25, '#c4b5fd', '500 10px Inter, sans-serif');
         }
     }
 
