@@ -359,11 +359,11 @@ const asteroidBelt = Array.from({ length: 240 }, (_, i) => ({
     r: (i % 3 === 0 ? 1.1 : 0.7),
     alpha: 0.16 + ((i * 13) % 10) * 0.02
 }));
-const kuiperBelt = Array.from({ length: 420 }, (_, i) => ({
-    ratio: 0.99 + ((i * 41) % 100) * 0.0034,
+const kuiperBelt = Array.from({ length: 1100 }, (_, i) => ({
+    ratio: 0.98 + ((i * 73) % 200) * 0.0019,
     angle: (i * 2.39996 + 0.7) % (Math.PI * 2),
-    r: (i % 3 === 0 ? 1.5 : 0.95),
-    alpha: 0.24 + ((i * 17) % 10) * 0.02
+    r: (i % 4 === 0 ? 1.45 : (i % 2 === 0 ? 1.0 : 0.7)),
+    alpha: 0.22 + ((i * 17) % 12) * 0.022
 }));
 
 // Vignettes locales des astres (sans dépendance externe)
@@ -522,6 +522,14 @@ function drawSolarSystem() {
         drawCurvedLabel(ctx, "Ceinture d'astéroïdes", cx, cy, 0.456 * scaleR, -Math.PI / 2, '#94a3b8');
     }
     if (showDwarfPlanets) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(168, 85, 247, 0.055)';
+        ctx.lineWidth = (1.36 - 0.98) * scaleR;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 1.17 * scaleR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
         drawBelt(kuiperBelt, '196, 181, 253', 0.00007);
         if (showLabels) {
             drawCurvedLabel(ctx, 'Ceinture de Kuiper', cx, cy, 1.14 * scaleR, -Math.PI * 0.30, '#c4b5fd', '500 10px Inter, sans-serif');
