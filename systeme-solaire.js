@@ -524,7 +524,7 @@ function drawSolarSystem() {
     if (showDwarfPlanets) {
         drawBelt(kuiperBelt, '196, 181, 253', 0.00007);
         if (showLabels) {
-            drawCurvedLabel(ctx, 'Ceinture de Kuiper', cx, cy, 1.35 * scaleR, -Math.PI * 0.25, '#c4b5fd', '500 10px Inter, sans-serif');
+            drawCurvedLabel(ctx, 'Ceinture de Kuiper', cx, cy, 1.14 * scaleR, -Math.PI * 0.30, '#c4b5fd', '500 10px Inter, sans-serif');
         }
     }
 
