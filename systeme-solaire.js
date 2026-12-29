@@ -883,9 +883,9 @@ function drawEarthAnglesView(ctx, w, h) {
     }
 
     // 1.5 Orbite et position de la Lune (e = 0,0549, inclinaison 5,14°, période 27,32 j)
-    const moonA = R * 1.48;
+    const moonA = R * 1.52;
     const moonB = moonA * Math.sqrt(1 - MOON_ECC * MOON_ECC);
-    const moonR = Math.max(5, R * 0.13);
+    const moonR = Math.max(6, R * 0.27);
     const moonPos = computeMoonOffset3D(moonA, earthDayOfYear);
 
     ctx.save();
