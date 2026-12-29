@@ -359,11 +359,11 @@ const asteroidBelt = Array.from({ length: 240 }, (_, i) => ({
     r: (i % 3 === 0 ? 1.1 : 0.7),
     alpha: 0.16 + ((i * 13) % 10) * 0.02
 }));
-const kuiperBelt = Array.from({ length: 260 }, (_, i) => ({
+const kuiperBelt = Array.from({ length: 420 }, (_, i) => ({
     ratio: 0.99 + ((i * 41) % 100) * 0.0034,
     angle: (i * 2.39996 + 0.7) % (Math.PI * 2),
-    r: (i % 4 === 0 ? 1.2 : 0.75),
-    alpha: 0.14 + ((i * 17) % 10) * 0.018
+    r: (i % 3 === 0 ? 1.5 : 0.95),
+    alpha: 0.24 + ((i * 17) % 10) * 0.02
 }));
 
 // Vignettes locales des astres (sans dépendance externe)
@@ -495,8 +495,24 @@ function drawSolarSystem() {
         }
     };
     drawBelt(asteroidBelt, '148, 163, 184', 0.0037);
+    if (showLabels) {
+        const abRad = 0.425 * scaleR;
+        const abAng = -Math.PI * 0.22;
+        ctx.font = '500 10px Inter, sans-serif';
+        ctx.fillStyle = '#94a3b8';
+        ctx.textAlign = 'left';
+        ctx.fillText("Ceinture d'astéroïdes", cx + Math.cos(abAng) * abRad + 6, cy + Math.sin(abAng) * abRad - 4);
+    }
     if (showDwarfPlanets) {
-        drawBelt(kuiperBelt, '192, 132, 252', 0.00007);
+        drawBelt(kuiperBelt, '196, 181, 253', 0.00007);
+        if (showLabels) {
+            const kbRad = 1.12 * scaleR;
+            const kbAng = Math.PI * 0.22;
+            ctx.font = '500 10px Inter, sans-serif';
+            ctx.fillStyle = '#c4b5fd';
+            ctx.textAlign = 'left';
+            ctx.fillText('Ceinture de Kuiper', cx + Math.cos(kbAng) * kbRad + 8, cy + Math.sin(kbAng) * kbRad + 4);
+        }
     }
 
     // 1. Tracé des orbites elliptiques de Kepler
@@ -773,6 +789,51 @@ function drawGlobeContinents(ctx, cx, cy, R, nx, ny, nz, u1x, u1y, u1z, u2x, u2y
     });
 }
 
+const MOON_PERIOD_DAYS = 27.321661;
+const MOON_ECC = 0.0549;
+const MOON_INC_RAD = (5.14 * Math.PI) / 180;
+
+function computeMoonOffset3D(a, days) {
+    const b = a * Math.sqrt(1 - MOON_ECC * MOON_ECC);
+    const M = (2 * Math.PI * days) / MOON_PERIOD_DAYS;
+    const E = solveKepler(M, MOON_ECC);
+    const lx = a * (Math.cos(E) - MOON_ECC);
+    const lz = -b * Math.sin(E); // Sens anti-horaire vu du pôle Nord
+    return {
+        x: lx * Math.cos(MOON_INC_RAD),
+        y: lx * Math.sin(MOON_INC_RAD),
+        z: lz
+    };
+}
+
+function drawMoonBody(ctx, mx, my, mr, lightAngleRad) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(mx, my, mr, 0, Math.PI * 2);
+    ctx.clip();
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
+
+    // Ombre côté opposé au Soleil
+    ctx.translate(mx, my);
+    ctx.rotate(lightAngleRad);
+    ctx.fillStyle = 'rgba(2, 6, 23, 0.78)';
+    ctx.fillRect(-mr - 1, -mr - 1, mr + 1, mr * 2 + 2);
+    ctx.restore();
+
+    ctx.strokeStyle = 'rgba(226, 232, 240, 0.45)';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.arc(mx, my, mr, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.font = '600 10px Inter, sans-serif';
+    ctx.fillStyle = '#e2e8f0';
+    ctx.textAlign = 'center';
+    ctx.fillText('Lune', mx, my - mr - 5);
+}
+
 function drawEarthAnglesView(ctx, w, h) {
     drawStarfield(ctx, w, h);
 
@@ -819,6 +880,33 @@ function drawEarthAnglesView(ctx, w, h) {
         ctx.lineTo(arrowX - 3, ry + 3);
         ctx.closePath();
         ctx.fill();
+    }
+
+    // 1.5 Orbite et position de la Lune (e = 0,0549, inclinaison 5,14°, période 27,32 j)
+    const moonA = R * 1.48;
+    const moonB = moonA * Math.sqrt(1 - MOON_ECC * MOON_ECC);
+    const moonR = Math.max(5, R * 0.13);
+    const moonPos = computeMoonOffset3D(moonA, earthDayOfYear);
+
+    ctx.save();
+    ctx.beginPath();
+    for (let i = 0; i <= 72; i++) {
+        const a = (i / 72) * Math.PI * 2;
+        const ox = moonA * (Math.cos(a) - MOON_ECC);
+        const px = cx + ox * Math.cos(MOON_INC_RAD);
+        const py = cy - ox * Math.sin(MOON_INC_RAD);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = 'rgba(203, 213, 225, 0.28)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    if (moonPos.z < 0) {
+        drawMoonBody(ctx, cx + moonPos.x, cy - moonPos.y, moonR, Math.PI);
     }
 
     // 2. Globe terrestre (base océanique, continents, parallèles et ombre nocturne)
@@ -950,6 +1038,10 @@ function drawEarthAnglesView(ctx, w, h) {
         ctx.fillStyle = '#94a3b8';
         ctx.textAlign = 'center';
         ctx.fillText('Nuit polaire (0°)', cx, cy + R + 22);
+    }
+
+    if (moonPos.z >= 0) {
+        drawMoonBody(ctx, cx + moonPos.x, cy - moonPos.y, moonR, Math.PI);
     }
 }
 
@@ -1230,13 +1322,58 @@ function drawEarthFocus() {
         ctx.fillText(`Hauteur max : ${Math.round(maxSunAlt)}°`, earthSx, earthSy + earthR + 36);
     };
 
+    // Orbite et position 3D de la Lune autour de la Terre (e = 0,0549, incl. 5,14°, T = 27,32 j)
+    const moonA = earthR * 1.75;
+    const moonR = Math.max(4.5, earthR * 0.27);
+    const moonOffset = computeMoonOffset3D(moonA, earthDayOfYear);
+    const moonCam = rotateToCam(earthWx + moonOffset.x, moonOffset.y, earthWz + moonOffset.z);
+    const moonSx = cx + moonCam.x;
+    const moonSy = cy - moonCam.y;
+
+    const drawMoonOrbit = () => {
+        ctx.beginPath();
+        for (let i = 0; i <= 72; i++) {
+            const a = (i / 72) * Math.PI * 2;
+            const lx = moonA * (Math.cos(a) - MOON_ECC);
+            const lz = -moonA * Math.sqrt(1 - MOON_ECC * MOON_ECC) * Math.sin(a);
+            const p = rotateToCam(
+                earthWx + lx * Math.cos(MOON_INC_RAD),
+                lx * Math.sin(MOON_INC_RAD),
+                earthWz + lz
+            );
+            if (i === 0) ctx.moveTo(cx + p.x, cy - p.y);
+            else ctx.lineTo(cx + p.x, cy - p.y);
+        }
+        ctx.strokeStyle = 'rgba(203, 213, 225, 0.3)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+    };
+
+    const drawMoon = () => {
+        const lightAngle = Math.atan2(cy - moonSy, cx - moonSx);
+        drawMoonBody(ctx, moonSx, moonSy, moonR, lightAngle);
+    };
+
+    const drawEarthSystem = () => {
+        drawMoonOrbit();
+        if (moonCam.z < earthCam.z) {
+            drawMoon();
+            drawEarth();
+        } else {
+            drawEarth();
+            drawMoon();
+        }
+    };
+
     // Tri en profondeur (z > 0 = devant le Soleil, z < 0 = derrière le Soleil)
     if (earthCam.z < 0) {
-        drawEarth();
+        drawEarthSystem();
         drawSun();
     } else {
         drawSun();
-        drawEarth();
+        drawEarthSystem();
     }
 }
 
