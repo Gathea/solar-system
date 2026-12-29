@@ -526,6 +526,15 @@ canvas {
     flex-shrink: 0;
 }
 
+/* Badge date Focus Terre à largeur fixe pour éviter le saut du badge saison */
+#earth-date-badge {
+    width: 6.25rem;
+    text-align: center;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
 /* Accessibilité : anneau de focus visible */
 :where(button, a, select, input):focus-visible {
     outline: 2px solid var(--accent-cyan);
