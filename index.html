@@ -60,6 +60,7 @@
                     "datePublished": "2026-12-29",
                     "dateModified": "2026-12-29",
                     "inLanguage": "fr-FR",
+                    "codeRepository": "https://github.com/Gathea/solar-system",
                     "offers": {
                         "@type": "Offer",
                         "price": "0",
@@ -438,59 +439,121 @@
         <!-- ================= VUE 3 : EXPLICATIONS PÉDAGOGIQUES ================= -->
         <div id="view-guide" class="absolute inset-0 w-full h-full hidden overflow-y-auto bg-[#0b1021] px-4 py-6 sm:px-8 sm:py-8">
             <div class="max-w-4xl mx-auto space-y-6 pb-12">
-                <div class="glass-panel rounded-2xl p-6 border border-cyan-400/20">
-                    <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">📖 Comprendre cette simulation</h2>
+                <div class="glass-panel rounded-2xl p-6 border border-white/10 space-y-4">
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">📖 Comprendre le Système solaire</h2>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Cette application illustre les lois physiques qui régissent le mouvement des planètes autour du Soleil et montre comment l'inclinaison de la Terre gouverne les saisons, le climat et les cycles de la vie.
-                        <strong class="text-cyan-200">Les vitesses des astres sont strictement proportionnelles entre elles par rapport à la réalité, et les saisons, les positions planétaires ainsi que les dates du calendrier sont respectées.</strong>
+                        Cette page rassemble les principales notions astronomiques illustrées dans la simulation : la forme elliptique des orbites, les vitesses de rotation, le rôle de l'inclinaison terrestre, les planètes naines et les points de Lagrange.
                     </p>
+                    <div class="rounded-xl p-4 bg-cyan-500/10 border border-cyan-400/25 text-xs sm:text-sm text-cyan-200/95 leading-relaxed">
+                        <strong class="text-cyan-200">Fidélité astronomique :</strong> les <strong class="text-white">vitesses</strong> des planètes et des planètes naines sont strictement <strong class="text-white">proportionnelles entre elles par rapport à la réalité</strong>. Les <strong class="text-white">positions initiales</strong>, les <strong class="text-white">saisons</strong> et les <strong class="text-white">dates du calendrier</strong> sont également respectées en temps réel grâce aux éphémérides astronomiques (époque J2000.0).
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    <!-- Section 1 : Lois de Kepler -->
-                    <section class="glass-panel rounded-2xl p-5 border border-white/10 space-y-2.5">
-                        <h3 class="text-base font-semibold text-amber-300">1. Les orbites elliptiques de Kepler</h3>
-                        <p class="text-xs text-slate-300 leading-relaxed">
-                            Les planètes ne décrivent pas des cercles parfaits mais des <strong class="text-white">ellipses</strong> dont le Soleil occupe l'un des deux foyers. Chaque planète passe par un point le plus proche (<span class="text-orange-300 font-medium">Périhélie</span>) où elle accélère, et un point le plus éloigné (<span class="text-blue-300 font-medium">Aphélie</span>) où elle ralentit.
-                        </p>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Le curseur <strong class="text-slate-200">Excentricité</strong> démarre à <span class="font-mono text-cyan-300">1× (réelle)</span> et permet d'amplifier la forme des ellipses jusqu'à <span class="font-mono text-cyan-300">4×</span> pour mieux visualiser ce phénomène.
-                        </p>
-                    </section>
+                <!-- Section 1 : Orbites elliptiques de Kepler -->
+                <section class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-cyan-300">🪐 1. Les orbites elliptiques de Kepler</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Contrairement aux anciennes représentations en cercles parfaits, les planètes décrivent des <strong class="text-white">ellipses</strong> dont le Soleil occupe l'un des deux foyers (1<sup>re</sup> loi de Kepler). L'écart par rapport au cercle se mesure par l'<strong class="text-white">excentricité (e)</strong> : plus <em>e</em> est proche de 0, plus l'orbite ressemble à un cercle.
+                    </p>
+                    <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
+                        <li><strong class="text-orange-300">Périhélie</strong> : point de l'orbite le plus proche du Soleil. La planète y accélère (2<sup>e</sup> loi de Kepler).</li>
+                        <li><strong class="text-blue-300">Aphélie</strong> : point de l'orbite le plus éloigné du Soleil. La planète y ralentit légèrement.</li>
+                        <li><strong class="text-white">Pourquoi exagérer l'excentricité (1× à 4×) ?</strong> Pour la Terre (<em>e</em> = 0,0167) ou Vénus (<em>e</em> = 0,0068), l'aplatissement réel est presque invisible à l'œil nu. L'amplification permet de bien visualiser la différence avec le cercle de référence en pointillés.</li>
+                    </ul>
+                </section>
 
-                    <!-- Section 2 : Vitesses proportionnelles & Éphémérides -->
-                    <section class="glass-panel rounded-2xl p-5 border border-white/10 space-y-2.5">
-                        <h3 class="text-base font-semibold text-cyan-300">2. Vitesses proportionnelles & dates réelles</h3>
-                        <p class="text-xs text-slate-300 leading-relaxed">
-                            Les <strong class="text-white">vitesses de révolution et de rotation propre sont strictement proportionnelles entre elles par rapport à la réalité</strong> : Mercure boucle un tour en 88 jours, la Terre en 365,25 jours, Jupiter en 11,9 ans et Neptune en 165 ans.
-                        </p>
-                        <p class="text-xs text-slate-300 leading-relaxed">
-                            Les <strong class="text-white">positions initiales, les saisons et les dates du calendrier sont respectées</strong> grâce aux éphémérides astronomiques calculées depuis l'époque de référence <span class="font-mono text-amber-200">J2000.0</span>.
-                        </p>
-                    </section>
+                <!-- Section 2 : Vitesses de révolution et de rotation propre -->
+                <section class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-amber-300">⏱ 2. Vitesses de révolution et de rotation propre</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Dans la simulation, <strong class="text-white">les vitesses sont toutes proportionnelles entre elles par rapport à la réalité</strong>. Plus une planète est proche du Soleil, plus sa vitesse orbitale est élevée et plus son année est courte :
+                    </p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
+                        <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                            <h4 class="text-xs sm:text-sm font-semibold text-white">Révolution (autour du Soleil)</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Mercure boucle son tour en <strong class="text-white">88 jours</strong> (47,4 km/s) et la Terre en <strong class="text-white">365,25 jours</strong> (29,8 km/s). À l'inverse, Saturne met <strong class="text-white">29,5 ans</strong>, Uranus <strong class="text-white">84 ans</strong> et Neptune près de <strong class="text-white">165 ans</strong> (5,4 km/s).
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                            <h4 class="text-xs sm:text-sm font-semibold text-white">Rotation propre (sur elle-même)</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Jupiter tourne en moins de <strong class="text-white">10 heures</strong> (la plus rapide). À l'opposé, <strong class="text-white">Vénus</strong> tourne dans le sens inverse (rétrograde) et très lentement : <strong class="text-white">243 jours</strong> pour un seul tour, soit plus longtemps que son année (225 jours) !
+                            </p>
+                        </div>
+                    </div>
+                </section>
 
-                    <!-- Section 3 : Inclinaison & Saisons -->
-                    <section class="glass-panel rounded-2xl p-5 border border-white/10 space-y-2.5">
-                        <h3 class="text-base font-semibold text-emerald-300">3. Pourquoi l'inclinaison de 23,4° crée les saisons</h3>
-                        <p class="text-xs text-slate-300 leading-relaxed">
-                            L'axe de rotation de la Terre reste <strong class="text-white">toujours parallèle à lui-même</strong> dans l'espace (orienté vers l'étoile Polaire). Ce n'est pas la distance au Soleil qui crée les saisons (la Terre est d'ailleurs au plus près du Soleil en janvier !), mais l'angle d'arrivée des rayons solaires qui change au fil de l'orbite.
-                        </p>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Dans l'onglet <strong class="text-slate-200">Focus Terre</strong>, basculez entre la vue 3D et la vue de profil pour observer l'inclinaison constante de 23,4° et l'alternance jour/nuit au fil des saisons.
-                        </p>
-                    </section>
+                <!-- Section 3 : L'inclinaison de la Terre (23,44°) et les saisons -->
+                <section class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-emerald-300">🌍 3. L'inclinaison de la Terre (23,44°) et les saisons</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Ce n'est pas la distance au Soleil qui crée les saisons (la Terre est d'ailleurs au plus près du Soleil début janvier !), mais l'<strong class="text-white">inclinaison de son axe de rotation</strong>. Au fil de l'année, chaque hémisphère est alternativement penché vers le Soleil (journées longues, rayons concentrés = été) ou à l'opposé (journées courtes, rayons rasants = hiver).
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Dans l'onglet <strong class="text-cyan-300">Focus Terre</strong>, tu peux tester ce qui arriverait à 0° (plus aucune saison), 45° (saisons extrêmes) ou 90° (comme Uranus, avec 6 mois de jour puis 6 mois de nuit aux pôles).
+                    </p>
+                </section>
 
-                    <!-- Section 4 : Planètes naines & Lagrange -->
-                    <section class="glass-panel rounded-2xl p-5 border border-white/10 space-y-2.5">
-                        <h3 class="text-base font-semibold text-purple-300">4. Planètes naines & points de Lagrange</h3>
+                <!-- Section 4 : Les 5 planètes naines officiellement reconnues -->
+                <section class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-purple-300">🟣 4. Les 5 planètes naines officiellement reconnues</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Une planète naine est suffisamment massive pour être ronde, mais n'a pas « nettoyé » le voisinage de son orbite. L'Union astronomique internationale en reconnaît officiellement cinq :
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
+                        <div class="bg-slate-900/60 rounded-xl p-3.5 border border-white/5 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-white">Cérès</strong> — seule planète naine interne, entre Mars et Jupiter (4,6 ans).
+                        </div>
+                        <div class="bg-slate-900/60 rounded-xl p-3.5 border border-white/5 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-white">Pluton</strong> — ceinture de Kuiper, orbite très elliptique (248 ans).
+                        </div>
+                        <div class="bg-slate-900/60 rounded-xl p-3.5 border border-white/5 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-white">Hauméa</strong> — forme allongée due à sa rotation en moins de 4h (284 ans).
+                        </div>
+                        <div class="bg-slate-900/60 rounded-xl p-3.5 border border-white/5 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-white">Makémaké</strong> — objet transneptunien glacé et rougeâtre (306 ans).
+                        </div>
+                        <div class="bg-slate-900/60 rounded-xl p-3.5 border border-white/5 text-xs text-slate-300 leading-relaxed lg:col-span-2">
+                            <strong class="text-white">Éris</strong> — la plus massive et la plus excentrique des cinq (e = 0,44 ; 558 ans).
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5 : Les points de Lagrange (L1 à L5) -->
+                <section class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-emerald-300">🎯 5. Les points de Lagrange (L1 à L5)</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Les points de Lagrange (notés <strong class="text-white">L1 à L5</strong>) sont cinq positions d'équilibre gravitationnel où l'attraction combinée de deux gros astres (comme le Soleil et la Terre) et la force centrifuge permettent à un objet léger de garder une position fixe par rapport à eux.
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Identifiés dans le problème restreint des trois corps par <strong class="text-white">Leonhard Euler</strong> (L1–L3) et <strong class="text-white">Joseph-Louis Lagrange</strong> (L4–L5), ils servent autant de « parkings » économes en carburant pour les sondes que de pièges naturels pour des astéroïdes.
+                    </p>
+
+                    <h4 class="text-xs sm:text-sm font-semibold text-white pt-1">Les cinq points et leurs usages</h4>
+                    <ul class="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+                        <li><strong class="text-white">L1 (entre les deux astres — instable)</strong> : vue dégagée en permanence sur le Soleil et la face éclairée de la Terre. C'est là que travaillent des observatoires solaires comme <em>SOHO</em>, <em>SOLAR-1</em> ou des missions de surveillance comme <em>DSCOVR</em>.</li>
+                        <li><strong class="text-white">L2 (au-delà de la Terre — instable)</strong> : à environ 1,5 million de kilomètres de notre planète, dans l'ombre relative de la Terre. Idéal pour observer l'espace lointain en protégeant les instruments de la chaleur et de la lumière du Soleil : on y retrouve le télescope spatial <em>James Webb</em>, <em>Euclid</em> ou encore <em>Nancy Grace Roman</em>.</li>
+                        <li><strong class="text-white">L3 (derrière le Soleil — instable)</strong> : exactement à l'opposé de la Terre, de l'autre côté du Soleil. Il n'accueille <strong class="text-white">aucune mission</strong> car il est très éloigné et le Soleil bloque les communications directes.</li>
+                        <li><strong class="text-white">L4 et L5 (à 60° en avant et en arrière — stables)</strong> : ils forment deux triangles équilatéraux (aux <strong class="text-white">angles de 60°</strong>) avec le Soleil et la Terre. Comme la gravité y retient naturellement les objets, on y trouve des « astéroïdes troyens » qui accompagnent les planètes sur leur orbite : des milliers autour de Jupiter, et deux connus près de L4 pour la Terre (<em>2010 TK7</em>, découvert en 2010 et d'environ 300 m de large, et <em>2020 XL5</em>, découvert en 2020 et plus massif avec environ 1,2 km de diamètre).</li>
+                    </ul>
+
+                    <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5 mt-2">
+                        <h4 class="text-xs sm:text-sm font-semibold text-amber-300">Pourquoi « instable » n'empêche pas d'y aller ?</h4>
                         <p class="text-xs text-slate-300 leading-relaxed">
-                            Activez <strong class="text-purple-200">Planètes naines</strong> pour afficher Cérès, Pluton, Hauméa, Makémaké et Éris (dont les orbites très excentriques s'étendent loin dans la ceinture de Kuiper).
+                            En L1, L2 et L3, l'équilibre ressemble à une bille posée au sommet d'une bosse : la moindre déviation tend à la faire partir. En pratique, les sondes n'y restent pas figées sur un point précis : elles tournent doucement autour (sur des orbites dites de halo ou de Lissajous) et allument brièvement leurs petits moteurs pour corriger leur trajectoire.
                         </p>
-                        <p class="text-xs text-slate-300 leading-relaxed">
-                            Activez <strong class="text-emerald-300">Lagrange</strong> pour visualiser les 5 points d'équilibre gravitationnel <span class="font-mono text-emerald-300">L1 à L5</span> du système Soleil-Terre (où se trouve notamment le télescope spatial James-Webb en L2).
-                        </p>
-                    </section>
-                </div>
+                    </div>
+
+                    <div class="pt-2 space-y-1.5">
+                        <p class="text-xs text-slate-400">Sources et liens pour aller plus loin :</p>
+                        <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                            <li><a href="https://www.astronomes.com/la-galaxie-et-les-etoiles/les-points-de-lagrange/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Les points de Lagrange sur Astronomes.com</a> : une fiche claire et accessible qui retrace l'histoire de leur découverte et leur fonctionnement.</li>
+                            <li><a href="https://fr.wikipedia.org/wiki/Point_de_Lagrange" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Point de Lagrange sur Wikipédia</a> : l'article complet pour approfondir la mécanique céleste.</li>
+                            <li><a href="https://www.polytechnique-insights.com/tribunes/espace/satellites-limportance-des-points-de-lagrange/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Satellites : l'importance des « points de Lagrange » sur Polytechnique Insights</a> : un dossier sur l'usage concret de ces zones par les agences spatiales.</li>
+                        </ul>
+                    </div>
+                </section>
 
                 <div class="text-center text-xs text-slate-400/80 pt-2 flex items-center justify-center gap-2">
                     <a href="https://www.gaillard-thierry.fr" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition">
