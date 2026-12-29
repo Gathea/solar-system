@@ -514,6 +514,18 @@ canvas {
     touch-action: none;
 }
 
+/* Compteur de date à largeur fixe pour éviter tout saut des onglets centraux */
+#solar-clock-badge {
+    width: 11rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+#solar-clock-badge .animate-pulse {
+    flex-shrink: 0;
+}
+
 /* Accessibilité : anneau de focus visible */
 :where(button, a, select, input):focus-visible {
     outline: 2px solid var(--accent-cyan);
