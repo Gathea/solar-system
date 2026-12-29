@@ -1,0 +1,556 @@
+<!doctype html>
+<html dir="ltr" lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0b1021">
+    <meta name="author" content="Thierry P. Gaillard">
+    <meta name="robots" content="max-image-preview:large">
+    <title>Système Solaire &amp; Inclinaison de la Terre par Thierry P. Gaillard</title>
+    <meta name="description" content="Comprenez le fonctionnement du système solaire et l'inclinaison de la Terre grâce à cette application Web ludique et interactive destinée à tous.">
+    <link rel="canonical" href="https://www.gaillard-thierry.fr/outils/systeme-solaire/">
+    <link rel="alternate" hreflang="fr-fr" href="https://www.gaillard-thierry.fr/outils/systeme-solaire/">
+
+    <!-- Open Graph (Facebook, LinkedIn, Discord, WhatsApp...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Thierry P. Gaillard">
+    <meta property="og:title" content="Système Solaire &amp; Inclinaison de la Terre par Thierry P. Gaillard">
+    <meta property="og:description" content="Comprenez le fonctionnement du système solaire et l'inclinaison de la Terre grâce à cette application Web ludique et interactive destinée à tous.">
+    <meta property="og:url" content="https://www.gaillard-thierry.fr/outils/systeme-solaire/">
+    <meta property="og:image" content="https://www.gaillard-thierry.fr/images/outils/systeme-solaire-graph.jpg">
+    <meta property="og:image:secure_url" content="https://www.gaillard-thierry.fr/images/outils/systeme-solaire-graph.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Simulation interactive du système solaire et de l'inclinaison de la Terre">
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@gathea69">
+    <meta name="twitter:creator" content="@gathea69">
+    <meta name="twitter:title" content="Système Solaire &amp; Inclinaison de la Terre par Thierry P. Gaillard">
+    <meta name="twitter:description" content="Comprenez le fonctionnement du système solaire et l'inclinaison de la Terre grâce à cette application Web ludique et interactive destinée à tous.">
+    <meta name="twitter:image" content="https://www.gaillard-thierry.fr/images/outils/systeme-solaire-graph.jpg">
+    <meta name="twitter:image:alt" content="Simulation interactive du système solaire et de l'inclinaison de la Terre">
+
+    <!-- Favicon généré à partir du logo -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fcd34d'/%3E%3Cstop offset='50%25' stop-color='%23f97316'/%3E%3Cstop offset='100%25' stop-color='%23ca8a04'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%230f172a' stroke-linecap='round' transform='translate(10,10) scale(1.83)'%3E%3Ccircle cx='12' cy='12' r='4' stroke-width='2'/%3E%3Cellipse cx='12' cy='12' rx='10' ry='4' stroke-width='1.5' transform='rotate(-23 12 12)'/%3E%3C/g%3E%3C/svg%3E">
+    <!-- Polices Inter (optionnel, repli propre sur sans-serif hors ligne) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="systeme-solaire.css?v=26.12.29">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "SoftwareApplication",
+                    "@id": "https://www.gaillard-thierry.fr/outils/systeme-solaire/#app",
+                    "name": "Système Solaire & Inclinaison de la Terre",
+                    "applicationCategory": "EducationalApplication",
+                    "operatingSystem": "Web",
+                    "url": "https://www.gaillard-thierry.fr/outils/systeme-solaire/",
+                    "image": [
+                        "https://www.gaillard-thierry.fr/images/outils/systeme-solaire-graph.jpg"
+                    ],
+                    "description": "Application Web interactive simulant le système solaire (orbites de Kepler, éphémérides J2000.0, planètes naines, points de Lagrange) et l'inclinaison de la Terre.",
+                    "datePublished": "2026-12-29",
+                    "dateModified": "2026-12-29",
+                    "inLanguage": "fr-FR",
+                    "offers": {
+                        "@type": "Offer",
+                        "price": "0",
+                        "priceCurrency": "EUR"
+                    },
+                    "author": {
+                        "@id": "https://www.gaillard-thierry.fr/a-propos/#person"
+                    },
+                    "publisher": {
+                        "@id": "https://www.gaillard-thierry.fr/a-propos/#person"
+                    },
+                    "mainEntityOfPage": {
+                        "@id": "https://www.gaillard-thierry.fr/outils/systeme-solaire/#webpage"
+                    }
+                },
+                {
+                    "@type": "WebPage",
+                    "@id": "https://www.gaillard-thierry.fr/outils/systeme-solaire/#webpage",
+                    "url": "https://www.gaillard-thierry.fr/outils/systeme-solaire/",
+                    "name": "Système Solaire & Inclinaison de la Terre par Thierry P. Gaillard",
+                    "inLanguage": "fr-FR",
+                    "isPartOf": {
+                        "@id": "https://www.gaillard-thierry.fr/#website"
+                    }
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": 1,
+                            "name": "Accueil",
+                            "item": "https://www.gaillard-thierry.fr"
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 2,
+                            "name": "Outils",
+                            "item": "https://www.gaillard-thierry.fr/outils/"
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 3,
+                            "name": "Système Solaire & Inclinaison",
+                            "item": "https://www.gaillard-thierry.fr/outils/systeme-solaire/"
+                        }
+                    ]
+                }
+            ]
+        }
+    </script>
+</head>
+<body class="relative">
+
+    <!-- Barre de navigation supérieure -->
+    <header class="glass-panel z-30 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-300 via-orange-500 to-yellow-600 shadow-lg shadow-amber-500/30 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="4" stroke-width="2"></circle>
+                    <ellipse cx="12" cy="12" rx="10" ry="4" stroke-width="1.5" transform="rotate(-23 12 12)"></ellipse>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight">Système Solaire & Inclinaison</h1>
+                <p class="text-[11px] text-cyan-300/90 hidden sm:block">Vitesses proportionnelles, climat et cycles de la vie</p>
+            </div>
+        </div>
+
+        <!-- Sélecteur de Mode -->
+        <div id="nav-mode-switcher" class="flex items-center bg-slate-900/90 p-1 rounded-xl border border-white/10">
+            <button type="button" id="btn-mode-solar" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 shadow-sm">
+                🌌 Système Solaire
+            </button>
+            <button type="button" id="btn-mode-earth" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-slate-400 hover:text-white border border-transparent">
+                🌍 Focus Terre (23,4°)
+            </button>
+            <button type="button" id="btn-mode-guide" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-slate-400 hover:text-white border border-transparent">
+                📖 Explications
+            </button>
+        </div>
+
+        <!-- Indicateur de date simulée (Mode Système Solaire) -->
+        <div id="solar-clock-badge" class="hidden md:flex items-center gap-2 bg-slate-900/60 px-3 py-1.5 rounded-lg border border-white/10 text-xs font-mono text-amber-300">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span id="sim-time-display">Jour 0.0 (An 0.00)</span>
+        </div>
+    </header>
+
+    <!-- Zone principale (Canvas + Panneaux superposés) -->
+    <main class="relative flex-1 overflow-hidden w-full">
+
+        <!-- ================= VUE 1 : SYSTÈME SOLAIRE ================= -->
+        <div id="view-solar" class="absolute inset-0 w-full h-full">
+            <canvas id="solarCanvas" role="img" aria-label="Simulation interactive des orbites elliptiques du système solaire"></canvas>
+
+            <!-- Bouton de réaffichage flottant lorsque la barre du bas est masquée -->
+            <button type="button" id="btn-show-controls-floating" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-30 px-3.5 py-1.5 rounded-xl glass-panel text-cyan-300 hover:text-white border border-cyan-400/40 text-xs font-medium transition shadow-lg">
+                Afficher les contrôles
+            </button>
+
+            <!-- Contrôles flottants en bas -->
+            <div id="solar-controls-bar" class="absolute glass-panel rounded-2xl p-3 sm:p-4 shadow-2xl z-20 flex flex-col gap-3 transition-all duration-300">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-col items-stretch gap-2 shrink-0 min-w-[140px]">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" id="btn-play-pause" class="flex-1 px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 font-semibold text-xs transition-all flex items-center justify-center gap-1.5 shadow-lg shadow-cyan-500/20">
+                                <span id="icon-play-pause">⏸</span>
+                                <span id="text-play-pause">Pause</span>
+                            </button>
+                            <button type="button" id="btn-reset-solar" class="w-9 h-9 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white border border-white/10 transition flex items-center justify-center text-sm" title="Réinitialiser la simulation" aria-label="Réinitialiser la simulation">
+                                ↺
+                            </button>
+                        </div>
+                        <div class="flex flex-col gap-0.5 bg-slate-950/50 p-1 rounded-xl border border-white/5">
+                            <button type="button" id="btn-toggle-labels" class="w-full px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all flex items-center justify-between gap-2 bg-cyan-500/15 text-cyan-200 border border-cyan-400/25">
+                                <span>Étiquettes</span>
+                                <span class="toggle-dot w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] transition-all"></span>
+                            </button>
+                            <button type="button" id="btn-toggle-dwarfs" class="w-full px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all flex items-center justify-between gap-2 text-slate-400 hover:text-slate-200 hover:bg-white/5 border border-transparent">
+                                <span>Planètes naines</span>
+                                <span class="toggle-dot w-2 h-2 rounded-full bg-slate-600 transition-all"></span>
+                            </button>
+                            <button type="button" id="btn-toggle-lagrange" class="w-full px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all flex items-center justify-between gap-2 text-slate-400 hover:text-slate-200 hover:bg-white/5 border border-transparent">
+                                <span>Lagrange</span>
+                                <span class="toggle-dot w-2 h-2 rounded-full bg-slate-600 transition-all"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Curseur : Vitesse du temps -->
+                    <div class="flex-1 min-w-[160px] flex flex-col gap-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="speed-slider" class="text-[11px] font-medium text-slate-300">Vitesse du temps</label>
+                            <span id="speed-label" class="text-[11px] font-mono text-amber-300 font-semibold">30.0 jours / s</span>
+                        </div>
+                        <input type="range" id="speed-slider" min="0" max="100" value="57" class="w-full gold-slider">
+                        <div class="flex items-center gap-1 mt-0.5">
+                            <button type="button" class="speed-preset-btn flex-1 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-300 border border-white/10 transition" data-dps="1">1 j/s</button>
+                            <button type="button" class="speed-preset-btn flex-1 py-0.5 rounded bg-amber-500/25 text-amber-200 border border-amber-400/60 text-[10px] font-semibold transition" data-dps="30">30 j/s</button>
+                            <button type="button" class="speed-preset-btn flex-1 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-300 border border-white/10 transition" data-dps="365.25">1 an/s</button>
+                            <button type="button" class="speed-preset-btn flex-1 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-300 border border-white/10 transition" data-dps="3652.5">10 ans/s</button>
+                        </div>
+                    </div>
+
+                    <!-- Curseur : Exagération de l'excentricité -->
+                    <div class="flex-1 min-w-[140px] flex flex-col gap-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="ecc-slider" class="text-[11px] font-medium text-slate-300">Excentricité</label>
+                            <span id="ecc-label" class="text-[11px] font-mono text-cyan-300 font-semibold">1× (réelle)</span>
+                        </div>
+                        <input type="range" id="ecc-slider" min="1" max="4" step="0.1" value="1" class="w-full">
+                        <div class="flex justify-between text-[10px] text-slate-400">
+                            <span>1× (réelle)</span>
+                            <span>4× (max)</span>
+                        </div>
+                    </div>
+
+                    <!-- Boutons Masquer & Aide -->
+                    <div class="flex flex-col gap-1.5 shrink-0 self-start">
+                        <button type="button" id="btn-toggle-controls" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 text-[11px] font-medium transition">
+                            Masquer
+                        </button>
+                        <button type="button" id="btn-open-help" command="show-modal" commandfor="help-modal" class="px-2.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 text-[11px] font-medium transition">
+                            ? Aide
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Accès rapide aux astres -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400 mr-1 shrink-0">Astres :</span>
+                    <div id="planet-quick-bar" class="flex items-center gap-1.5"></div>
+                </div>
+            </div>
+
+            <!-- Copyright discret en bas -->
+            <div id="solar-footer-credit" class="absolute z-20 text-[10px] text-slate-400/80 flex items-center gap-2">
+                <a href="https://www.gaillard-thierry.fr" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition">
+                    &copy; Thierry P. Gaillard
+                </a>
+            </div>
+
+            <!-- Panneau latéral d'informations sur l'astre sélectionné -->
+            <aside id="solar-info-panel" class="absolute glass-panel rounded-2xl p-3.5 sm:p-4 shadow-2xl z-30 transition-all duration-300 overflow-y-auto">
+                <div id="solar-info-header" class="flex items-start justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-3">
+                        <div id="info-dot" class="w-10 h-10 rounded-full shadow-lg shrink-0 border border-white/20 overflow-hidden bg-slate-900">
+                            <img id="info-photo" src="images/earth.webp" alt="Terre" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h2 id="info-name" class="text-lg font-bold text-white leading-tight">Terre</h2>
+                            <p id="info-type" class="text-xs text-cyan-300">Planète tellurique</p>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-toggle-info" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 text-[11px] font-medium transition shrink-0">
+                        Masquer
+                    </button>
+                </div>
+
+                <div id="solar-info-body">
+                    <p id="info-desc" class="text-xs text-slate-300 leading-relaxed mb-4"></p>
+
+                    <!-- Grille de données astrophysiques -->
+                    <div class="grid grid-cols-2 gap-2 mb-3">
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">Période orbitale</div>
+                            <div id="info-orbital-period" class="text-xs sm:text-sm font-semibold text-white mt-0.5 font-mono">365,25 j</div>
+                        </div>
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">Vitesse orbitale</div>
+                            <div id="info-orbital-speed" class="text-xs sm:text-sm font-semibold text-amber-300 mt-0.5 font-mono">29,78 km/s</div>
+                        </div>
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">Rotation propre</div>
+                            <div id="info-rotation-period" class="text-xs sm:text-sm font-semibold text-cyan-300 mt-0.5 font-mono">23h 56m</div>
+                        </div>
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">Vitesse rotation</div>
+                            <div id="info-rotation-speed" class="text-xs sm:text-sm font-semibold text-sky-300 mt-0.5 font-mono">1 674 km/h</div>
+                        </div>
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">Excentricité (e)</div>
+                            <div id="info-eccentricity" class="text-xs sm:text-sm font-semibold text-pink-300 mt-0.5 font-mono">0,0167</div>
+                        </div>
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">Inclinaison axiale</div>
+                            <div id="info-tilt" class="text-xs sm:text-sm font-semibold text-emerald-300 mt-0.5 font-mono">23,44°</div>
+                        </div>
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5 col-span-2">
+                            <div class="text-[10px] text-slate-400 uppercase">Argument périhélie</div>
+                            <div id="info-perihelion-arg" class="text-xs sm:text-sm font-semibold text-purple-300 mt-0.5 font-mono">103°</div>
+                        </div>
+                    </div>
+
+                    <!-- Barre de comparaison relative des vitesses orbitales -->
+                    <div class="mb-4">
+                        <div class="flex justify-between text-[11px] mb-1">
+                            <span class="text-slate-400">Vitesse orbitale vs Mercure (max)</span>
+                            <span id="info-speed-ratio" class="text-amber-300 font-mono">63%</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="info-speed-bar" class="h-full bg-gradient-to-r from-cyan-400 to-amber-400 rounded-full transition-all duration-500" style="width: 63%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bouton dédié pour ouvrir le Focus Terre -->
+                    <button type="button" id="btn-panel-focus-earth" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-cyan-500/25 transition flex items-center justify-center gap-2">
+                        <span>🔍</span>
+                        <span>Explorer l'inclinaison de la Terre</span>
+                    </button>
+                </div>
+            </aside>
+        </div>
+
+        <!-- ================= VUE 2 : FOCUS TERRE (INCLINAISON & CLIMAT) ================= -->
+        <div id="view-earth" class="absolute inset-0 w-full h-full hidden flex-col lg:flex-row">
+            <div class="relative flex-1 min-h-[45%] lg:min-h-0">
+                <canvas id="earthCanvas" role="img" aria-label="Simulation interactive de l'inclinaison de la Terre et des saisons"></canvas>
+
+                <!-- Badges flottants date & saison -->
+                <div id="earth-top-badges" class="absolute top-3 left-3 flex flex-col items-start gap-2 z-10 max-w-lg">
+                    <div class="flex flex-wrap gap-2">
+                        <span id="earth-date-badge" class="glass-panel px-3 py-1.5 rounded-xl text-xs font-mono font-semibold text-amber-300 border border-amber-400/30">21 Juin</span>
+                        <span id="earth-season-badge" class="glass-panel px-3 py-1.5 rounded-xl text-xs font-medium text-cyan-200 border border-cyan-400/30">Été (Nord) / Hiver (Sud)</span>
+                    </div>
+                    <!-- Encart pédagogique affiché uniquement en "Vue des angles" -->
+                    <div id="earth-angles-note" class="hidden glass-panel px-3 py-2 rounded-xl text-[11px] leading-relaxed text-slate-200 border border-amber-400/40 bg-slate-900/90">
+                        <strong class="text-amber-300">Note pédagogique :</strong> en réalité, <strong class="text-white">l'axe de la Terre ne change jamais d'orientation</strong> dans l'espace. Cette vue schématique sert uniquement à montrer que les rayons du Soleil ne frappent pas la surface sous le même angle selon les saisons.
+                    </div>
+                </div>
+
+                <!-- Contrôles de l'orbite et des vues imposées -->
+                <div id="earth-bottom-controls" class="absolute bottom-3 left-3 flex flex-wrap items-center gap-2 z-10">
+                    <button type="button" id="btn-earth-orbit-play" class="glass-panel px-3 py-1 rounded-lg text-[11px] font-semibold text-amber-200 hover:text-white border border-amber-400/40 bg-amber-500/25 transition">
+                        ⏸ Pause orbite
+                    </button>
+                    <button type="button" id="btn-reset-earth-cam" class="glass-panel px-2.5 py-1 rounded-lg text-[11px] font-semibold text-cyan-200 hover:text-white border border-cyan-400/50 bg-cyan-500/20 transition">
+                        🌐 Vue 3D par défaut
+                    </button>
+                    <button type="button" id="btn-profile-earth-cam" class="glass-panel px-2.5 py-1 rounded-lg text-[11px] text-slate-300 hover:text-white border border-white/10 transition">
+                        📐 Vue de profil (23,4°)
+                    </button>
+                    <button type="button" id="btn-angles-earth-cam" class="glass-panel px-2.5 py-1 rounded-lg text-[11px] text-slate-300 hover:text-white border border-white/10 transition">
+                        ☀️ Vue des angles
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panneau interactif de contrôle et d'analyse climatique (Focus Terre) -->
+            <aside class="w-full lg:w-96 max-h-[55%] lg:max-h-full overflow-y-auto glass-panel border-t lg:border-t-0 lg:border-l border-white/10 p-4 space-y-4 shrink-0">
+                <!-- Note pédagogique dédiée mobile (< 768px) en "Vue des angles" -->
+                <div id="earth-angles-note-mobile" class="hidden rounded-xl p-3 text-xs leading-relaxed text-slate-200 border border-amber-400/40 bg-amber-500/10">
+                    <strong class="text-amber-300">Note pédagogique :</strong> en réalité, <strong class="text-white">l'axe de la Terre ne change jamais d'orientation</strong> dans l'espace. Cette vue schématique sert uniquement à montrer que les rayons du Soleil ne frappent pas la surface sous le même angle selon les saisons.
+                </div>
+
+                <!-- 1. Position sur l'orbite (Date & Saisons) -->
+                <div class="bg-slate-900/70 rounded-xl p-3.5 border border-white/10 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label for="orbit-day-slider" class="text-xs font-semibold text-amber-300 uppercase tracking-wider">📅 Date de l'année</label>
+                        <span class="text-[11px] text-slate-400">Position orbitale</span>
+                    </div>
+                    <input type="range" id="orbit-day-slider" min="0" max="365" value="172" class="w-full gold-slider">
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button type="button" class="season-jump-btn py-1 px-1.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-[10px] text-slate-300 hover:text-amber-200 border border-white/10 transition" data-day="80">21 Mar<br>Print.</button>
+                        <button type="button" class="season-jump-btn py-1 px-1.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-[10px] text-slate-300 hover:text-amber-200 border border-white/10 transition" data-day="172">21 Juin<br>Été (N)</button>
+                        <button type="button" class="season-jump-btn py-1 px-1.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-[10px] text-slate-300 hover:text-amber-200 border border-white/10 transition" data-day="266">23 Sept<br>Autom.</button>
+                        <button type="button" class="season-jump-btn py-1 px-1.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-[10px] text-slate-300 hover:text-amber-200 border border-white/10 transition" data-day="355">21 Déc<br>Hiver (N)</button>
+                    </div>
+                </div>
+
+                <!-- 2. Inclinaison de l'axe terrestre -->
+                <div class="bg-slate-900/70 rounded-xl p-3.5 border border-white/10 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label for="tilt-slider" class="text-xs font-semibold text-cyan-300 uppercase tracking-wider">🧭 Inclinaison de l'axe</label>
+                        <span id="tilt-value-label" class="text-xs font-mono font-bold text-cyan-200">23.44°</span>
+                    </div>
+                    <input type="range" id="tilt-slider" min="0" max="90" step="0.01" value="23.44" class="w-full">
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button type="button" class="tilt-preset-btn py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 border border-white/10 transition" data-tilt="0">0°</button>
+                        <button type="button" class="tilt-preset-btn py-1.5 rounded-lg text-xs font-medium bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 transition" data-tilt="23.44">23,4°</button>
+                        <button type="button" class="tilt-preset-btn py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 border border-white/10 transition" data-tilt="45">45°</button>
+                        <button type="button" class="tilt-preset-btn py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 border border-white/10 transition" data-tilt="90">90°</button>
+                    </div>
+                    <p id="tilt-consequence-text" class="text-[11px] text-slate-300 leading-relaxed pt-1"></p>
+                </div>
+
+                <!-- 3. Latitude observée & Durée jour/nuit -->
+                <div class="bg-slate-900/70 rounded-xl p-3.5 border border-white/10 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="latitude-select" class="text-xs font-semibold text-rose-300 uppercase tracking-wider">📍 Latitude observée</label>
+                        <span id="lat-badge" class="text-xs font-mono text-rose-300 font-semibold">48.9° N</span>
+                    </div>
+                    <select id="latitude-select" class="w-full bg-slate-800 text-slate-200 text-xs rounded-lg p-2 border border-white/10">
+                        <option value="89.5">Pôle Nord (89,5° N)</option>
+                        <option value="66.5">Cercle polaire arctique (66,5° N)</option>
+                        <option value="48.85" selected>Paris / France (48,9° N)</option>
+                        <option value="23.44">Tropique du Cancer (23,4° N)</option>
+                        <option value="0">Équateur (0°)</option>
+                        <option value="-34.6">Buenos Aires / Hémisphère Sud (34,6° S)</option>
+                        <option value="-89.5">Pôle Sud (89,5° S)</option>
+                    </select>
+
+                    <!-- Métriques Jour / Ensoleillement -->
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="bg-slate-950/60 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">Durée du jour</div>
+                            <div id="metric-day-length" class="text-base font-bold text-amber-300 font-mono mt-0.5">16h 10m</div>
+                            <div id="metric-night-length" class="text-[10px] text-slate-400 font-mono">Nuit : 7h 50m</div>
+                        </div>
+                        <div class="bg-slate-950/60 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">Énergie solaire</div>
+                            <div id="metric-insolation" class="text-base font-bold text-cyan-300 font-mono mt-0.5">90%</div>
+                            <div id="metric-sun-angle" class="text-[10px] text-slate-400 font-mono">Hauteur max : 64.6°</div>
+                        </div>
+                    </div>
+
+                    <!-- Barre visuelle Jour / Nuit -->
+                    <div>
+                        <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-slate-950 border border-white/10">
+                            <div id="bar-day" class="h-full bg-gradient-to-r from-amber-400 to-yellow-300 transition-all duration-300" style="width: 67%"></div>
+                            <div id="bar-night" class="h-full bg-indigo-950 transition-all duration-300" style="width: 33%"></div>
+                        </div>
+                        <div id="polar-status" class="text-[11px] font-medium text-emerald-300 mt-1.5 text-center">Cycle jour / nuit normal</div>
+                    </div>
+                </div>
+
+                <!-- 4. Impact sur la vie et le climat -->
+                <div class="bg-emerald-500/15 rounded-xl p-3.5 border border-emerald-400/20 space-y-2">
+                    <div class="text-xs font-semibold text-emerald-300 uppercase tracking-wider">🌱 Impact sur le climat & la vie</div>
+                    <div id="life-impact-content" class="text-xs text-slate-200 leading-relaxed space-y-1.5"></div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- ================= VUE 3 : EXPLICATIONS PÉDAGOGIQUES ================= -->
+        <div id="view-guide" class="absolute inset-0 w-full h-full hidden overflow-y-auto bg-[#0b1021] px-4 py-6 sm:px-8 sm:py-8">
+            <div class="max-w-4xl mx-auto space-y-6 pb-12">
+                <div class="glass-panel rounded-2xl p-6 border border-cyan-400/20">
+                    <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">📖 Comprendre cette simulation</h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Cette application illustre les lois physiques qui régissent le mouvement des planètes autour du Soleil et montre comment l'inclinaison de la Terre gouverne les saisons, le climat et les cycles de la vie.
+                        <strong class="text-cyan-200">Les vitesses des astres sont strictement proportionnelles entre elles par rapport à la réalité, et les saisons, les positions planétaires ainsi que les dates du calendrier sont respectées.</strong>
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- Section 1 : Lois de Kepler -->
+                    <section class="glass-panel rounded-2xl p-5 border border-white/10 space-y-2.5">
+                        <h3 class="text-base font-semibold text-amber-300">1. Les orbites elliptiques de Kepler</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Les planètes ne décrivent pas des cercles parfaits mais des <strong class="text-white">ellipses</strong> dont le Soleil occupe l'un des deux foyers. Chaque planète passe par un point le plus proche (<span class="text-orange-300 font-medium">Périhélie</span>) où elle accélère, et un point le plus éloigné (<span class="text-blue-300 font-medium">Aphélie</span>) où elle ralentit.
+                        </p>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Le curseur <strong class="text-slate-200">Excentricité</strong> démarre à <span class="font-mono text-cyan-300">1× (réelle)</span> et permet d'amplifier la forme des ellipses jusqu'à <span class="font-mono text-cyan-300">4×</span> pour mieux visualiser ce phénomène.
+                        </p>
+                    </section>
+
+                    <!-- Section 2 : Vitesses proportionnelles & Éphémérides -->
+                    <section class="glass-panel rounded-2xl p-5 border border-white/10 space-y-2.5">
+                        <h3 class="text-base font-semibold text-cyan-300">2. Vitesses proportionnelles & dates réelles</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Les <strong class="text-white">vitesses de révolution et de rotation propre sont strictement proportionnelles entre elles par rapport à la réalité</strong> : Mercure boucle un tour en 88 jours, la Terre en 365,25 jours, Jupiter en 11,9 ans et Neptune en 165 ans.
+                        </p>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Les <strong class="text-white">positions initiales, les saisons et les dates du calendrier sont respectées</strong> grâce aux éphémérides astronomiques calculées depuis l'époque de référence <span class="font-mono text-amber-200">J2000.0</span>.
+                        </p>
+                    </section>
+
+                    <!-- Section 3 : Inclinaison & Saisons -->
+                    <section class="glass-panel rounded-2xl p-5 border border-white/10 space-y-2.5">
+                        <h3 class="text-base font-semibold text-emerald-300">3. Pourquoi l'inclinaison de 23,4° crée les saisons</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            L'axe de rotation de la Terre reste <strong class="text-white">toujours parallèle à lui-même</strong> dans l'espace (orienté vers l'étoile Polaire). Ce n'est pas la distance au Soleil qui crée les saisons (la Terre est d'ailleurs au plus près du Soleil en janvier !), mais l'angle d'arrivée des rayons solaires qui change au fil de l'orbite.
+                        </p>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Dans l'onglet <strong class="text-slate-200">Focus Terre</strong>, basculez entre la vue 3D et la vue de profil pour observer l'inclinaison constante de 23,4° et l'alternance jour/nuit au fil des saisons.
+                        </p>
+                    </section>
+
+                    <!-- Section 4 : Planètes naines & Lagrange -->
+                    <section class="glass-panel rounded-2xl p-5 border border-white/10 space-y-2.5">
+                        <h3 class="text-base font-semibold text-purple-300">4. Planètes naines & points de Lagrange</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Activez <strong class="text-purple-200">Planètes naines</strong> pour afficher Cérès, Pluton, Hauméa, Makémaké et Éris (dont les orbites très excentriques s'étendent loin dans la ceinture de Kuiper).
+                        </p>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Activez <strong class="text-emerald-300">Lagrange</strong> pour visualiser les 5 points d'équilibre gravitationnel <span class="font-mono text-emerald-300">L1 à L5</span> du système Soleil-Terre (où se trouve notamment le télescope spatial James-Webb en L2).
+                        </p>
+                    </section>
+                </div>
+
+                <div class="text-center text-xs text-slate-400/80 pt-2 flex items-center justify-center gap-2">
+                    <a href="https://www.gaillard-thierry.fr" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition">
+                        &copy; Thierry P. Gaillard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Fenêtre modale : Guide d'utilisation -->
+    <dialog id="help-modal" closedby="any" aria-labelledby="help-modal-title">
+        <div class="glass-panel rounded-2xl w-full p-5 shadow-2xl border border-cyan-400/30 max-h-[85vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300 font-bold" aria-hidden="true">?</div>
+                    <div>
+                        <h1 id="help-modal-title" class="text-base font-bold text-white leading-tight">Guide d'utilisation</h1>
+                        <p class="text-[11px] text-slate-400">Comprendre les réglages de la simulation</p>
+                    </div>
+                </div>
+                <button type="button" id="btn-close-help" command="close" commandfor="help-modal" aria-label="Fermer le guide d'utilisation" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 text-sm transition">✕</button>
+            </div>
+
+            <div class="space-y-4 text-xs text-slate-300 leading-relaxed">
+                <!-- Section Vitesse du temps -->
+                <div class="bg-slate-900/70 rounded-xl p-3.5 border border-white/10">
+                    <h3 class="text-xs font-semibold text-amber-300 uppercase tracking-wider mb-2">⏱ Vitesse du temps</h3>
+                    <p class="mb-2">Indique combien de temps simulé s'écoule à chaque seconde réelle devant votre écran :</p>
+                    <ul class="space-y-1.5 ml-1">
+                        <li><span class="font-mono text-amber-200 bg-slate-800 px-1.5 py-0.5 rounded">1 j/s</span> : <strong>1 jour par seconde</strong> — la Terre fait un tour en ~6 min (idéal pour observer les planètes intérieures).</li>
+                        <li><span class="font-mono text-amber-200 bg-slate-800 px-1.5 py-0.5 rounded">30 j/s</span> : <strong>1 mois par seconde</strong> — la Terre boucle son orbite en ~12 secondes.</li>
+                        <li><span class="font-mono text-amber-200 bg-slate-800 px-1.5 py-0.5 rounded">1 an/s</span> : <strong>1 année par seconde</strong> — idéal pour voir Saturne avancer nettement.</li>
+                        <li><span class="font-mono text-amber-200 bg-slate-800 px-1.5 py-0.5 rounded">10 ans/s</span> : <strong>10 années par seconde</strong> — permet d'observer les révolutions lentes de Saturne (~30 ans), Uranus (~84 ans) et Neptune (~165 ans).</li>
+                    </ul>
+                </div>
+
+                <!-- Section Exagération excentricité -->
+                <div class="bg-slate-900/70 rounded-xl p-3.5 border border-white/10">
+                    <h3 class="text-xs font-semibold text-cyan-300 uppercase tracking-wider mb-2">🪐 Exagération de l'excentricité</h3>
+                    <p class="mb-2">En réalité, la plupart des orbites elliptiques de Kepler (comme celle de la Terre, <span class="font-mono text-white">e = 0,0167</span>) sont si proches d'un cercle qu'on ne distingue pas leur aplatissement à l'œil nu.</p>
+                    <ul class="space-y-1.5 ml-1">
+                        <li><strong class="text-white">1× (réelle) :</strong> affiche les proportions exactes. Seules Mercure (<span class="font-mono">0,206</span>) et Mars (<span class="font-mono">0,093</span>) montrent un léger décentrage.</li>
+                        <li><strong class="text-white">2× à 4× :</strong> amplifie visuellement l'ellipse (plafonnée à <span class="font-mono">e = 0,85</span>) pour faire ressortir le <span class="text-orange-300 font-medium">Périhélie</span> (au plus près du Soleil), l'<span class="text-blue-300 font-medium">Aphélie</span> (au plus loin) et la différence avec le <strong>cercle de référence en pointillés</strong>.</li>
+                    </ul>
+                </div>
+
+                <!-- Astuce rapide -->
+                <div class="bg-slate-900/50 rounded-xl p-3 border border-white/5 text-[11px] text-slate-400">
+                    <strong class="text-slate-200">Astuce :</strong> cliquez sur n'importe quelle planète pour afficher ses données, ou double-cliquez sur la <strong>Terre</strong> pour ouvrir la vue <em>Focus Terre</em> (inclinaison, saisons et climat).
+                </div>
+            </div>
+
+            <button type="button" id="btn-ok-help" command="close" commandfor="help-modal" autofocus class="mt-4 w-full py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs sm:text-sm transition">
+                Compris
+            </button>
+        </div>
+    </dialog>
+
+    <script defer src="systeme-solaire.js?v=26.12.29"></script>
+
+</body>
+</html>
