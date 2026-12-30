@@ -1191,8 +1191,8 @@ function drawEarthTidesView(ctx, w, h) {
 
     const lowAng = bulgeAng + Math.PI / 2;
     ctx.fillStyle = '#94a3b8';
-    ctx.fillText('Marée basse', cx + Math.cos(lowAng) * (earthR * 1.34), cy + Math.sin(lowAng) * (earthR * 1.34));
-    ctx.fillText('Marée basse', cx - Math.cos(lowAng) * (earthR * 1.34), cy - Math.sin(lowAng) * (earthR * 1.34));
+    ctx.fillText('Marée basse', cx + Math.cos(lowAng) * (earthR * 1.48), cy + Math.sin(lowAng) * (earthR * 1.48));
+    ctx.fillText('Marée basse', cx - Math.cos(lowAng) * (earthR * 1.48), cy - Math.sin(lowAng) * (earthR * 1.48));
     ctx.textBaseline = 'alphabetic';
 
     // 4. Globe terrestre solide en rotation rapide (~24 h)
@@ -2041,6 +2041,7 @@ function initEventListeners() {
     // Contrôles Focus Terre
     const btnOrbitPlay = document.getElementById('btn-earth-orbit-play');
     const btnOrbitSliderPlay = document.getElementById('btn-orbit-slider-play');
+    const btnTidesPlay = document.getElementById('btn-tides-play');
     const updateOrbitPlayBtn = () => {
         if (btnOrbitPlay) {
             btnOrbitPlay.textContent = isEarthOrbitPlaying ? '⏸ Pause orbite' : '▶ Animer l\'orbite';
@@ -2053,6 +2054,12 @@ function initEventListeners() {
             btnOrbitSliderPlay.setAttribute('aria-label', label);
             btnOrbitSliderPlay.title = label;
         }
+        if (btnTidesPlay) {
+            btnTidesPlay.textContent = isEarthOrbitPlaying ? '⏸' : '▶';
+            const label = isEarthOrbitPlaying ? 'Mettre en pause la rotation' : 'Relancer la rotation';
+            btnTidesPlay.setAttribute('aria-label', label);
+            btnTidesPlay.title = label;
+        }
     };
     const toggleEarthOrbit = () => {
         isEarthOrbitPlaying = !isEarthOrbitPlaying;
@@ -2060,6 +2067,57 @@ function initEventListeners() {
     };
     btnOrbitPlay?.addEventListener('click', toggleEarthOrbit);
     btnOrbitSliderPlay?.addEventListener('click', toggleEarthOrbit);
+    btnTidesPlay?.addEventListener('click', toggleEarthOrbit);
+
+    const updateTidesPanelUI = () => {
+        const hours = ((tidesDays % 1) + 1) % 1 * 24;
+        const hrs = Math.floor(hours);
+        const mins = Math.floor((hours - hrs) * 60);
+        const hourLabel = document.getElementById('tides-hour-label');
+        if (hourLabel) hourLabel.textContent = `${String(hrs).padStart(2, '0')} h ${String(mins).padStart(2, '0')}`;
+        const tidesSlider = document.getElementById('tides-hour-slider');
+        if (tidesSlider) tidesSlider.value = hours.toFixed(1);
+
+        const moonAng = -((tidesDays / MOON_PERIOD_DAYS) * Math.PI * 2);
+        const bulgeAng = moonAng - 0.22;
+        const fastSpin = -(tidesDays * Math.PI * 2);
+        const levelPct = Math.round(Math.pow(Math.cos(fastSpin - bulgeAng), 2) * 100);
+        const isHigh = levelPct >= 50;
+
+        const statusBadge = document.getElementById('tides-status-badge');
+        if (statusBadge) {
+            statusBadge.textContent = isHigh ? 'Marée haute' : 'Marée basse';
+            statusBadge.className = isHigh ? 'text-xs font-semibold text-amber-300' : 'text-xs font-semibold text-slate-300';
+        }
+        const heightBar = document.getElementById('tides-height-bar');
+        if (heightBar) heightBar.style.width = `${Math.max(8, levelPct)}%`;
+    };
+
+    const tidesSlider = document.getElementById('tides-hour-slider');
+    tidesSlider?.addEventListener('input', () => {
+        isEarthOrbitPlaying = false;
+        updateOrbitPlayBtn();
+        const h = Number(tidesSlider.value);
+        const moonAng = -((tidesDays / MOON_PERIOD_DAYS) * Math.PI * 2);
+        const bulgeAng = moonAng - 0.22;
+        // Positionner la plage par rapport au bourrelet actuel pour que 0 h = Marée haute, 6 h = Marée basse
+        const targetAngle = bulgeAng - (h / 24) * Math.PI * 2;
+        tidesDays = Math.floor(tidesDays) + ((-targetAngle / (Math.PI * 2)) % 1 + 1) % 1;
+        updateTidesPanelUI();
+    });
+
+    document.querySelectorAll('.tides-jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            isEarthOrbitPlaying = false;
+            updateOrbitPlayBtn();
+            const h = Number(btn.dataset.hour);
+            const moonAng = -((tidesDays / MOON_PERIOD_DAYS) * Math.PI * 2);
+            const bulgeAng = moonAng - 0.22;
+            const targetAngle = bulgeAng - (h / 24) * Math.PI * 2;
+            tidesDays = Math.floor(tidesDays) + ((-targetAngle / (Math.PI * 2)) % 1 + 1) % 1;
+            updateTidesPanelUI();
+        });
+    });
 
     const orbitSlider = document.getElementById('orbit-day-slider');
     orbitSlider?.addEventListener('input', () => {
@@ -2110,6 +2168,8 @@ function initEventListeners() {
     const anglesNoteMobile = document.getElementById('earth-angles-note-mobile');
     const tidesNote = document.getElementById('earth-tides-note');
     const tidesNoteMobile = document.getElementById('earth-tides-note-mobile');
+    const seasonsPanel = document.getElementById('earth-seasons-panel');
+    const tidesPanel = document.getElementById('earth-tides-panel');
     const activeCamCls = 'glass-panel px-2.5 py-1 rounded-lg text-[11px] font-semibold text-cyan-200 hover:text-white border border-cyan-400/50 bg-cyan-500/20 transition';
     const inactiveCamCls = 'glass-panel px-2.5 py-1 rounded-lg text-[11px] text-slate-300 hover:text-white border border-white/10 transition';
 
@@ -2130,6 +2190,8 @@ function initEventListeners() {
         if (anglesNoteMobile) anglesNoteMobile.classList.toggle('hidden', mode !== 'angles');
         if (tidesNote) tidesNote.classList.toggle('hidden', mode !== 'tides');
         if (tidesNoteMobile) tidesNoteMobile.classList.toggle('hidden', mode !== 'tides');
+        if (seasonsPanel) seasonsPanel.classList.toggle('hidden', mode === 'tides');
+        if (tidesPanel) tidesPanel.classList.toggle('hidden', mode !== 'tides');
     };
 
     btnDefaultCam?.addEventListener('click', () => setEarthViewMode('3d'));
@@ -2204,12 +2266,33 @@ function animate(timestamp) {
         earthSpinAngle += dt * 1.1;
         if (isEarthOrbitPlaying) {
             earthDayOfYear = (earthDayOfYear + dt * 24) % 365.25;
-            tidesDays += dt * 1.5;
+            tidesDays += dt * 0.16;
             if (timestamp - lastInfoRefresh > 80) {
                 lastInfoRefresh = timestamp;
                 const orbitSlider = document.getElementById('orbit-day-slider');
                 if (orbitSlider) orbitSlider.value = Math.floor(earthDayOfYear);
                 updateEarthFocusUI();
+                if (earthViewMode === 'tides') {
+                    const hours = (((tidesDays % 1) + 1) % 1) * 24;
+                    const hrs = Math.floor(hours);
+                    const mins = Math.floor((hours - hrs) * 60);
+                    const hourLabel = document.getElementById('tides-hour-label');
+                    if (hourLabel) hourLabel.textContent = `${String(hrs).padStart(2, '0')} h ${String(mins).padStart(2, '0')}`;
+                    const tidesSlider = document.getElementById('tides-hour-slider');
+                    if (tidesSlider) tidesSlider.value = hours.toFixed(1);
+                    const moonAng = -((tidesDays / MOON_PERIOD_DAYS) * Math.PI * 2);
+                    const bulgeAng = moonAng - 0.22;
+                    const fastSpin = -(tidesDays * Math.PI * 2);
+                    const levelPct = Math.round(Math.pow(Math.cos(fastSpin - bulgeAng), 2) * 100);
+                    const isHigh = levelPct >= 50;
+                    const statusBadge = document.getElementById('tides-status-badge');
+                    if (statusBadge) {
+                        statusBadge.textContent = isHigh ? 'Marée haute' : 'Marée basse';
+                        statusBadge.className = isHigh ? 'text-xs font-semibold text-amber-300' : 'text-xs font-semibold text-slate-300';
+                    }
+                    const heightBar = document.getElementById('tides-height-bar');
+                    if (heightBar) heightBar.style.width = `${Math.max(8, levelPct)}%`;
+                }
             }
         }
         drawEarthFocus();
