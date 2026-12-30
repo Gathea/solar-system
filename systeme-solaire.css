@@ -351,19 +351,16 @@ html, body {
     justify-content: center;
 }
 
-/* Notes pédagogiques Vue des angles & Effet de marée : sur le canvas en desktop, dans le panneau sur mobile */
-#earth-angles-note-mobile,
-#earth-tides-note-mobile {
+/* Note pédagogique Vue des angles : sur le canvas en desktop, dans le panneau sur mobile */
+#earth-angles-note-mobile {
     display: none;
 }
 
 @media (max-width: 767px) {
-    #earth-angles-note,
-    #earth-tides-note {
+    #earth-angles-note {
         display: none !important;
     }
-    #earth-angles-note-mobile:not(.hidden),
-    #earth-tides-note-mobile:not(.hidden) {
+    #earth-angles-note-mobile:not(.hidden) {
         display: block;
     }
     #earth-bottom-controls {

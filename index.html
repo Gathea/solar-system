@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html dir="ltr" lang="fr">
 <head>
     <meta charset="utf-8">
@@ -6,11 +6,12 @@
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#0b1021">
     <meta name="author" content="Thierry P. Gaillard">
-    <meta name="robots" content="max-image-preview:large">
+    <meta name="robots" content="noindex, follow">
     <title>Système Solaire &amp; Inclinaison de la Terre par Thierry P. Gaillard</title>
     <meta name="description" content="Comprenez le fonctionnement du système solaire et l'inclinaison de la Terre grâce à cette application Web ludique et interactive destinée à tous.">
-    <link rel="canonical" href="https://www.gaillard-thierry.fr/outils/systeme-solaire/">
-    <link rel="alternate" hreflang="fr-fr" href="https://www.gaillard-thierry.fr/outils/systeme-solaire/">
+    <link rel="canonical" href="https://www.gaillard-thierry.fr/outils/systeme-solaire/app/">
+    <link rel="alternate" hreflang="fr-fr" href="https://www.gaillard-thierry.fr/outils/systeme-solaire/app/">
+    <link rel="manifest" href="../../../manifest.json">
 
     <!-- Open Graph (Facebook, LinkedIn, Discord, WhatsApp...) -->
     <meta property="og:type" content="website">
@@ -329,17 +330,13 @@
 
                 <!-- Badges flottants date & saison -->
                 <div id="earth-top-badges" class="absolute top-3 left-3 flex flex-col items-start gap-2 z-10 max-w-lg">
-                    <div class="flex flex-wrap gap-2">
+                    <div id="earth-date-season-badges" class="flex flex-wrap gap-2">
                         <span id="earth-date-badge" class="glass-panel px-3 py-1.5 rounded-xl text-xs font-mono font-semibold text-amber-300 border border-amber-400/30">21 Juin</span>
                         <span id="earth-season-badge" class="glass-panel px-3 py-1.5 rounded-xl text-xs font-medium text-cyan-200 border border-cyan-400/30">Été (Nord) / Hiver (Sud)</span>
                     </div>
                     <!-- Encart pédagogique affiché uniquement en "Vue des angles" -->
                     <div id="earth-angles-note" class="hidden glass-panel px-3 py-2 rounded-xl text-[11px] leading-relaxed text-slate-200 border border-amber-400/40 bg-slate-900/90">
                         <strong class="text-amber-300">Note pédagogique :</strong> en réalité, <strong class="text-white">l'axe de la Terre ne change jamais d'orientation</strong> dans l'espace. Cette vue schématique sert uniquement à montrer que les rayons du Soleil ne frappent pas la surface sous le même angle selon les saisons.
-                    </div>
-                    <!-- Encart pédagogique affiché uniquement en "Effet de marée" -->
-                    <div id="earth-tides-note" class="hidden glass-panel px-3 py-2 rounded-xl text-[11px] leading-relaxed text-slate-200 border border-cyan-400/40 bg-slate-900/90">
-                        <strong class="text-cyan-300">Effet de marée (déformations exagérées) :</strong> la gravité de la Terre a étiré la Lune en un bourrelet rocheux qui a freiné sa rotation jusqu'à la verrouiller (<strong class="text-white">27,32 j = 1 orbite</strong>, face toujours tournée vers nous). En retour, la Lune crée deux bourrelets océaniques sur la Terre, légèrement décalés en avance par sa rotation plus rapide (~24 h).
                     </div>
                 </div>
 
@@ -368,10 +365,6 @@
                 <!-- Note pédagogique dédiée mobile (< 768px) en "Vue des angles" -->
                 <div id="earth-angles-note-mobile" class="hidden rounded-xl p-3 text-xs leading-relaxed text-slate-200 border border-amber-400/40 bg-amber-500/10">
                     <strong class="text-amber-300">Note pédagogique :</strong> en réalité, <strong class="text-white">l'axe de la Terre ne change jamais d'orientation</strong> dans l'espace. Cette vue schématique sert uniquement à montrer que les rayons du Soleil ne frappent pas la surface sous le même angle selon les saisons.
-                </div>
-                <!-- Note pédagogique dédiée mobile (< 768px) en "Effet de marée" -->
-                <div id="earth-tides-note-mobile" class="hidden rounded-xl p-3 text-xs leading-relaxed text-slate-200 border border-cyan-400/40 bg-cyan-500/10">
-                    <strong class="text-cyan-300">Effet de marée (déformations exagérées) :</strong> la Terre a étiré et verrouillé la Lune (même face toujours tournée vers nous en 27,32 j). En retour, la Lune crée deux bourrelets océaniques sur la Terre, décalés par sa rotation rapide (~24 h).
                 </div>
 
                 <div id="earth-seasons-panel" class="space-y-4">
@@ -730,6 +723,34 @@
                             <li><strong class="text-white">Ceinture d'astéroïdes :</strong> <a href="https://observatoiredeparis.psl.eu/nouvelle-vision-de-la.html" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Observatoire de Paris (PSL) — Nouvelle vision de la ceinture d'astéroïdes</a>, <a href="https://www.youtube.com/watch?v=xsyDHrLcXVE" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">présentation vidéo (YouTube)</a> et <a href="https://fr.wikipedia.org/wiki/Ceinture_d%27ast%C3%A9ro%C3%AFdes" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">fiche Wikipédia</a>.</li>
                             <li><strong class="text-purple-200">Ceinture de Kuiper :</strong> <a href="https://www.college-de-france.fr/fr/agenda/cours/origine-et-evolution-du-systeme-solaire-externe/la-ceinture-de-kuiper" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Collège de France — La ceinture de Kuiper (cours vidéo)</a>, <a href="https://www.youtube.com/watch?v=8HCwih5TcyM" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">vidéo explicative (YouTube)</a> et <a href="https://fr.wikipedia.org/wiki/Ceinture_de_Kuiper" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">fiche Wikipédia</a>.</li>
                         </ul>
+                    </div>
+                </section>
+
+                <!-- Section 10 : L'effet de marée Terre–Lune -->
+                <section class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-cyan-300">🌊 10. L'effet de marée Terre–Lune</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        La vue <strong class="text-white">Effet de marée</strong> de l'onglet <em>Focus Terre</em> illustre (avec des déformations volontairement exagérées) l'interaction gravitationnelle réciproque entre la Terre et la Lune.
+                    </p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
+                        <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                            <h4 class="text-xs sm:text-sm font-semibold text-amber-300">Verrouillage gravitationnel de la Lune</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                La gravité de la Terre a légèrement étiré la Lune en un bourrelet rocheux. Les forces de friction internes ont progressivement freiné sa rotation jusqu'à la <strong class="text-white">verrouiller</strong> sur son orbite : sa période de rotation est exactement égale à sa période de révolution (<strong class="text-white">27,32 jours</strong>), si bien qu'elle nous présente toujours la même face.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                            <h4 class="text-xs sm:text-sm font-semibold text-cyan-200">Deux bourrelets océaniques sur Terre</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                En retour, l'attraction lunaire déforme la masse d'eau des océans en créant <strong class="text-white">deux bourrelets opposés</strong> : l'un orienté vers la Lune (attraction gravitationnelle plus forte côté proche) et l'autre à l'opposé (effet inertiel dû à la rotation du couple Terre–Lune autour de son centre de masse).
+                            </p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                        <h4 class="text-xs sm:text-sm font-semibold text-emerald-300">Pourquoi la marée monte et descend sur une plage ?</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            La Terre tourne sur elle-même en <strong class="text-white">~24 h</strong>, soit beaucoup plus vite que la Lune ne parcourt son orbite (27,32 j). Pour un observateur sur Terre, les deux bourrelets d'eau restent quasiment alignés sous la Lune : c'est donc <strong class="text-white">la plage qui se déplace avec la Terre</strong> et traverse successivement deux bourrelets (<strong class="text-white">2 marées hautes</strong>) et deux creux (<strong class="text-white">2 marées basses</strong>) par jour (cycle complet de ~24 h 50 min). Par friction des fonds marins, la Terre entraîne légèrement ces bourrelets en avance, ce qui freine très lentement sa rotation et éloigne la Lune d'environ <strong class="text-white">3,8 cm par an</strong>.
+                        </p>
                     </div>
                 </section>
 

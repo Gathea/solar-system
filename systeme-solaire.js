@@ -2166,8 +2166,7 @@ function initEventListeners() {
     const btnTidesCam = document.getElementById('btn-tides-earth-cam');
     const anglesNote = document.getElementById('earth-angles-note');
     const anglesNoteMobile = document.getElementById('earth-angles-note-mobile');
-    const tidesNote = document.getElementById('earth-tides-note');
-    const tidesNoteMobile = document.getElementById('earth-tides-note-mobile');
+    const dateSeasonBadges = document.getElementById('earth-date-season-badges');
     const seasonsPanel = document.getElementById('earth-seasons-panel');
     const tidesPanel = document.getElementById('earth-tides-panel');
     const activeCamCls = 'glass-panel px-2.5 py-1 rounded-lg text-[11px] font-semibold text-cyan-200 hover:text-white border border-cyan-400/50 bg-cyan-500/20 transition';
@@ -2188,8 +2187,7 @@ function initEventListeners() {
         if (btnTidesCam) btnTidesCam.className = mode === 'tides' ? activeCamCls : inactiveCamCls;
         if (anglesNote) anglesNote.classList.toggle('hidden', mode !== 'angles');
         if (anglesNoteMobile) anglesNoteMobile.classList.toggle('hidden', mode !== 'angles');
-        if (tidesNote) tidesNote.classList.toggle('hidden', mode !== 'tides');
-        if (tidesNoteMobile) tidesNoteMobile.classList.toggle('hidden', mode !== 'tides');
+        if (dateSeasonBadges) dateSeasonBadges.classList.toggle('hidden', mode === 'tides');
         if (seasonsPanel) seasonsPanel.classList.toggle('hidden', mode === 'tides');
         if (tidesPanel) tidesPanel.classList.toggle('hidden', mode !== 'tides');
     };
