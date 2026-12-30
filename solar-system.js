@@ -4,8 +4,8 @@
 const CELESTIAL_BODIES = [
     {
         id: 'sun',
-        name: 'Soleil',
-        type: 'Étoile (Naine jaune)',
+        name: 'Sun',
+        type: 'Star (Yellow dwarf)',
         color: '#fbbf24',
         glowColor: 'rgba(251, 191, 36, 0.45)',
         radiusPx: 26,
@@ -15,15 +15,15 @@ const CELESTIAL_BODIES = [
         eccentricity: 0,
         perihelionArgDeg: 0,
         rotationPeriodDays: 25.38, // ~25 jours à l'équateur
-        rotationText: '25,4 j (équateur)',
-        rotationSpeedKmh: '7 189 km/h',
+        rotationText: '25.4 d (equator)',
+        rotationSpeedKmh: '7,189 km/h',
         axialTilt: 7.25,
-        desc: "Étoile centrale représentant 99,86% de la masse du système solaire, située au foyer commun de toutes les ellipses de Kepler."
+        desc: "Central star accounting for 99.86% of the Solar System's mass, located at the shared focus of every Keplerian ellipse."
     },
     {
         id: 'mercury',
-        name: 'Mercure',
-        type: 'Planète tellurique',
+        name: 'Mercury',
+        type: 'Terrestrial planet',
         color: '#94a3b8',
         radiusPx: 4.5,
         orbitRadiusRatio: 0.13,
@@ -35,14 +35,14 @@ const CELESTIAL_BODIES = [
         meanLongitudeJ2000: 252.25,
         rotationPeriodDays: 58.65,
         rotationText: '58,6 jours',
-        rotationSpeedKmh: '10,89 km/h',
+        rotationSpeedKmh: '10.89 km/h',
         axialTilt: 0.03,
-        desc: "La planète la plus proche du Soleil et la plus rapide sur son orbite. Elle possède l'excentricité la plus marquée des 8 planètes (e = 0,2056)."
+        desc: "The closest planet to the Sun and the fastest in orbit. It has the highest eccentricity of all eight planets (e = 0.2056)."
     },
     {
         id: 'venus',
-        name: 'Vénus',
-        type: 'Planète tellurique',
+        name: 'Venus',
+        type: 'Terrestrial planet',
         color: '#eab308',
         radiusPx: 7.5,
         orbitRadiusRatio: 0.20,
@@ -53,15 +53,15 @@ const CELESTIAL_BODIES = [
         perihelionArgDeg: 131,
         meanLongitudeJ2000: 181.98,
         rotationPeriodDays: -243.02, // Rétrograde !
-        rotationText: '243 j (rétrograde)',
-        rotationSpeedKmh: '6,52 km/h',
+        rotationText: '243 d (retrograde)',
+        rotationSpeedKmh: '6.52 km/h',
         axialTilt: 177.36,
-        desc: "Son orbite est la plus proche d'un cercle parfait (e = 0,0068). Elle tourne très lentement et dans le sens inverse (rétrograde)."
+        desc: "Its orbit is the closest to a perfect circle (e = 0.0068). It spins very slowly and in the opposite direction (retrograde)."
     },
     {
         id: 'earth',
-        name: 'Terre',
-        type: 'Planète tellurique',
+        name: 'Earth',
+        type: 'Terrestrial planet',
         color: '#38bdf8',
         radiusPx: 8.5,
         orbitRadiusRatio: 0.28,
@@ -73,14 +73,14 @@ const CELESTIAL_BODIES = [
         meanLongitudeJ2000: 100.46,
         rotationPeriodDays: 0.997, // 23h56m
         rotationText: '23h 56m',
-        rotationSpeedKmh: '1 674 km/h',
+        rotationSpeedKmh: '1,674 km/h',
         axialTilt: 23.44,
-        desc: "Son orbite est légèrement elliptique (périhélie début janvier à ~147M km, aphélie début juillet à ~152M km). Son inclinaison de 23,44° crée les saisons."
+        desc: "Its orbit is slightly elliptical (perihelion in early January at ~147M km, aphelion in early July at ~152M km). Its 23.44° axial tilt drives the seasons."
     },
     {
         id: 'mars',
         name: 'Mars',
-        type: 'Planète tellurique',
+        type: 'Terrestrial planet',
         color: '#f87171',
         radiusPx: 6,
         orbitRadiusRatio: 0.36,
@@ -94,12 +94,12 @@ const CELESTIAL_BODIES = [
         rotationText: '24h 37m',
         rotationSpeedKmh: '868 km/h',
         axialTilt: 25.19,
-        desc: "Après Mercure, Mars a l'orbite la plus elliptique (e = 0,0934), ce qui rend les saisons de l'hémisphère sud nettement plus contrastées."
+        desc: "After Mercury, Mars has the most elliptical orbit (e = 0.0934), making seasons in its southern hemisphere noticeably more extreme."
     },
     {
         id: 'jupiter',
         name: 'Jupiter',
-        type: 'Géante gazeuse',
+        type: 'Gas giant',
         color: '#d97706',
         radiusPx: 17,
         orbitRadiusRatio: 0.50,
@@ -111,14 +111,14 @@ const CELESTIAL_BODIES = [
         meanLongitudeJ2000: 34.40,
         rotationPeriodDays: 0.4135, // ~9h55m
         rotationText: '9h 55m (la plus rapide)',
-        rotationSpeedKmh: '45 583 km/h',
+        rotationSpeedKmh: '45,583 km/h',
         axialTilt: 3.13,
-        desc: "La plus massive des planètes possède aussi la rotation propre la plus rapide : un jour y dure moins de 10 heures."
+        desc: "The most massive planet also has the fastest rotation: a full day lasts under 10 hours."
     },
     {
         id: 'saturn',
-        name: 'Saturne',
-        type: 'Géante gazeuse',
+        name: 'Saturn',
+        type: 'Gas giant',
         color: '#fcd34d',
         radiusPx: 14,
         orbitRadiusRatio: 0.65,
@@ -130,15 +130,15 @@ const CELESTIAL_BODIES = [
         meanLongitudeJ2000: 49.94,
         rotationPeriodDays: 0.444, // ~10h39m
         rotationText: '10h 39m',
-        rotationSpeedKmh: '36 840 km/h',
+        rotationSpeedKmh: '36,840 km/h',
         axialTilt: 26.73,
         hasRings: true,
-        desc: "Célèbre pour ses anneaux inclinés à 26,7°. Elle boucle une orbite elliptique complète en presque 30 années terrestres."
+        desc: "Famous for its rings tilted at 26.7°. It completes one elliptical orbit in nearly 30 Earth years."
     },
     {
         id: 'uranus',
         name: 'Uranus',
-        type: 'Géante de glaces',
+        type: 'Ice giant',
         color: '#67e8f9',
         radiusPx: 10.5,
         orbitRadiusRatio: 0.79,
@@ -149,15 +149,15 @@ const CELESTIAL_BODIES = [
         perihelionArgDeg: 171,
         meanLongitudeJ2000: 313.23,
         rotationPeriodDays: -0.718, // 17h14m rétrograde
-        rotationText: '17h 14m (rétrograde)',
-        rotationSpeedKmh: '9 320 km/h',
+        rotationText: '17h 14m (retrograde)',
+        rotationSpeedKmh: '9,320 km/h',
         axialTilt: 97.77,
-        desc: "Inclinée à 97,8°, elle roule littéralement sur son orbite, provoquant 42 ans de jour suivis de 42 ans de nuit aux pôles !"
+        desc: "Tilted at 97.8°, it essentially rolls along its orbit, causing 42 years of daylight followed by 42 years of night at its poles!"
     },
     {
         id: 'neptune',
         name: 'Neptune',
-        type: 'Géante de glaces',
+        type: 'Ice giant',
         color: '#3b82f6',
         radiusPx: 10,
         orbitRadiusRatio: 0.92,
@@ -171,7 +171,7 @@ const CELESTIAL_BODIES = [
         rotationText: '16h 06m',
         rotationSpeedKmh: '9 660 km/h',
         axialTilt: 28.32,
-        desc: "La planète la plus lointaine et la plus lente : il lui faut près de 165 années terrestres pour faire un seul tour du Soleil."
+        desc: "The farthest and slowest planet: it takes nearly 165 Earth years to complete a single orbit around the Sun."
     }
 ];
 
@@ -179,8 +179,8 @@ const CELESTIAL_BODIES = [
 const DWARF_PLANETS = [
     {
         id: 'ceres',
-        name: 'Cérès',
-        type: 'Planète naine (ceinture d\'astéroïdes)',
+        name: 'Ceres',
+        type: 'Dwarf planet (Asteroid Belt)',
         color: '#cbd5e1',
         radiusPx: 3.5,
         orbitRadiusRatio: 0.42,
@@ -195,12 +195,12 @@ const DWARF_PLANETS = [
         rotationSpeedKmh: '333 km/h',
         axialTilt: 4.0,
         isDwarf: true,
-        desc: "La seule planète naine située dans le système solaire interne, entre Mars et Jupiter, au cœur de la ceinture d'astéroïdes."
+        desc: "The only dwarf planet in the inner Solar System, orbiting between Mars and Jupiter inside the main Asteroid Belt."
     },
     {
         id: 'pluto',
-        name: 'Pluton',
-        type: 'Planète naine (ceinture de Kuiper)',
+        name: 'Pluto',
+        type: 'Dwarf planet (Kuiper Belt)',
         color: '#e2c4a8',
         radiusPx: 4.5,
         orbitRadiusRatio: 1.08,
@@ -211,16 +211,16 @@ const DWARF_PLANETS = [
         perihelionArgDeg: 114,
         meanLongitudeJ2000: 238.9,
         rotationPeriodDays: -6.387, // Rétrograde
-        rotationText: '6,4 j (rétrograde)',
+        rotationText: '6.4 d (retrograde)',
         rotationSpeedKmh: '47 km/h',
         axialTilt: 122.5,
         isDwarf: true,
-        desc: "Ex-neuvième planète, son orbite très elliptique (e = 0,25) l'amène temporairement plus près du Soleil que Neptune."
+        desc: "Former ninth planet, its highly elliptical orbit (e = 0.25) temporarily brings it closer to the Sun than Neptune."
     },
     {
         id: 'haumea',
-        name: 'Hauméa',
-        type: 'Planète naine (ceinture de Kuiper)',
+        name: 'Haumea',
+        type: 'Dwarf planet (Kuiper Belt)',
         color: '#a5b4fc',
         radiusPx: 4,
         orbitRadiusRatio: 1.18,
@@ -231,16 +231,16 @@ const DWARF_PLANETS = [
         perihelionArgDeg: 240,
         meanLongitudeJ2000: 209.5,
         rotationPeriodDays: 0.163, // ~3h 55m
-        rotationText: '3h 55m (très rapide)',
+        rotationText: '3h 55m (very fast)',
         rotationSpeedKmh: '1 150 km/h',
         axialTilt: 28.0,
         isDwarf: true,
-        desc: "Planète naine de forme allongée (ovale) due à sa rotation sur elle-même extrêmement rapide : moins de 4 heures !"
+        desc: "An elongated dwarf planet shaped like an ellipsoid by its ultra-fast spin—under 4 hours per rotation!"
     },
     {
         id: 'makemake',
-        name: 'Makémaké',
-        type: 'Planète naine (ceinture de Kuiper)',
+        name: 'Makemake',
+        type: 'Dwarf planet (Kuiper Belt)',
         color: '#fca5a5',
         radiusPx: 4,
         orbitRadiusRatio: 1.28,
@@ -255,12 +255,12 @@ const DWARF_PLANETS = [
         rotationSpeedKmh: '197 km/h',
         axialTilt: 29.0,
         isDwarf: true,
-        desc: "Objet transneptunien glacé et rougeâtre, un peu plus petit que Pluton, situé loin au-delà de l'orbite de Neptune."
+        desc: "An icy, reddish trans-Neptunian world slightly smaller than Pluto, orbiting far beyond Neptune."
     },
     {
         id: 'eris',
-        name: 'Éris',
-        type: 'Planète naine (disque dispersé)',
+        name: 'Eris',
+        type: 'Dwarf planet (Scattered disk)',
         color: '#f1f5f9',
         radiusPx: 4.5,
         orbitRadiusRatio: 1.48,
@@ -275,7 +275,7 @@ const DWARF_PLANETS = [
         rotationSpeedKmh: '283 km/h',
         axialTilt: 78.0,
         isDwarf: true,
-        desc: "La plus massive et la plus excentrique (e = 0,44) des 5 planètes naines reconnues. Elle met 558 ans à faire un tour du Soleil !"
+        desc: "The most massive and most eccentric (e = 0.44) of the 5 recognized dwarf planets. It takes 558 years to orbit the Sun!"
     }
 ];
 
@@ -295,7 +295,7 @@ function getDayOfYearFromDate(date) {
 }
 
 function formatRealDateBadge(date) {
-    return date.toLocaleDateString('fr-FR', {
+    return date.toLocaleDateString('en-US', {
         day: '2-digit',
         month: 'short',
         year: 'numeric'
@@ -418,9 +418,9 @@ function daysPerSecToSlider(dps) {
 
 function formatSpeedLabel(dps) {
     if (dps >= 365) {
-        return `${(dps / 365.25).toFixed(1)} ans / s`;
+        return `${(dps / 365.25).toFixed(1)} yr / s`;
     }
-    return `${dps.toFixed(1)} jours / s`;
+    return `${dps.toFixed(1)} days / s`;
 }
 
 // Résolution de l'équation de Kepler M = E - e*sin(E) par Newton-Raphson
@@ -521,7 +521,7 @@ function drawSolarSystem() {
     };
     drawBelt(asteroidBelt, '148, 163, 184', 0.0037);
     if (showLabels) {
-        drawCurvedLabel(ctx, "Ceinture d'astéroïdes", cx, cy, 0.456 * scaleR, -Math.PI / 2, '#94a3b8');
+        drawCurvedLabel(ctx, "Asteroid Belt", cx, cy, 0.456 * scaleR, -Math.PI / 2, '#94a3b8');
     }
     if (showDwarfPlanets) {
         ctx.save();
@@ -534,7 +534,7 @@ function drawSolarSystem() {
 
         drawBelt(kuiperBelt, '196, 181, 253', 0.00007);
         if (showLabels) {
-            drawCurvedLabel(ctx, 'Ceinture de Kuiper', cx, cy, 1.14 * scaleR, -Math.PI * 0.30, '#c4b5fd', '500 10px Inter, sans-serif');
+            drawCurvedLabel(ctx, 'Kuiper Belt', cx, cy, 1.14 * scaleR, -Math.PI * 0.30, '#c4b5fd', '500 10px Inter, sans-serif');
         }
     }
 
@@ -608,8 +608,8 @@ function drawSolarSystem() {
                 ctx.textBaseline = 'middle';
                 ctx.fillText(text, sx + ox, sy + oy);
             };
-            drawApseLabel(apsesToLabel.periX, 'Périhélie', '#fb923c', 1);
-            drawApseLabel(apsesToLabel.aphX, 'Aphélie', '#60a5fa', -1);
+            drawApseLabel(apsesToLabel.periX, 'Perihelion', '#fb923c', 1);
+            drawApseLabel(apsesToLabel.aphX, 'Aphelion', '#60a5fa', -1);
         }
     });
 
@@ -873,7 +873,7 @@ function drawMoonBody(ctx, mx, my, mr, lightAngleRad, eclipseFactor = 0) {
     ctx.font = '600 10px Inter, sans-serif';
     ctx.fillStyle = eclipseFactor > 0.5 ? '#fca5a5' : '#e2e8f0';
     ctx.textAlign = 'center';
-    ctx.fillText(eclipseFactor > 0.5 ? 'Lune (éclipse)' : 'Lune', mx, my - mr - 5);
+    ctx.fillText(eclipseFactor > 0.5 ? 'Moon (eclipse)' : 'Moon', mx, my - mr - 5);
 }
 
 function drawEarthAnglesView(ctx, w, h) {
@@ -902,7 +902,7 @@ function drawEarthAnglesView(ctx, w, h) {
     ctx.font = '600 11px Inter, sans-serif';
     ctx.fillStyle = '#fbbf24';
     ctx.textAlign = 'left';
-    ctx.fillText('☀ Rayons solaires', rayStartX, cy - R * 0.92 - 14);
+    ctx.fillText('☀ Sunlight rays', rayStartX, cy - R * 0.92 - 14);
 
     for (let i = 0; i < rayCount; i++) {
         const ry = cy - R * 0.85 + (i / (rayCount - 1)) * (R * 1.7);
@@ -1080,7 +1080,7 @@ function drawEarthAnglesView(ctx, w, h) {
         ctx.font = '600 11px Inter, sans-serif';
         ctx.fillStyle = '#94a3b8';
         ctx.textAlign = 'center';
-        ctx.fillText('Nuit polaire (0°)', cx, cy + R + 22);
+        ctx.fillText('Polar night (0°)', cx, cy + R + 22);
     }
 
     if (moonPos.z >= 0) {
@@ -1109,7 +1109,7 @@ function computeTidesBulge(moonAng) {
     if (!showTidesSun) {
         return { bulgeAng: lunarAng, ampFactor: 1.0, sunAng: null, alignCos: 1 };
     }
-    // Soleil fixe à gauche (rayons parallèles venant de -X) : il ne tourne jamais autour de la Terre
+    // Fixed Sun far to the left (parallel rays from -X): the Sun never orbits Earth
     const sunAng = Math.PI;
     const sunBulgeAng = sunAng - 0.14;
     const sunAmp = 0.095;
@@ -1144,7 +1144,7 @@ function updateTidesPanelUI() {
     const isHigh = rawPct >= 50;
     const statusBadge = document.getElementById('tides-status-badge');
     if (statusBadge) {
-        statusBadge.textContent = isHigh ? 'Marée haute' : 'Marée basse';
+        statusBadge.textContent = isHigh ? 'High tide' : 'Low tide';
         statusBadge.className = isHigh ? 'text-xs font-semibold text-amber-300' : 'text-xs font-semibold text-slate-300';
     }
     const heightBar = document.getElementById('tides-height-bar');
@@ -1153,13 +1153,13 @@ function updateTidesPanelUI() {
     const tidesSunRegime = document.getElementById('tides-sun-regime');
     if (showTidesSun && tidesSunRegime) {
         if (alignCos >= 0.72) {
-            tidesSunRegime.textContent = 'Vives-eaux (alignés)';
+            tidesSunRegime.textContent = 'Spring tides (aligned)';
             tidesSunRegime.className = 'font-semibold text-amber-300';
         } else if (alignCos <= 0.3) {
-            tidesSunRegime.textContent = 'Mortes-eaux (à 90°)';
+            tidesSunRegime.textContent = 'Neap tides (at 90°)';
             tidesSunRegime.className = 'font-semibold text-cyan-300';
         } else {
-            tidesSunRegime.textContent = 'Intermédiaire';
+            tidesSunRegime.textContent = 'Intermediate';
             tidesSunRegime.className = 'font-semibold text-slate-200';
         }
     }
@@ -1219,7 +1219,7 @@ function drawEarthTidesView(ctx, w, h) {
     const aOcean = meanOceanR + earthR * 0.23 * ampFactor;
     const bOcean = Math.max(earthR * 1.005, meanOceanR - earthR * 0.11 * ampFactor);
 
-    // Rayons solaires parallèles fixes venant de la gauche si l'option Vives-eaux / Mortes-eaux est activée
+    // Fixed parallel sunlight rays from the left when Spring/Neap tides option is active
     if (sunAng !== null) {
         const rayStartX = Math.max(12, cx - orbitR - 80);
         const rayEndX = cx - orbitR - 18;
@@ -1227,7 +1227,7 @@ function drawEarthTidesView(ctx, w, h) {
         ctx.font = '600 10.5px Inter, sans-serif';
         ctx.fillStyle = '#fbbf24';
         ctx.textAlign = 'left';
-        ctx.fillText('☀ Rayons solaires', rayStartX, cy - earthR * 1.15 - 12);
+        ctx.fillText('☀ Sunlight rays', rayStartX, cy - earthR * 1.15 - 12);
 
         const rayOffsets = [-0.95, -0.48, 0, 0.48, 0.95];
         rayOffsets.forEach(factor => {
@@ -1282,13 +1282,13 @@ function drawEarthTidesView(ctx, w, h) {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#67e8f9';
-    ctx.fillText('Marée haute', cx + Math.cos(bulgeAng) * (aOcean + 16), cy + Math.sin(bulgeAng) * (aOcean + 16));
-    ctx.fillText('Marée haute', cx - Math.cos(bulgeAng) * (aOcean + 16), cy - Math.sin(bulgeAng) * (aOcean + 16));
+    ctx.fillText('High tide', cx + Math.cos(bulgeAng) * (aOcean + 16), cy + Math.sin(bulgeAng) * (aOcean + 16));
+    ctx.fillText('High tide', cx - Math.cos(bulgeAng) * (aOcean + 16), cy - Math.sin(bulgeAng) * (aOcean + 16));
 
     const lowAng = bulgeAng + Math.PI / 2;
     ctx.fillStyle = '#94a3b8';
-    ctx.fillText('Marée basse', cx + Math.cos(lowAng) * (bOcean + 26), cy + Math.sin(lowAng) * (bOcean + 26));
-    ctx.fillText('Marée basse', cx - Math.cos(lowAng) * (bOcean + 26), cy - Math.sin(lowAng) * (bOcean + 26));
+    ctx.fillText('Low tide', cx + Math.cos(lowAng) * (bOcean + 26), cy + Math.sin(lowAng) * (bOcean + 26));
+    ctx.fillText('Low tide', cx - Math.cos(lowAng) * (bOcean + 26), cy - Math.sin(lowAng) * (bOcean + 26));
     ctx.textBaseline = 'alphabetic';
 
     // 4. Globe terrestre solide en rotation rapide (~24 h)
@@ -1322,7 +1322,7 @@ function drawEarthTidesView(ctx, w, h) {
     ctx.font = '700 10.5px Inter, sans-serif';
     ctx.fillStyle = '#f8fafc';
     ctx.textAlign = 'center';
-    ctx.fillText('Terre (~24 h)', cx, cy + earthR * 0.38);
+    ctx.fillText('Earth (~24 h)', cx, cy + earthR * 0.38);
 
     // 4.5 Repère "📍 Plage" sur le bord de la Terre + trait vers la surface de l'océan
     const dAng = fastSpin - bulgeAng;
@@ -1356,9 +1356,9 @@ function drawEarthTidesView(ctx, w, h) {
     ctx.arc(wx, wy, 3, 0, Math.PI * 2);
     ctx.fill();
 
-    // Étiquette en direct suivant la plage (positionnement radial continu, dégagée des libellés Marée haute/basse)
+    // Live beach label (continuous radial positioning, clear of High/Low tide labels)
     ctx.font = '700 10.5px Inter, sans-serif';
-    const beachLabel = '📍 Plage';
+    const beachLabel = '📍 Beach';
     const halfLabelW = ctx.measureText(beachLabel).width * 0.5;
     const lx = cx + Math.cos(fastSpin) * (oceanRAtBeach + 26 + halfLabelW);
     const ly = cy + Math.sin(fastSpin) * (oceanRAtBeach + 28);
@@ -1392,7 +1392,7 @@ function drawEarthTidesView(ctx, w, h) {
     ctx.font = '700 11px Inter, sans-serif';
     ctx.fillStyle = '#fde68a';
     ctx.textAlign = 'center';
-    ctx.fillText('Lune (face verrouillée)', mx, my - moonR - 12);
+    ctx.fillText('Moon (tidally locked)', mx, my - moonR - 12);
 }
 
 function drawEarthFocus() {
@@ -1453,10 +1453,10 @@ function drawEarthFocus() {
 
     // 2. Repères discrets des 4 saisons sur l'orbite
     const seasonMarkers = [
-        { angle: 0, title: '21 Mars', sub: 'Équinoxe' },
-        { angle: Math.PI / 2, title: '21 Juin', sub: 'Été (N)' },
-        { angle: Math.PI, title: '23 Sept.', sub: 'Équinoxe' },
-        { angle: (3 * Math.PI) / 2, title: '21 Déc.', sub: 'Hiver (N)' }
+        { angle: 0, title: 'Mar 21', sub: 'Equinox' },
+        { angle: Math.PI / 2, title: 'Jun 21', sub: 'Summer (N)' },
+        { angle: Math.PI, title: 'Sep 23', sub: 'Equinox' },
+        { angle: (3 * Math.PI) / 2, title: 'Dec 21', sub: 'Winter (N)' }
     ];
     seasonMarkers.forEach(m => {
         const p = rotateToCam(orbitR * Math.sin(m.angle), 0, orbitR * Math.cos(m.angle));
@@ -1658,7 +1658,7 @@ function drawEarthFocus() {
         ctx.fillText(dayLabel, earthSx, earthSy + earthR + 22);
         ctx.font = '500 11px Inter, sans-serif';
         ctx.fillStyle = '#cbd5e1';
-        ctx.fillText(`Hauteur max : ${Math.round(maxSunAlt)}°`, earthSx, earthSy + earthR + 36);
+        ctx.fillText(`Max alt: ${Math.round(maxSunAlt)}°`, earthSx, earthSy + earthR + 36);
     };
 
     // Orbite et position 3D de la Lune autour de la Terre (e = 0,0549, incl. 5,14°, T = 27,32 j)
@@ -1778,33 +1778,33 @@ function updateInfoPanel(body) {
     }
 
     if (body.id === 'sun') {
-        setTxt('info-orbital-period', '~230 M ans (galaxie)');
-        setTxt('info-orbital-speed', '230 km/s (galaxie)');
+        setTxt('info-orbital-period', '~230M yr (galactic)');
+        setTxt('info-orbital-speed', '230 km/s (galactic)');
         setTxt('info-eccentricity', '—');
-        setTxt('info-perihelion-arg', 'Foyer central');
-        setTxt('info-distance', '0 UA (centre)');
+        setTxt('info-perihelion-arg', 'Central focus');
+        setTxt('info-distance', '0 AU (center)');
         setTxt('info-kepler3', '—');
         setTxt('info-speed-ratio', '100%');
         const bar = document.getElementById('info-speed-bar');
         if (bar) bar.style.width = '100%';
     } else {
         const periodText = body.orbitalPeriodDays >= 1000
-            ? `${(body.orbitalPeriodDays / 365.25).toFixed(1).replace('.', ',')} ans`
-            : `${body.orbitalPeriodDays.toFixed(1).replace('.', ',')} j`;
+            ? `${(body.orbitalPeriodDays / 365.25).toFixed(1)} yr`
+            : `${body.orbitalPeriodDays.toFixed(1)} d`;
         setTxt('info-orbital-period', periodText);
-        setTxt('info-orbital-speed', `${body.orbitalSpeedKms.toFixed(2).replace('.', ',')} km/s`);
-        setTxt('info-eccentricity', body.eccentricity.toFixed(4).replace('.', ','));
+        setTxt('info-orbital-speed', `${body.orbitalSpeedKms.toFixed(2)} km/s`);
+        setTxt('info-eccentricity', body.eccentricity.toFixed(4));
         setTxt('info-perihelion-arg', `${body.perihelionArgDeg}°`);
 
         const distMkm = body.distanceAU * 149.6;
         const distLabel = distMkm >= 1000
-            ? `${(distMkm / 1000).toFixed(2).replace('.', ',')} Md km`
+            ? `${(distMkm / 1000).toFixed(2)}B km`
             : `${Math.round(distMkm)} M km`;
-        setTxt('info-distance', `${body.distanceAU.toFixed(2).replace('.', ',')} UA (${distLabel})`);
+        setTxt('info-distance', `${body.distanceAU.toFixed(2)} AU (${distLabel})`);
 
         const tYears = body.orbitalPeriodDays / 365.25;
         const k3 = (tYears * tYears) / Math.pow(body.distanceAU, 3);
-        setTxt('info-kepler3', `${k3.toFixed(3).replace('.', ',')}`);
+        setTxt('info-kepler3', `${k3.toFixed(3)}`);
 
         const ratioPct = Math.min(100, Math.round((body.orbitalSpeedKms / 47.36) * 100));
         setTxt('info-speed-ratio', `${ratioPct}%`);
@@ -1814,7 +1814,7 @@ function updateInfoPanel(body) {
 
     setTxt('info-rotation-period', body.rotationText);
     setTxt('info-rotation-speed', body.rotationSpeedKmh);
-    setTxt('info-tilt', `${body.axialTilt.toFixed(2).replace('.', ',')}°`);
+    setTxt('info-tilt', `${body.axialTilt.toFixed(2)}°`);
 }
 
 // =========================================================================
@@ -1823,7 +1823,7 @@ function updateInfoPanel(body) {
 function formatDayOfYear(day) {
     const d = new Date(2026, 0, 1);
     d.setDate(1 + Math.floor(day));
-    return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+    return d.toLocaleDateString('en-US', { day: 'numeric', month: 'short' });
 }
 
 function formatHours(h) {
@@ -1852,13 +1852,13 @@ function updateEarthFocusUI() {
     // Durée du jour astronomique
     const cosH0 = -Math.tan(latRad) * Math.tan(declRad);
     let dayHours = 12;
-    let polarMsg = 'Cycle jour / nuit normal';
+    let polarMsg = 'Normal day / night cycle';
     if (cosH0 <= -1) {
         dayHours = 24;
-        polarMsg = '☀️ Soleil de minuit (jour polaire 24h)';
+        polarMsg = '☀️ Midnight Sun (24h polar day)';
     } else if (cosH0 >= 1) {
         dayHours = 0;
-        polarMsg = '🌌 Nuit polaire (0h de soleil)';
+        polarMsg = '🌌 Polar night (0h of sunlight)';
     } else {
         const H0 = Math.acos(cosH0);
         dayHours = (2 * H0 * 12) / Math.PI;
@@ -1870,10 +1870,10 @@ function updateEarthFocusUI() {
     const insolationPct = Math.round(Math.sin((maxAltDeg * Math.PI) / 180) * 100);
 
     // Libellé de saison
-    let seasonText = 'Printemps (Nord) / Automne (Sud)';
-    if (earthDayOfYear >= 135 && earthDayOfYear < 225) seasonText = 'Été (Nord) / Hiver (Sud)';
-    else if (earthDayOfYear >= 225 && earthDayOfYear < 315) seasonText = 'Automne (Nord) / Printemps (Sud)';
-    else if (earthDayOfYear >= 315 || earthDayOfYear < 45) seasonText = 'Hiver (Nord) / Été (Sud)';
+    let seasonText = 'Spring (North) / Autumn (South)';
+    if (earthDayOfYear >= 135 && earthDayOfYear < 225) seasonText = 'Summer (North) / Winter (South)';
+    else if (earthDayOfYear >= 225 && earthDayOfYear < 315) seasonText = 'Autumn (North) / Spring (South)';
+    else if (earthDayOfYear >= 315 || earthDayOfYear < 45) seasonText = 'Winter (North) / Summer (South)';
 
     const setTxt = (id, txt) => {
         const el = document.getElementById(id);
@@ -1885,9 +1885,9 @@ function updateEarthFocusUI() {
     setTxt('tilt-value-label', `${earthTiltDeg.toFixed(2)}°`);
     setTxt('lat-badge', `${Math.abs(selectedLat).toFixed(1)}° ${selectedLat >= 0 ? 'N' : 'S'}`);
     setTxt('metric-day-length', formatHours(dayHours));
-    setTxt('metric-night-length', `Nuit : ${formatHours(nightHours)}`);
+    setTxt('metric-night-length', `Night: ${formatHours(nightHours)}`);
     setTxt('metric-insolation', `${insolationPct}%`);
-    setTxt('metric-sun-angle', `Hauteur max : ${maxAltDeg.toFixed(1)}°`);
+    setTxt('metric-sun-angle', `Max altitude: ${maxAltDeg.toFixed(1)}°`);
     setTxt('polar-status', polarMsg);
 
     const barDay = document.getElementById('bar-day');
@@ -1898,13 +1898,13 @@ function updateEarthFocusUI() {
     // Conséquence de l'inclinaison
     let tiltDesc = '';
     if (earthTiltDeg < 2) {
-        tiltDesc = "Sans inclinaison (0°), il n'y aurait aucune saison : 12h de jour et 12h de nuit toute l'année, et un climat figé selon la latitude.";
+        tiltDesc = "With 0° tilt, there would be no seasons: 12h of day and 12h of night all year round, with a climate fixed by latitude.";
     } else if (earthTiltDeg <= 30) {
-        tiltDesc = "Inclinaison modérée (comme les 23,44° actuels) : saisons bien équilibrées, propices à la biodiversité et à l'agriculture.";
+        tiltDesc = "Moderate tilt (like today's 23.44°): well-balanced seasons supporting biodiversity and agriculture.";
     } else if (earthTiltDeg <= 60) {
-        tiltDesc = "Forte inclinaison : les saisons deviendraient extrêmes, avec des étés torrides et des hivers glaciaux jusque sous les tropiques.";
+        tiltDesc = "High tilt: seasons would become extreme, with scorching summers and freezing winters reaching into the tropics.";
     } else {
-        tiltDesc = "Inclinaison extrême (comme Uranus à 97,8°) : les pôles subissent 6 mois de soleil au zénith puis 6 mois de nuit glaciale totale.";
+        tiltDesc = "Extreme tilt (like Uranus at 97.8°): the poles endure 6 months of overhead sun followed by 6 months of total freezing night.";
     }
     setTxt('tilt-consequence-text', tiltDesc);
 }
@@ -1984,7 +1984,7 @@ function initEventListeners() {
         const icon = document.getElementById('icon-play-pause');
         const txt = document.getElementById('text-play-pause');
         if (icon) icon.textContent = isPlaying ? '⏸' : '▶';
-        if (txt) txt.textContent = isPlaying ? 'Pause' : 'Lecture';
+        if (txt) txt.textContent = isPlaying ? 'Pause' : 'Play';
     });
 
     document.getElementById('btn-reset-solar')?.addEventListener('click', () => {
@@ -1998,7 +1998,7 @@ function initEventListeners() {
         const eccSlider = document.getElementById('ecc-slider');
         if (eccSlider) eccSlider.value = 1;
         const eccLabel = document.getElementById('ecc-label');
-        if (eccLabel) eccLabel.textContent = '1× (réelle)';
+        if (eccLabel) eccLabel.textContent = '1× (real)';
         selectBody('earth');
     });
 
@@ -2055,7 +2055,7 @@ function initEventListeners() {
     eccSlider?.addEventListener('input', () => {
         eccExaggeration = Number(eccSlider.value);
         if (eccLabel) {
-            eccLabel.textContent = eccExaggeration === 1 ? '1× (réelle)' : `${eccExaggeration.toFixed(1)}×`;
+            eccLabel.textContent = eccExaggeration === 1 ? '1× (real)' : `${eccExaggeration.toFixed(1)}×`;
         }
     });
 
@@ -2077,7 +2077,7 @@ function initEventListeners() {
     btnToggleInfo?.addEventListener('click', () => {
         if (!infoBody) return;
         const isHidden = infoBody.classList.toggle('hidden');
-        btnToggleInfo.textContent = isHidden ? 'Afficher' : 'Masquer';
+        btnToggleInfo.textContent = isHidden ? 'Show' : 'Hide';
         if (infoHeader) infoHeader.classList.toggle('mb-3', !isHidden);
     });
 
@@ -2128,13 +2128,13 @@ function initEventListeners() {
     const btnTidesPlay = document.getElementById('btn-tides-play');
     const updateOrbitPlayBtn = () => {
         if (btnOrbitPlay) {
-            btnOrbitPlay.textContent = isEarthOrbitPlaying ? '⏸ Pause orbite' : '▶ Animer l\'orbite';
+            btnOrbitPlay.textContent = isEarthOrbitPlaying ? '⏸ Pause orbit' : '▶ Animate orbit';
         }
         if (btnOrbitSliderPlay) {
             btnOrbitSliderPlay.textContent = isEarthOrbitPlaying ? '⏸' : '▶';
             const label = isEarthOrbitPlaying
-                ? 'Mettre en pause l\'animation de l\'année'
-                : 'Relancer l\'animation de l\'année';
+                ? 'Pause year animation'
+                : 'Resume year animation';
             btnOrbitSliderPlay.setAttribute('aria-label', label);
             btnOrbitSliderPlay.title = label;
         }
@@ -2177,7 +2177,7 @@ function initEventListeners() {
             document.querySelectorAll('.tides-sun-preset').forEach(b => {
                 b.className = Number(b.dataset.sunOffset) === offsetDeg ? activeSunPresetCls : inactiveSunPresetCls;
             });
-            // Déplacer la Lune par rapport au Soleil fixe à gauche (0° = alignée à gauche, 90° = en haut)
+            // Move the Moon relative to the fixed Sun on the left (0° = aligned left, 90° = top)
             const currentHour = getTidesPanelMetrics().hours;
             const targetMoonFrac = offsetDeg === 0 ? 0.5 : 0.25;
             tidesDays = MOON_PERIOD_DAYS * targetMoonFrac;
@@ -2323,13 +2323,13 @@ function applyResponsivePanelState() {
     if (isMobile) {
         if (infoBody) infoBody.classList.add('hidden');
         if (infoHeader) infoHeader.classList.remove('mb-3');
-        if (btnToggleInfo) btnToggleInfo.textContent = 'Afficher';
+        if (btnToggleInfo) btnToggleInfo.textContent = 'Show';
         if (controlsBar) controlsBar.classList.add('hidden');
         if (btnShowFloating) btnShowFloating.classList.remove('hidden');
     } else {
         if (infoBody) infoBody.classList.remove('hidden');
         if (infoHeader) infoHeader.classList.add('mb-3');
-        if (btnToggleInfo) btnToggleInfo.textContent = 'Masquer';
+        if (btnToggleInfo) btnToggleInfo.textContent = 'Hide';
         if (controlsBar) controlsBar.classList.remove('hidden');
         if (btnShowFloating) btnShowFloating.classList.add('hidden');
     }
@@ -2361,7 +2361,7 @@ function animate(timestamp) {
             const liveSpeed = instantSpeeds[selectedBodyId];
             const speedEl = document.getElementById('info-orbital-speed');
             if (speedEl && selectedBodyId !== 'sun' && liveSpeed !== undefined) {
-                speedEl.textContent = `${liveSpeed.toFixed(2).replace('.', ',')} km/s`;
+                speedEl.textContent = `${liveSpeed.toFixed(2)} km/s`;
             }
         }
     } else if (currentMode === 'earth') {
@@ -2392,14 +2392,14 @@ window.onload = function () {
         const icon = document.getElementById('icon-play-pause');
         const txt = document.getElementById('text-play-pause');
         if (icon) icon.textContent = '▶';
-        if (txt) txt.textContent = 'Lecture';
+        if (txt) txt.textContent = 'Play';
         const btnOrbitPlay = document.getElementById('btn-earth-orbit-play');
-        if (btnOrbitPlay) btnOrbitPlay.textContent = '▶ Animer l\'orbite';
+        if (btnOrbitPlay) btnOrbitPlay.textContent = '▶ Animate orbit';
         const btnOrbitSliderPlay = document.getElementById('btn-orbit-slider-play');
         if (btnOrbitSliderPlay) {
             btnOrbitSliderPlay.textContent = '▶';
-            btnOrbitSliderPlay.setAttribute('aria-label', 'Relancer l\'animation de l\'année');
-            btnOrbitSliderPlay.title = 'Relancer l\'animation de l\'année';
+            btnOrbitSliderPlay.setAttribute('aria-label', 'Resume year animation');
+            btnOrbitSliderPlay.title = 'Resume year animation';
         }
     }
 

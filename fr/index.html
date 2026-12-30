@@ -1,0 +1,934 @@
+﻿<!doctype html>
+<html dir="ltr" lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0b1021">
+    <meta name="author" content="Thierry P. Gaillard">
+    <meta name="robots" content="noindex, follow">
+    <title>Système Solaire &amp; Inclinaison de la Terre par Thierry P. Gaillard</title>
+    <meta name="description" content="Comprenez le fonctionnement du système solaire et l'inclinaison de la Terre grâce à cette application Web ludique et interactive destinée à tous.">
+    <link rel="canonical" href="https://www.gaillard-thierry.fr/outils/systeme-solaire/app/">
+    <link rel="alternate" hreflang="fr-fr" href="https://www.gaillard-thierry.fr/outils/systeme-solaire/app/">
+    <link rel="manifest" href="../../../manifest.json">
+
+    <!-- Open Graph (Facebook, LinkedIn, Discord, WhatsApp...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Thierry P. Gaillard">
+    <meta property="og:title" content="Système Solaire &amp; Inclinaison de la Terre par Thierry P. Gaillard">
+    <meta property="og:description" content="Comprenez le fonctionnement du système solaire et l'inclinaison de la Terre grâce à cette application Web ludique et interactive destinée à tous.">
+    <meta property="og:url" content="https://www.gaillard-thierry.fr/outils/systeme-solaire/">
+    <meta property="og:image" content="https://www.gaillard-thierry.fr/images/outils/systeme-solaire-graph.jpg">
+    <meta property="og:image:secure_url" content="https://www.gaillard-thierry.fr/images/outils/systeme-solaire-graph.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Simulation interactive du système solaire et de l'inclinaison de la Terre">
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@gathea69">
+    <meta name="twitter:creator" content="@gathea69">
+    <meta name="twitter:title" content="Système Solaire &amp; Inclinaison de la Terre par Thierry P. Gaillard">
+    <meta name="twitter:description" content="Comprenez le fonctionnement du système solaire et l'inclinaison de la Terre grâce à cette application Web ludique et interactive destinée à tous.">
+    <meta name="twitter:image" content="https://www.gaillard-thierry.fr/images/outils/systeme-solaire-graph.jpg">
+    <meta name="twitter:image:alt" content="Simulation interactive du système solaire et de l'inclinaison de la Terre">
+
+    <!-- Favicon généré à partir du logo -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fcd34d'/%3E%3Cstop offset='50%25' stop-color='%23f97316'/%3E%3Cstop offset='100%25' stop-color='%23ca8a04'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%230f172a' stroke-linecap='round' transform='translate(10,10) scale(1.83)'%3E%3Ccircle cx='12' cy='12' r='4' stroke-width='2'/%3E%3Cellipse cx='12' cy='12' rx='10' ry='4' stroke-width='1.5' transform='rotate(-23 12 12)'/%3E%3C/g%3E%3C/svg%3E">
+    <!-- Polices Inter (optionnel, repli propre sur sans-serif hors ligne) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="systeme-solaire.css?v=26.12.29">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "SoftwareApplication",
+                    "@id": "https://www.gaillard-thierry.fr/outils/systeme-solaire/#app",
+                    "name": "Système Solaire & Inclinaison de la Terre",
+                    "applicationCategory": "EducationalApplication",
+                    "operatingSystem": "Web",
+                    "url": "https://www.gaillard-thierry.fr/outils/systeme-solaire/",
+                    "image": [
+                        "https://www.gaillard-thierry.fr/images/outils/systeme-solaire-graph.jpg"
+                    ],
+                    "description": "Application Web interactive simulant le système solaire (orbites de Kepler, éphémérides J2000.0, planètes naines, points de Lagrange) et l'inclinaison de la Terre.",
+                    "datePublished": "2026-12-29",
+                    "dateModified": "2026-12-29",
+                    "inLanguage": "fr-FR",
+                    "codeRepository": "https://github.com/Gathea/solar-system",
+                    "offers": {
+                        "@type": "Offer",
+                        "price": "0",
+                        "priceCurrency": "EUR"
+                    },
+                    "author": {
+                        "@id": "https://www.gaillard-thierry.fr/a-propos/#person"
+                    },
+                    "publisher": {
+                        "@id": "https://www.gaillard-thierry.fr/a-propos/#person"
+                    },
+                    "mainEntityOfPage": {
+                        "@id": "https://www.gaillard-thierry.fr/outils/systeme-solaire/#webpage"
+                    }
+                },
+                {
+                    "@type": "WebPage",
+                    "@id": "https://www.gaillard-thierry.fr/outils/systeme-solaire/#webpage",
+                    "url": "https://www.gaillard-thierry.fr/outils/systeme-solaire/",
+                    "name": "Système Solaire & Inclinaison de la Terre par Thierry P. Gaillard",
+                    "inLanguage": "fr-FR",
+                    "isPartOf": {
+                        "@id": "https://www.gaillard-thierry.fr/#website"
+                    }
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": 1,
+                            "name": "Accueil",
+                            "item": "https://www.gaillard-thierry.fr"
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 2,
+                            "name": "Outils",
+                            "item": "https://www.gaillard-thierry.fr/outils/"
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 3,
+                            "name": "Système Solaire & Inclinaison",
+                            "item": "https://www.gaillard-thierry.fr/outils/systeme-solaire/"
+                        }
+                    ]
+                }
+            ]
+        }
+    </script>
+</head>
+<body class="relative">
+
+    <!-- Barre de navigation supérieure -->
+    <header class="glass-panel z-30 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-300 via-orange-500 to-yellow-600 shadow-lg shadow-amber-500/30 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="4" stroke-width="2"></circle>
+                    <ellipse cx="12" cy="12" rx="10" ry="4" stroke-width="1.5" transform="rotate(-23 12 12)"></ellipse>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight">Système Solaire & Inclinaison</h1>
+                <p class="text-[11px] text-cyan-300/90 hidden sm:block">Vitesses proportionnelles, climat et cycles de la vie</p>
+            </div>
+        </div>
+
+        <!-- Sélecteur de Mode -->
+        <div id="nav-mode-switcher" class="flex items-center bg-slate-900/90 p-1 rounded-xl border border-white/10">
+            <button type="button" id="btn-mode-solar" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 shadow-sm">
+                🌌 Système Solaire
+            </button>
+            <button type="button" id="btn-mode-earth" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-slate-400 hover:text-white border border-transparent">
+                🌍 Focus Terre (23,4°)
+            </button>
+            <button type="button" id="btn-mode-guide" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-slate-400 hover:text-white border border-transparent">
+                📖 Explications
+            </button>
+        </div>
+
+        <!-- Indicateur de date simulée (Mode Système Solaire) -->
+        <div id="solar-clock-badge" class="hidden md:flex items-center gap-2 bg-slate-900/60 px-3 py-1.5 rounded-lg border border-white/10 text-xs font-mono text-amber-300">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span id="sim-time-display">Jour 0.0 (An 0.00)</span>
+        </div>
+    </header>
+
+    <!-- Zone principale (Canvas + Panneaux superposés) -->
+    <main class="relative flex-1 overflow-hidden w-full">
+
+        <!-- ================= VUE 1 : SYSTÈME SOLAIRE ================= -->
+        <div id="view-solar" class="absolute inset-0 w-full h-full">
+            <canvas id="solarCanvas" role="img" aria-label="Simulation interactive des orbites elliptiques du système solaire"></canvas>
+
+            <!-- Bouton de réaffichage flottant lorsque la barre du bas est masquée -->
+            <button type="button" id="btn-show-controls-floating" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-30 px-3.5 py-1.5 rounded-xl glass-panel text-cyan-300 hover:text-white border border-cyan-400/40 text-xs font-medium transition shadow-lg">
+                Afficher les contrôles
+            </button>
+
+            <!-- Contrôles flottants en bas -->
+            <div id="solar-controls-bar" class="absolute glass-panel rounded-2xl p-3 sm:p-4 shadow-2xl z-20 flex flex-col gap-3 transition-all duration-300">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-col items-stretch gap-2 shrink-0 min-w-[140px]">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" id="btn-play-pause" class="flex-1 px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 font-semibold text-xs transition-all flex items-center justify-center gap-1.5 shadow-lg shadow-cyan-500/20">
+                                <span id="icon-play-pause">⏸</span>
+                                <span id="text-play-pause">Pause</span>
+                            </button>
+                            <button type="button" id="btn-reset-solar" class="w-9 h-9 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white border border-white/10 transition flex items-center justify-center text-sm" title="Réinitialiser la simulation" aria-label="Réinitialiser la simulation">
+                                ↺
+                            </button>
+                        </div>
+                        <div class="flex flex-col gap-0.5 bg-slate-950/50 p-1 rounded-xl border border-white/5">
+                            <button type="button" id="btn-toggle-labels" class="w-full px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all flex items-center justify-between gap-2 bg-cyan-500/15 text-cyan-200 border border-cyan-400/25">
+                                <span>Étiquettes</span>
+                                <span class="toggle-dot w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] transition-all"></span>
+                            </button>
+                            <button type="button" id="btn-toggle-dwarfs" class="w-full px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all flex items-center justify-between gap-2 text-slate-400 hover:text-slate-200 hover:bg-white/5 border border-transparent">
+                                <span>Planètes naines</span>
+                                <span class="toggle-dot w-2 h-2 rounded-full bg-slate-600 transition-all"></span>
+                            </button>
+                            <button type="button" id="btn-toggle-lagrange" class="w-full px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all flex items-center justify-between gap-2 text-slate-400 hover:text-slate-200 hover:bg-white/5 border border-transparent">
+                                <span>Lagrange</span>
+                                <span class="toggle-dot w-2 h-2 rounded-full bg-slate-600 transition-all"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Curseur : Vitesse du temps -->
+                    <div class="flex-1 min-w-[160px] flex flex-col gap-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="speed-slider" class="text-[11px] font-medium text-slate-300">Vitesse du temps</label>
+                            <span id="speed-label" class="text-[11px] font-mono text-amber-300 font-semibold">30.0 jours / s</span>
+                        </div>
+                        <input type="range" id="speed-slider" min="0" max="100" value="57" class="w-full gold-slider">
+                        <div class="flex items-center gap-1 mt-0.5">
+                            <button type="button" class="speed-preset-btn flex-1 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-300 border border-white/10 transition" data-dps="1">1 j/s</button>
+                            <button type="button" class="speed-preset-btn flex-1 py-0.5 rounded bg-amber-500/25 text-amber-200 border border-amber-400/60 text-[10px] font-semibold transition" data-dps="30">30 j/s</button>
+                            <button type="button" class="speed-preset-btn flex-1 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-300 border border-white/10 transition" data-dps="365.25">1 an/s</button>
+                            <button type="button" class="speed-preset-btn flex-1 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-300 border border-white/10 transition" data-dps="3652.5">10 ans/s</button>
+                        </div>
+                    </div>
+
+                    <!-- Curseur : Exagération de l'excentricité -->
+                    <div class="flex-1 min-w-[140px] flex flex-col gap-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="ecc-slider" class="text-[11px] font-medium text-slate-300">Excentricité</label>
+                            <span id="ecc-label" class="text-[11px] font-mono text-cyan-300 font-semibold">1× (réelle)</span>
+                        </div>
+                        <input type="range" id="ecc-slider" min="1" max="4" step="0.1" value="1" class="w-full">
+                        <div class="flex justify-between text-[10px] text-slate-400">
+                            <span>1× (réelle)</span>
+                            <span>4× (max)</span>
+                        </div>
+                    </div>
+
+                    <!-- Boutons Masquer & Aide -->
+                    <div class="flex flex-col gap-1.5 shrink-0 self-start">
+                        <button type="button" id="btn-toggle-controls" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 text-[11px] font-medium transition">
+                            Masquer
+                        </button>
+                        <button type="button" id="btn-open-help" command="show-modal" commandfor="help-modal" class="px-2.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 text-[11px] font-medium transition">
+                            ? Aide
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Accès rapide aux astres -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400 mr-1 shrink-0">Astres :</span>
+                    <div id="planet-quick-bar" class="flex items-center gap-1.5"></div>
+                </div>
+            </div>
+
+            <!-- Copyright discret en bas -->
+            <div id="solar-footer-credit" class="absolute z-20 text-[10px] text-slate-400/80 flex items-center gap-2">
+                <span>Conçu avec soin par <a href="https://www.gaillard-thierry.fr" target="_blank" rel="noopener noreferrer" class="text-cyan-300/90 hover:text-cyan-300 hover:underline transition">Thierry P. Gaillard</a> - Code source ouvert sous licence MIT.</span>
+            </div>
+
+            <!-- Panneau latéral d'informations sur l'astre sélectionné -->
+            <aside id="solar-info-panel" class="absolute glass-panel rounded-2xl p-3.5 sm:p-4 shadow-2xl z-30 transition-all duration-300 overflow-y-auto">
+                <div id="solar-info-header" class="flex items-start justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-3">
+                        <div id="info-dot" class="w-10 h-10 rounded-full shadow-lg shrink-0 border border-white/20 overflow-hidden bg-slate-900">
+                            <img id="info-photo" src="../images/earth.webp" alt="Terre" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h2 id="info-name" class="text-lg font-bold text-white leading-tight">Terre</h2>
+                            <p id="info-type" class="text-xs text-cyan-300">Planète tellurique</p>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-toggle-info" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 text-[11px] font-medium transition shrink-0">
+                        Masquer
+                    </button>
+                </div>
+
+                <div id="solar-info-body">
+                    <p id="info-desc" class="text-xs text-slate-300 leading-relaxed mb-4"></p>
+
+                    <!-- Grille de données astrophysiques -->
+                    <div class="grid grid-cols-2 gap-2 mb-3">
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">Période orbitale</div>
+                            <div id="info-orbital-period" class="text-xs sm:text-sm font-semibold text-white mt-0.5 font-mono">365,25 j</div>
+                        </div>
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">Vitesse orbitale</div>
+                            <div id="info-orbital-speed" class="text-xs sm:text-sm font-semibold text-amber-300 mt-0.5 font-mono">29,78 km/s</div>
+                        </div>
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">Rotation propre</div>
+                            <div id="info-rotation-period" class="text-xs sm:text-sm font-semibold text-cyan-300 mt-0.5 font-mono">23h 56m</div>
+                        </div>
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">Vitesse rotation</div>
+                            <div id="info-rotation-speed" class="text-xs sm:text-sm font-semibold text-sky-300 mt-0.5 font-mono">1 674 km/h</div>
+                        </div>
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">Excentricité (e)</div>
+                            <div id="info-eccentricity" class="text-xs sm:text-sm font-semibold text-pink-300 mt-0.5 font-mono">0,0167</div>
+                        </div>
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">Inclinaison axiale</div>
+                            <div id="info-tilt" class="text-xs sm:text-sm font-semibold text-emerald-300 mt-0.5 font-mono">23,44°</div>
+                        </div>
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">Argument périhélie</div>
+                            <div id="info-perihelion-arg" class="text-xs sm:text-sm font-semibold text-purple-300 mt-0.5 font-mono">103°</div>
+                        </div>
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">3ᵉ loi (T² / a³)</div>
+                            <div id="info-kepler3" class="text-xs sm:text-sm font-semibold text-cyan-200 mt-0.5 font-mono">1,000</div>
+                        </div>
+                        <div class="bg-slate-900/70 rounded-xl p-2.5 border border-white/5 col-span-2">
+                            <div class="text-[10px] text-slate-400 uppercase">Distance moyenne au Soleil</div>
+                            <div id="info-distance" class="text-xs sm:text-sm font-semibold text-amber-200 mt-0.5 font-mono">1,00 UA (150 M km)</div>
+                        </div>
+                    </div>
+
+                    <!-- Barre de comparaison relative des vitesses orbitales -->
+                    <div class="mb-4">
+                        <div class="flex justify-between text-[11px] mb-1">
+                            <span class="text-slate-400">Vitesse orbitale vs Mercure (max)</span>
+                            <span id="info-speed-ratio" class="text-amber-300 font-mono">63%</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="info-speed-bar" class="h-full bg-gradient-to-r from-cyan-400 to-amber-400 rounded-full transition-all duration-500" style="width: 63%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bouton dédié pour ouvrir le Focus Terre -->
+                    <button type="button" id="btn-panel-focus-earth" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-cyan-500/25 transition flex items-center justify-center gap-2">
+                        <span>🔍</span>
+                        <span>Explorer l'inclinaison de la Terre</span>
+                    </button>
+                </div>
+            </aside>
+        </div>
+
+        <!-- ================= VUE 2 : FOCUS TERRE (INCLINAISON & CLIMAT) ================= -->
+        <div id="view-earth" class="absolute inset-0 w-full h-full hidden flex-col lg:flex-row">
+            <div class="relative flex-1 min-h-[45%] lg:min-h-0">
+                <canvas id="earthCanvas" role="img" aria-label="Simulation interactive de l'inclinaison de la Terre et des saisons"></canvas>
+
+                <!-- Badges flottants date & saison -->
+                <div id="earth-top-badges" class="absolute top-3 left-3 flex flex-col items-start gap-2 z-10 max-w-lg">
+                    <div id="earth-date-season-badges" class="flex flex-wrap gap-2">
+                        <span id="earth-date-badge" class="glass-panel px-3 py-1.5 rounded-xl text-xs font-mono font-semibold text-amber-300 border border-amber-400/30">21 Juin</span>
+                        <span id="earth-season-badge" class="glass-panel px-3 py-1.5 rounded-xl text-xs font-medium text-cyan-200 border border-cyan-400/30">Été (Nord) / Hiver (Sud)</span>
+                    </div>
+                    <!-- Encart pédagogique affiché uniquement en "Vue des angles" -->
+                    <div id="earth-angles-note" class="hidden glass-panel px-3 py-2 rounded-xl text-[11px] leading-relaxed text-slate-200 border border-amber-400/40 bg-slate-900/90">
+                        <strong class="text-amber-300">Note pédagogique :</strong> en réalité, <strong class="text-white">l'axe de la Terre ne change jamais d'orientation</strong> dans l'espace. Cette vue schématique sert uniquement à montrer que les rayons du Soleil ne frappent pas la surface sous le même angle selon les saisons.
+                    </div>
+                </div>
+
+                <!-- Contrôles de l'orbite et des vues imposées -->
+                <div id="earth-bottom-controls" class="absolute bottom-3 left-3 flex flex-wrap items-center gap-2 z-10">
+                    <button type="button" id="btn-earth-orbit-play" class="glass-panel px-3 py-1 rounded-lg text-[11px] font-semibold text-amber-200 hover:text-white border border-amber-400/40 bg-amber-500/25 transition">
+                        ⏸ Pause orbite
+                    </button>
+                    <button type="button" id="btn-reset-earth-cam" class="glass-panel px-2.5 py-1 rounded-lg text-[11px] font-semibold text-cyan-200 hover:text-white border border-cyan-400/50 bg-cyan-500/20 transition">
+                        🌐 Vue 3D par défaut
+                    </button>
+                    <button type="button" id="btn-profile-earth-cam" class="glass-panel px-2.5 py-1 rounded-lg text-[11px] text-slate-300 hover:text-white border border-white/10 transition">
+                        📐 Vue de profil (23,4°)
+                    </button>
+                    <button type="button" id="btn-angles-earth-cam" class="glass-panel px-2.5 py-1 rounded-lg text-[11px] text-slate-300 hover:text-white border border-white/10 transition">
+                        ☀️ Vue des angles
+                    </button>
+                    <button type="button" id="btn-tides-earth-cam" class="glass-panel px-2.5 py-1 rounded-lg text-[11px] text-slate-300 hover:text-white border border-white/10 transition">
+                        🌊 Effet de marée
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panneau interactif de contrôle et d'analyse climatique (Focus Terre) -->
+            <aside class="w-full lg:w-96 max-h-[55%] lg:max-h-full overflow-y-auto glass-panel border-t lg:border-t-0 lg:border-l border-white/10 p-4 space-y-4 shrink-0">
+                <!-- Note pédagogique dédiée mobile (< 768px) en "Vue des angles" -->
+                <div id="earth-angles-note-mobile" class="hidden rounded-xl p-3 text-xs leading-relaxed text-slate-200 border border-amber-400/40 bg-amber-500/10">
+                    <strong class="text-amber-300">Note pédagogique :</strong> en réalité, <strong class="text-white">l'axe de la Terre ne change jamais d'orientation</strong> dans l'espace. Cette vue schématique sert uniquement à montrer que les rayons du Soleil ne frappent pas la surface sous le même angle selon les saisons.
+                </div>
+
+                <div id="earth-seasons-panel" class="space-y-4">
+                <!-- 1. Position sur l'orbite (Date & Saisons) -->
+                <div class="bg-slate-900/70 rounded-xl p-3.5 border border-white/10 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label for="orbit-day-slider" class="text-xs font-semibold text-amber-300 uppercase tracking-wider">📅 Date de l'année</label>
+                        <span class="text-[11px] text-slate-400">Position orbitale</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="btn-orbit-slider-play" aria-label="Mettre en pause l'animation de l'année" title="Mettre en pause l'animation de l'année" class="w-8 h-8 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 transition flex items-center justify-center text-xs shrink-0">
+                            ⏸
+                        </button>
+                        <input type="range" id="orbit-day-slider" min="0" max="365" value="172" class="flex-1 gold-slider">
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button type="button" class="season-jump-btn py-1 px-1.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-[10px] text-slate-300 hover:text-amber-200 border border-white/10 transition" data-day="80">21 Mar<br>Print.</button>
+                        <button type="button" class="season-jump-btn py-1 px-1.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-[10px] text-slate-300 hover:text-amber-200 border border-white/10 transition" data-day="172">21 Juin<br>Été (N)</button>
+                        <button type="button" class="season-jump-btn py-1 px-1.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-[10px] text-slate-300 hover:text-amber-200 border border-white/10 transition" data-day="266">23 Sept<br>Autom.</button>
+                        <button type="button" class="season-jump-btn py-1 px-1.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-[10px] text-slate-300 hover:text-amber-200 border border-white/10 transition" data-day="355">21 Déc<br>Hiver (N)</button>
+                    </div>
+                </div>
+
+                <!-- 2. Inclinaison de l'axe terrestre -->
+                <div class="bg-slate-900/70 rounded-xl p-3.5 border border-white/10 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label for="tilt-slider" class="text-xs font-semibold text-cyan-300 uppercase tracking-wider">🧭 Inclinaison de l'axe</label>
+                        <span id="tilt-value-label" class="text-xs font-mono font-bold text-cyan-200">23.44°</span>
+                    </div>
+                    <input type="range" id="tilt-slider" min="0" max="90" step="0.01" value="23.44" class="w-full">
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button type="button" class="tilt-preset-btn py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 border border-white/10 transition" data-tilt="0">0°</button>
+                        <button type="button" class="tilt-preset-btn py-1.5 rounded-lg text-xs font-medium bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 transition" data-tilt="23.44">23,4°</button>
+                        <button type="button" class="tilt-preset-btn py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 border border-white/10 transition" data-tilt="45">45°</button>
+                        <button type="button" class="tilt-preset-btn py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 border border-white/10 transition" data-tilt="90">90°</button>
+                    </div>
+                    <p id="tilt-consequence-text" class="text-[11px] text-slate-300 leading-relaxed pt-1"></p>
+                </div>
+
+                <!-- 3. Latitude observée & Durée jour/nuit -->
+                <div class="bg-slate-900/70 rounded-xl p-3.5 border border-white/10 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="latitude-select" class="text-xs font-semibold text-rose-300 uppercase tracking-wider">📍 Latitude observée</label>
+                        <span id="lat-badge" class="text-xs font-mono text-rose-300 font-semibold">48.9° N</span>
+                    </div>
+                    <select id="latitude-select" class="w-full bg-slate-800 text-slate-200 text-xs rounded-lg p-2 border border-white/10">
+                        <option value="89.5">Pôle Nord (89,5° N)</option>
+                        <option value="66.5">Cercle polaire arctique (66,5° N)</option>
+                        <option value="48.85" selected>Paris / France (48,9° N)</option>
+                        <option value="23.44">Tropique du Cancer (23,4° N)</option>
+                        <option value="0">Équateur (0°)</option>
+                        <option value="-34.6">Buenos Aires / Hémisphère Sud (34,6° S)</option>
+                        <option value="-89.5">Pôle Sud (89,5° S)</option>
+                    </select>
+
+                    <!-- Métriques Jour / Ensoleillement -->
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="bg-slate-950/60 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">Durée du jour</div>
+                            <div id="metric-day-length" class="text-base font-bold text-amber-300 font-mono mt-0.5">16h 10m</div>
+                            <div id="metric-night-length" class="text-[10px] text-slate-400 font-mono">Nuit : 7h 50m</div>
+                        </div>
+                        <div class="bg-slate-950/60 rounded-xl p-2.5 border border-white/5">
+                            <div class="text-[10px] text-slate-400 uppercase">Énergie solaire</div>
+                            <div id="metric-insolation" class="text-base font-bold text-cyan-300 font-mono mt-0.5">90%</div>
+                            <div id="metric-sun-angle" class="text-[10px] text-slate-400 font-mono">Hauteur max : 64.6°</div>
+                        </div>
+                    </div>
+
+                    <!-- Barre visuelle Jour / Nuit -->
+                    <div>
+                        <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-slate-950 border border-white/10">
+                            <div id="bar-day" class="h-full bg-gradient-to-r from-amber-400 to-yellow-300 transition-all duration-300" style="width: 67%"></div>
+                            <div id="bar-night" class="h-full bg-indigo-950 transition-all duration-300" style="width: 33%"></div>
+                        </div>
+                        <div id="polar-status" class="text-[11px] font-medium text-emerald-300 mt-1.5 text-center">Cycle jour / nuit normal</div>
+                    </div>
+                </div>
+
+                <!-- 4. Repères clés (inclinaison & Lune) -->
+                <div class="bg-cyan-500/10 rounded-xl p-3.5 border border-cyan-400/20 space-y-2 text-xs text-slate-200 leading-relaxed">
+                    <div class="font-semibold text-cyan-300 uppercase tracking-wider">💡 Repères clés</div>
+                    <p>• <strong>Pourquoi 23,44° ?</strong> Une collision géante (<em>Théia</em>) a fait basculer l'axe terrestre il y a ~4,5 milliards d'années et formé la Lune, qui stabilise depuis cette inclinaison.</p>
+                    <p>• <strong>Orbite de la Lune :</strong> elle suit le plan de l'écliptique (~5,14°), pas l'équateur terrestre ; tester 0°, 45° ou 90° ne modifie donc pas sa trajectoire.</p>
+                    <p>• <strong>Vitesses à l'écran :</strong> la Lune boucle 1 orbite en <strong>27,32 j</strong> (~13,4 tours/an) ; la rotation des continents est volontairement freinée pour rester lisible.</p>
+                </div>
+                </div>
+
+                <!-- Panneau dédié à la vue "Effet de marée" -->
+                <div id="earth-tides-panel" class="hidden space-y-4">
+                    <div class="bg-slate-900/70 rounded-xl p-3.5 border border-white/10 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <label for="tides-hour-slider" class="text-xs font-semibold text-cyan-300 uppercase tracking-wider">📍 Position de la plage</label>
+                            <span id="tides-hour-label" class="text-xs font-mono font-bold text-amber-300">00 h 00</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="btn-tides-play" aria-label="Mettre en pause la rotation" title="Mettre en pause la rotation" class="w-8 h-8 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 transition flex items-center justify-center text-xs shrink-0">
+                                ⏸
+                            </button>
+                            <input type="range" id="tides-hour-slider" min="0" max="24" step="0.1" value="0" class="flex-1">
+                        </div>
+                        <div class="grid grid-cols-4 gap-1.5">
+                            <button type="button" class="tides-jump-btn py-1 px-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-[10px] text-slate-300 hover:text-cyan-200 border border-white/10 transition" data-hour="0">0 h<br>Haute</button>
+                            <button type="button" class="tides-jump-btn py-1 px-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-[10px] text-slate-300 hover:text-cyan-200 border border-white/10 transition" data-hour="6">6 h<br>Basse</button>
+                            <button type="button" class="tides-jump-btn py-1 px-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-[10px] text-slate-300 hover:text-cyan-200 border border-white/10 transition" data-hour="12">12 h<br>Haute</button>
+                            <button type="button" class="tides-jump-btn py-1 px-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-[10px] text-slate-300 hover:text-cyan-200 border border-white/10 transition" data-hour="18">18 h<br>Basse</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/70 rounded-xl p-3.5 border border-white/10 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-amber-300 uppercase tracking-wider">🌊 Niveau d'eau à la plage</span>
+                            <span id="tides-status-badge" class="text-xs font-semibold text-amber-300">Marée haute</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full overflow-hidden bg-slate-950 border border-white/10">
+                            <div id="tides-height-bar" class="h-full bg-gradient-to-r from-cyan-400 to-amber-300 transition-all duration-150" style="width: 100%"></div>
+                        </div>
+                        <div class="pt-1 border-t border-white/10 space-y-2">
+                            <button type="button" id="btn-tides-sun" aria-pressed="false" class="w-full py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-slate-300 hover:text-amber-200 border border-white/10 text-[11px] font-medium transition flex items-center justify-between">
+                                <span>☀️ + Effet du Soleil (vives / mortes-eaux)</span>
+                                <span id="tides-sun-state" class="text-[10px] font-mono text-slate-400">OFF</span>
+                            </button>
+                            <div id="tides-sun-controls" class="hidden space-y-2">
+                                <div class="flex items-center justify-between text-[11px]">
+                                    <span class="text-slate-400">Régime :</span>
+                                    <span id="tides-sun-regime" class="font-semibold text-amber-300">Vives-eaux (alignés)</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <button type="button" class="tides-sun-preset py-1 px-2 rounded-lg bg-amber-500/20 text-amber-200 border border-amber-400/40 text-[10px] font-semibold transition" data-sun-offset="0">Alignés (Vives-eaux)</button>
+                                    <button type="button" class="tides-sun-preset py-1 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-white/10 text-[10px] transition" data-sun-offset="90">À 90° (Mortes-eaux)</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-cyan-500/10 rounded-xl p-3.5 border border-cyan-400/20 space-y-2 text-xs text-slate-200 leading-relaxed">
+                        <div class="font-semibold text-cyan-300 uppercase tracking-wider">💡 Comprendre l'effet de marée</div>
+                        <p>• <strong>Deux bourrelets opposés :</strong> la Lune attire l'eau proche plus fort que le centre de la Terre (bourrelet côté Lune), et le centre plus fort que l'eau opposée, qui reste en retrait (bourrelet opposé).</p>
+                        <p>• <strong>Pourquoi ça monte et descend :</strong> la Terre tourne en ~24 h dans ces bourrelets quasi fixes ; votre plage passe tour à tour sous chaque bourrelet et dans chaque creux (~toutes les 6 h 12).</p>
+                        <p>• <strong>Verrouillage de la Lune :</strong> la Terre a freiné sa rotation jusqu'à égaliser son tour sur elle-même et son orbite (<strong>27,32 j</strong>), d'où sa face toujours tournée vers nous.</p>
+                        <p>• <strong>Hauteurs réelles (schéma exagéré ici) :</strong> au large, la marée ne dépasse pas <strong>50 à 80 cm</strong> (Lune + Soleil). Sur les côtes en entonnoir, elle grimpe jusqu'à <strong>15 m</strong> au Mont-Saint-Michel (<strong>17 m</strong> en baie de Fundy), contre 20–40 cm en Méditerranée.</p>
+                        <button type="button" id="btn-tides-open-guide" class="w-full mt-1 py-1.5 px-2.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 hover:text-white border border-cyan-400/30 text-[11px] font-medium transition text-center">
+                            📖 Voir les détails dans l'onglet Explications →
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- ================= VUE 3 : EXPLICATIONS PÉDAGOGIQUES ================= -->
+        <div id="view-guide" class="absolute inset-0 w-full h-full hidden overflow-y-auto bg-[#0b1021] px-4 py-6 sm:px-8 sm:py-8">
+            <div class="max-w-4xl mx-auto space-y-6 pb-12">
+                <div class="glass-panel rounded-2xl p-6 border border-white/10 space-y-4">
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">📖 Comprendre le Système solaire</h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Cette page rassemble les principales notions astronomiques illustrées dans la simulation : la forme elliptique des orbites, les vitesses de rotation, le rôle de l'inclinaison terrestre, les planètes naines et les points de Lagrange.
+                    </p>
+                    <div class="rounded-xl p-4 bg-cyan-500/10 border border-cyan-400/25 text-xs sm:text-sm text-cyan-200/95 leading-relaxed">
+                        <strong class="text-cyan-200">Fidélité astronomique :</strong> les <strong class="text-white">vitesses</strong> des planètes et des planètes naines sont strictement <strong class="text-white">proportionnelles entre elles par rapport à la réalité</strong>. Les <strong class="text-white">positions initiales</strong>, les <strong class="text-white">saisons</strong> et les <strong class="text-white">dates du calendrier</strong> sont également respectées en temps réel grâce aux éphémérides astronomiques (époque J2000.0).
+                    </div>
+                    <div class="rounded-xl p-4 bg-amber-500/10 border border-amber-400/30 text-xs sm:text-sm text-amber-200/95 leading-relaxed">
+                        <strong class="text-amber-300">Représentation visuelle approximative :</strong> cette application Web reste une <strong class="text-white">schématisation pédagogique</strong>. Dans la réalité, les tailles des astres et les distances se comptent en <strong class="text-white">millions et milliards de kilomètres</strong> (ex. 150 millions de km entre la Terre et le Soleil, 4,5 milliards de km jusqu'à Neptune). À l'échelle exacte, les planètes seraient invisibles sur un écran : les rayons et les écarts orbitaux sont donc volontairement compressés.
+                    </div>
+                    <div class="rounded-xl p-4 bg-slate-900/60 border border-white/10 text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2">
+                        <h3 class="text-xs sm:text-sm font-semibold text-emerald-300">🔭 État des connaissances actuelles</h3>
+                        <ul class="space-y-1.5 list-disc list-inside">
+                            <li><strong class="text-white">Architecture planétaire bien connue :</strong> les huit planètes et leurs grands satellites sont cartographiés, même si l'exploration détaillée continue (par exemple le lancement en octobre 2026 de la mission japonaise <em>Martian Moons Exploration</em> vers les lunes de Mars).</li>
+                            <li><strong class="text-white">Dynamique interne sous surveillance :</strong> on suit de mieux en mieux le vent solaire, les cycles magnétiques du Soleil et les géocroiseurs, avec des détections anticipées d'astéroïdes avant impact atmosphérique (comme <em>2026 JN4</em> ou <em>2026 RW1</em>).</li>
+                            <li><strong class="text-white">Confins encore mal connus :</strong> à l'inverse, on connaît encore mal les deux ceintures (d'astéroïdes et de Kuiper), ainsi que le <a href="https://astronomia.fr/2eme_partie/petitsCorps/nuageDeOort.php" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">nuage d'Oort</a> et la frontière gravitationnelle du Système solaire.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="headline-tags-title">Cliquer pour accéder au chapitre souhaité</p>
+                <nav aria-label="Sommaire des chapitres" class="headline-tags">
+                    <a href="#section-kepler-guide" class="headline-tag">1. Lois de Kepler</a>
+                    <a href="#section-speeds-guide" class="headline-tag">2. Vitesses</a>
+                    <a href="#section-seasons-guide" class="headline-tag">3. Saisons (23,44°)</a>
+                    <a href="#section-dwarfs-guide" class="headline-tag">4. Planètes naines</a>
+                    <a href="#section-lagrange-guide" class="headline-tag">5. Lagrange L1–L5</a>
+                    <a href="#section-scales-guide" class="headline-tag">6. Échelles &amp; Précession</a>
+                    <a href="#section-table-guide" class="headline-tag">7. Tableau des planètes</a>
+                    <a href="#section-moon-guide" class="headline-tag">8. La Lune</a>
+                    <a href="#section-belts-guide" class="headline-tag">9. Ceintures</a>
+                    <a href="#section-tides-guide" class="headline-tag">10. Effet de marée</a>
+                </nav>
+
+                <!-- Section 1 : Orbites elliptiques de Kepler -->
+                <section id="section-kepler-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-cyan-300">🪐 1. Les orbites elliptiques et lois de Kepler</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
+                        <div class="bg-slate-900/60 rounded-xl p-4 border border-cyan-400/25 space-y-1.5">
+                            <h4 class="text-xs sm:text-sm font-semibold text-cyan-300">1<sup>re</sup> loi de Kepler — Loi des orbites</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Les planètes ne décrivent pas des cercles parfaits, mais des <strong class="text-white">ellipses</strong> dont le Soleil occupe l'un des deux foyers. L'aplatissement de l'ellipse se mesure par l'<strong class="text-white">excentricité (e)</strong> : plus <em>e</em> est proche de 0, plus l'orbite se rapproche d'un cercle.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/60 rounded-xl p-4 border border-amber-400/25 space-y-1.5">
+                            <h4 class="text-xs sm:text-sm font-semibold text-amber-300">2<sup>e</sup> loi de Kepler — Loi des aires</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Le segment reliant le Soleil à une planète balaie des <strong class="text-white">surfaces égales en des temps égaux</strong>. Conséquence directe : la vitesse d'une planète n'est pas constante ; elle <strong class="text-white">accélère</strong> près du Soleil et <strong class="text-white">ralentit</strong> lorsqu'elle s'en éloigne.
+                            </p>
+                        </div>
+                    </div>
+                    <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed pt-1">
+                        <li><strong class="text-orange-300">Périhélie</strong> : point de l'orbite le plus proche du Soleil — la planète y atteint sa <strong class="text-white">vitesse maximale</strong>.</li>
+                        <li><strong class="text-blue-300">Aphélie</strong> : point de l'orbite le plus éloigné du Soleil — la planète y atteint sa <strong class="text-white">vitesse minimale</strong>.</li>
+                        <li><strong class="text-white">Pourquoi exagérer l'excentricité (1× à 4×) ?</strong> Pour la Terre (<em>e</em> = 0,0167) ou Vénus (<em>e</em> = 0,0068), l'aplatissement réel est presque invisible à l'œil nu. L'amplification permet de bien visualiser la différence avec le cercle de référence en pointillés.</li>
+                    </ul>
+                    <div class="pt-2 space-y-1.5">
+                        <p class="text-xs text-slate-400">Sources pour approfondir :</p>
+                        <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                            <li><a href="https://www.cea.fr/multimedia/Pages/videos/culture-scientifique/physique-chimie/lois-kepler.aspx" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">CEA — Les lois de Kepler (vidéo &amp; fiche pédagogique)</a> : présentation claire des trois lois du mouvement planétaire.</li>
+                            <li><a href="https://astronomia.fr/seminaires/annee1314/gravUniv.php" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Astronomia.fr — Gravitation universelle et lois de Kepler</a> : dossier détaillé d'un site de passionnés d'astronomie.</li>
+                            <li><a href="https://www.le-systeme-solaire.net/faq.html" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Le Système solaire — Foire aux questions</a> : explications accessibles sur les orbites et le périhélie.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 2 : Vitesses de révolution et de rotation propre -->
+                <section id="section-speeds-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-amber-300">⏱ 2. Vitesses de révolution et de rotation propre</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Dans la simulation, <strong class="text-white">les vitesses sont toutes proportionnelles entre elles par rapport à la réalité</strong>. Plus une planète est proche du Soleil, plus sa vitesse orbitale est élevée et plus son année est courte :
+                    </p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
+                        <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                            <h4 class="text-xs sm:text-sm font-semibold text-white">Révolution (autour du Soleil)</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Mercure boucle son tour en <strong class="text-white">88 jours</strong> (47,4 km/s) et la Terre en <strong class="text-white">365,25 jours</strong> (29,8 km/s). À l'inverse, Saturne met <strong class="text-white">29,5 ans</strong>, Uranus <strong class="text-white">84 ans</strong> et Neptune près de <strong class="text-white">165 ans</strong> (5,4 km/s).
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                            <h4 class="text-xs sm:text-sm font-semibold text-white">Rotation propre (sur elle-même)</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Jupiter tourne en moins de <strong class="text-white">10 heures</strong> (la plus rapide). À l'opposé, <strong class="text-white">Vénus</strong> tourne dans le sens inverse (rétrograde) et très lentement : <strong class="text-white">243 jours</strong> pour un seul tour, soit plus longtemps que son année (225 jours) !
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-2 space-y-1.5">
+                        <p class="text-xs text-slate-400">Sources pour approfondir :</p>
+                        <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                            <li><a href="https://mercure2019.imcce.fr/media/fiches/planetes.pdf" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">IMCCE / Observatoire de Paris — Fiches synthétiques des planètes (PDF)</a> : périodes de rotation et de révolution.</li>
+                            <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">NASA — Planetary Fact Sheet (en anglais)</a> : référence officielle des vitesses et paramètres orbitaux.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 3 : L'inclinaison de la Terre (23,44°) et les saisons -->
+                <section id="section-seasons-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-emerald-300">🌍 3. L'inclinaison de la Terre (23,44°) et les saisons</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Ce n'est pas la distance au Soleil qui crée les saisons (la Terre est d'ailleurs au plus près du Soleil début janvier !), mais l'<strong class="text-white">inclinaison de son axe de rotation</strong>. Au fil de l'année, chaque hémisphère est alternativement penché vers le Soleil (journées longues, rayons concentrés = été) ou à l'opposé (journées courtes, rayons rasants = hiver).
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Dans l'onglet <strong class="text-cyan-300">Focus Terre</strong>, tu peux tester ce qui arriverait à 0° (plus aucune saison), 45° (saisons extrêmes) ou 90° (comme Uranus, avec 6 mois de jour puis 6 mois de nuit aux pôles).
+                    </p>
+                    <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                        <h4 class="text-xs sm:text-sm font-semibold text-amber-300">D'où vient cette inclinaison de 23,44° ?</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            L'hypothèse dominante est une <strong class="text-white">collision géante</strong> survenue il y a ~4,5 milliards d'années : une proto-planète de la taille de Mars (<em>Théia</em>) aurait percuté la jeune Terre en oblique, faisant basculer son axe tout en éjectant les débris qui ont formé la Lune. Depuis, la masse de la Lune agit comme un stabilisateur gravitationnel : sans elle, l'axe de la Terre oscillerait chaotiquement sur des millions d'années (comme celui de Mars).
+                        </p>
+                    </div>
+                    <div class="pt-2 space-y-1.5">
+                        <p class="text-xs text-slate-400">Sources pour approfondir :</p>
+                        <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                            <li><a href="https://promenade.imcce.fr/fr/pages4/438.html" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">IMCCE — La Promenade du Système solaire : l'origine des saisons</a> : cours de référence sur l'obliquité terrestre.</li>
+                            <li><a href="https://astronomia.fr/2eme_partie/planetes/3Terre/Terre.php" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Astronomia.fr — La Terre : rotation et inclinaison</a> : fiche complète sur les mouvements de notre planète.</li>
+                            <li><a href="https://physandbox.com/fr/astronomy/seasons-axial-tilt" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Physandbox — Les saisons et l'inclinaison axiale</a> : explication visuelle de l'angle des rayons solaires.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 4 : Les 5 planètes naines officiellement reconnues -->
+                <section id="section-dwarfs-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-purple-300">🟣 4. Les 5 planètes naines officiellement reconnues</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Une planète naine est suffisamment massive pour être ronde, mais n'a pas « nettoyé » le voisinage de son orbite. L'Union astronomique internationale en reconnaît officiellement cinq :
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
+                        <div class="bg-slate-900/60 rounded-xl p-3.5 border border-white/5 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-white">Cérès</strong> — seule planète naine interne, entre Mars et Jupiter (4,6 ans).
+                        </div>
+                        <div class="bg-slate-900/60 rounded-xl p-3.5 border border-white/5 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-white">Pluton</strong> — ceinture de Kuiper, orbite très elliptique (248 ans).
+                        </div>
+                        <div class="bg-slate-900/60 rounded-xl p-3.5 border border-white/5 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-white">Hauméa</strong> — forme allongée due à sa rotation en moins de 4h (284 ans).
+                        </div>
+                        <div class="bg-slate-900/60 rounded-xl p-3.5 border border-white/5 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-white">Makémaké</strong> — objet transneptunien glacé et rougeâtre (306 ans).
+                        </div>
+                        <div class="bg-slate-900/60 rounded-xl p-3.5 border border-white/5 text-xs text-slate-300 leading-relaxed lg:col-span-2">
+                            <strong class="text-white">Éris</strong> — la plus massive et la plus excentrique des cinq (e = 0,44 ; 558 ans).
+                        </div>
+                    </div>
+                    <div class="pt-2 space-y-1.5">
+                        <p class="text-xs text-slate-400">Sources pour approfondir :</p>
+                        <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                            <li><a href="https://lira.observatoiredeparis.psl.eu/Planetes-naines-le-tour-des-mini-mondes" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Observatoire de Paris (PSL) — Planètes naines : le tour des mini-mondes</a> : dossier scientifique sur ces cinq astres.</li>
+                            <li><a href="https://www.cite-espace.com/centre_ressources/eris-la-10%E1%B5%89-planete-qui-a-tue-pluton/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Cité de l'espace — Éris, la « 10ᵉ planète » qui a redéfini Pluton</a> : histoire de la classification de 2006.</li>
+                            <li><a href="https://fr.wikipedia.org/wiki/Plan%C3%A8te_naine" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Wikipédia — Planète naine</a> : critères officiels de l'Union astronomique internationale.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 5 : Les points de Lagrange (L1 à L5) -->
+                <section id="section-lagrange-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-emerald-300">🎯 5. Les points de Lagrange (L1 à L5)</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Les points de Lagrange (notés <strong class="text-white">L1 à L5</strong>) sont cinq positions d'équilibre gravitationnel où l'attraction combinée de deux gros astres (comme le Soleil et la Terre) et la force centrifuge permettent à un objet léger de garder une position fixe par rapport à eux.
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Identifiés dans le problème restreint des trois corps par <strong class="text-white">Leonhard Euler</strong> (L1–L3) et <strong class="text-white">Joseph-Louis Lagrange</strong> (L4–L5), ils servent autant de « parkings » économes en carburant pour les sondes que de pièges naturels pour des astéroïdes.
+                    </p>
+
+                    <h4 class="text-xs sm:text-sm font-semibold text-white pt-1">Les cinq points et leurs usages</h4>
+                    <ul class="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+                        <li><strong class="text-white">L1 (entre les deux astres — instable)</strong> : vue dégagée en permanence sur le Soleil et la face éclairée de la Terre. C'est là que travaillent des observatoires solaires comme <em>SOHO</em>, <em>SOLAR-1</em> ou des missions de surveillance comme <em>DSCOVR</em>.</li>
+                        <li><strong class="text-white">L2 (au-delà de la Terre — instable)</strong> : à environ 1,5 million de kilomètres de notre planète, dans l'ombre relative de la Terre. Idéal pour observer l'espace lointain en protégeant les instruments de la chaleur et de la lumière du Soleil : on y retrouve le télescope spatial <em>James Webb</em>, <em>Euclid</em> ou encore <em>Nancy Grace Roman</em>.</li>
+                        <li><strong class="text-white">L3 (derrière le Soleil — instable)</strong> : exactement à l'opposé de la Terre, de l'autre côté du Soleil. Il n'accueille <strong class="text-white">aucune mission</strong> car il est très éloigné et le Soleil bloque les communications directes.</li>
+                        <li><strong class="text-white">L4 et L5 (à 60° en avant et en arrière — stables)</strong> : ils forment deux triangles équilatéraux (aux <strong class="text-white">angles de 60°</strong>) avec le Soleil et la Terre. Comme la gravité y retient naturellement les objets, on y trouve des « astéroïdes troyens » qui accompagnent les planètes sur leur orbite : des milliers autour de Jupiter, et deux connus près de L4 pour la Terre (<em>2010 TK7</em>, découvert en 2010 et d'environ 300 m de large, et <em>2020 XL5</em>, découvert en 2020 et plus massif avec environ 1,2 km de diamètre).</li>
+                    </ul>
+
+                    <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5 mt-2">
+                        <h4 class="text-xs sm:text-sm font-semibold text-amber-300">Pourquoi « instable » n'empêche pas d'y aller ?</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            En L1, L2 et L3, l'équilibre ressemble à une bille posée au sommet d'une bosse : la moindre déviation tend à la faire partir. En pratique, les sondes n'y restent pas figées sur un point précis : elles tournent doucement autour (sur des orbites dites de halo ou de Lissajous) et allument brièvement leurs petits moteurs pour corriger leur trajectoire.
+                        </p>
+                    </div>
+
+                    <div class="pt-2 space-y-1.5">
+                        <p class="text-xs text-slate-400">Sources et liens pour aller plus loin :</p>
+                        <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                            <li><a href="https://www.astronomes.com/la-galaxie-et-les-etoiles/les-points-de-lagrange/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Les points de Lagrange sur Astronomes.com</a> : une fiche claire et accessible qui retrace l'histoire de leur découverte et leur fonctionnement.</li>
+                            <li><a href="https://fr.wikipedia.org/wiki/Point_de_Lagrange" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Point de Lagrange sur Wikipédia</a> : l'article complet pour approfondir la mécanique céleste.</li>
+                            <li><a href="https://www.polytechnique-insights.com/tribunes/espace/satellites-limportance-des-points-de-lagrange/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Satellites : l'importance des « points de Lagrange » sur Polytechnique Insights</a> : un dossier sur l'usage concret de ces zones par les agences spatiales.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 6 : Échelles réelles, 3e loi de Kepler & Précession -->
+                <section id="section-scales-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-amber-300">📏 6. Échelles réelles, 3ᵉ loi de Kepler &amp; Précession</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
+                        <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                            <h4 class="text-xs sm:text-sm font-semibold text-white">Ordres de grandeur (distances compressées à l'écran)</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Pour que toutes les orbites restent visibles ensemble, les rayons sont compressés. En réalité, si le Soleil mesurait <strong class="text-white">1 m</strong> de diamètre, la Terre ne ferait que <strong class="text-white">9 mm</strong> à <strong class="text-white">107 m</strong> de distance, et Neptune se trouverait à <strong class="text-white">3,2 km</strong> !
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                            <h4 class="text-xs sm:text-sm font-semibold text-white">3ᵉ loi de Kepler (T² / a³ ≈ 1) &amp; Précession</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Le carré de la période orbitale (<strong class="text-white">T</strong> en années) divisé par le cube de la distance moyenne (<strong class="text-white">a</strong> en UA) vaut toujours <strong class="text-cyan-300">~1,000</strong>. Par ailleurs, l'axe de la Terre décrit lentement un cône en <strong class="text-white">25 800 ans</strong> (précession des équinoxes), faisant varier l'étoile polaire au fil des millénaires.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-2 space-y-1.5">
+                        <p class="text-xs text-slate-400">Sources pour approfondir :</p>
+                        <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                            <li><a href="https://astronomia.fr/seminaires/annee1112/gravitationUniverselle.php" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Astronomia.fr — De Kepler à la gravitation universelle</a> : démonstration de la 3ᵉ loi de Kepler.</li>
+                            <li><a href="https://promenade.imcce.fr/fr/pages4/438.html" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">IMCCE — Précession des équinoxes et mouvements de l'axe terrestre</a> : explication du cycle de 25 800 ans.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 7 : Tableau comparatif des 8 planètes -->
+                <section id="section-table-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-cyan-300">📊 7. Tableau comparatif des 8 planètes</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-300">
+                            <caption class="text-left text-[11px] text-slate-400 mb-2">Données orbitales et rotationnelles principales des huit planètes du Système solaire</caption>
+                            <thead>
+                                <tr class="border-b border-white/10 text-slate-200">
+                                    <th scope="col" class="py-2 px-2">Planète</th>
+                                    <th scope="col" class="py-2 px-2">Distance</th>
+                                    <th scope="col" class="py-2 px-2">Année</th>
+                                    <th scope="col" class="py-2 px-2">Jour</th>
+                                    <th scope="col" class="py-2 px-2">Inclinaison</th>
+                                    <th scope="col" class="py-2 px-2">Lunes</th>
+                                </tr>
+                            </thead>
+                            <tbody class="font-mono">
+                                <tr class="border-b border-white/5"><th scope="row" class="py-1.5 px-2 text-white">Mercure</th><td class="py-1.5 px-2">0,39 UA</td><td class="py-1.5 px-2">88,0 j</td><td class="py-1.5 px-2">58,6 j</td><td class="py-1.5 px-2">0,03°</td><td class="py-1.5 px-2">0</td></tr>
+                                <tr class="border-b border-white/5"><th scope="row" class="py-1.5 px-2 text-white">Vénus</th><td class="py-1.5 px-2">0,72 UA</td><td class="py-1.5 px-2">224,7 j</td><td class="py-1.5 px-2">243 j (rétro.)</td><td class="py-1.5 px-2">177,4°</td><td class="py-1.5 px-2">0</td></tr>
+                                <tr class="border-b border-white/5"><th scope="row" class="py-1.5 px-2 text-cyan-300">Terre</th><td class="py-1.5 px-2">1,00 UA</td><td class="py-1.5 px-2">365,25 j</td><td class="py-1.5 px-2">23h 56m</td><td class="py-1.5 px-2">23,44°</td><td class="py-1.5 px-2">1</td></tr>
+                                <tr class="border-b border-white/5"><th scope="row" class="py-1.5 px-2 text-white">Mars</th><td class="py-1.5 px-2">1,52 UA</td><td class="py-1.5 px-2">687,0 j</td><td class="py-1.5 px-2">24h 37m</td><td class="py-1.5 px-2">25,19°</td><td class="py-1.5 px-2">2</td></tr>
+                                <tr class="border-b border-white/5"><th scope="row" class="py-1.5 px-2 text-white">Jupiter</th><td class="py-1.5 px-2">5,20 UA</td><td class="py-1.5 px-2">11,9 ans</td><td class="py-1.5 px-2">9h 55m</td><td class="py-1.5 px-2">3,13°</td><td class="py-1.5 px-2">95</td></tr>
+                                <tr class="border-b border-white/5"><th scope="row" class="py-1.5 px-2 text-white">Saturne</th><td class="py-1.5 px-2">9,58 UA</td><td class="py-1.5 px-2">29,5 ans</td><td class="py-1.5 px-2">10h 39m</td><td class="py-1.5 px-2">26,73°</td><td class="py-1.5 px-2">146</td></tr>
+                                <tr class="border-b border-white/5"><th scope="row" class="py-1.5 px-2 text-white">Uranus</th><td class="py-1.5 px-2">19,20 UA</td><td class="py-1.5 px-2">84,0 ans</td><td class="py-1.5 px-2">17h 14m (rétro.)</td><td class="py-1.5 px-2">97,77°</td><td class="py-1.5 px-2">28</td></tr>
+                                <tr><th scope="row" class="py-1.5 px-2 text-white">Neptune</th><td class="py-1.5 px-2">30,05 UA</td><td class="py-1.5 px-2">164,8 ans</td><td class="py-1.5 px-2">16h 06m</td><td class="py-1.5 px-2">28,32°</td><td class="py-1.5 px-2">16</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pt-2 space-y-1.5">
+                        <p class="text-xs text-slate-400">Sources des données :</p>
+                        <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                            <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">NASA — Planetary Fact Sheet (en anglais)</a> : tableau officiel des paramètres physiques et orbitaux.</li>
+                            <li><a href="https://mercure2019.imcce.fr/media/fiches/planetes.pdf" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">IMCCE / Observatoire de Paris — Fiches planètes (PDF)</a> : données synthétiques en français.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 8 : La Lune dans Focus Terre -->
+                <section id="section-moon-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-slate-200">🌙 8. La Lune dans Focus Terre (proportions &amp; orbite)</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Dans les trois vues de l'onglet <strong class="text-cyan-300">Focus Terre</strong> (3D, profil et angles), la Lune orbite autour de la Terre en respectant les lois physiques réelles :
+                    </p>
+                    <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
+                        <li><strong class="text-white">Taille proportionnelle (27 %)</strong> : son rayon à l'écran vaut exactement <strong class="text-white">27 %</strong> de celui de la Terre (1 737 km contre 6 371 km) sur toutes les vues.</li>
+                        <li><strong class="text-white">Vitesse proportionnelle</strong> : sa période sidérale de <strong class="text-white">27,32 jours</strong> produit ~13,37 révolutions lunaires pour une année terrestre (365,25 jours), avec accélération au périgée et ralentissement à l'apogée.</li>
+                        <li><strong class="text-white">Ellipse réelle &amp; distance compressée</strong> : son orbite respecte l'excentricité réelle (<strong class="text-white">e = 0,0549</strong>) et l'inclinaison de <strong class="text-white">5,14°</strong> par rapport à l'écliptique. Seule la distance Terre–Lune est compressée pour rester visible à l'écran (en réalité 384 400 km, soit <strong class="text-white">60,3 fois</strong> le rayon terrestre).</li>
+                        <li><strong class="text-white">Orbite indépendante de l'inclinaison terrestre (0°, 45°, 90°)</strong> : suffisamment éloignée de la Terre, la Lune est gouvernée principalement par la gravité du Soleil. Son plan orbital reste donc lié à l'<strong class="text-white">écliptique</strong> (à ~5,14°) et non à l'équateur de la Terre : modifier l'inclinaison de l'axe terrestre ne change pas sa trajectoire.</li>
+                        <li><strong class="text-white">Pourquoi la Terre tourne-t-elle plus lentement à l'écran ?</strong> La simulation fait défiler le calendrier des saisons à 24 jours par seconde : la Lune boucle ainsi un tour en ~1,1 s, alors que la rotation visuelle des continents est volontairement freinée pour rester lisible (sinon le globe tournerait à 24 tours par seconde).</li>
+                    </ul>
+                    <div class="pt-2 space-y-1.5">
+                        <p class="text-xs text-slate-400">Sources pour approfondir :</p>
+                        <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                            <li><a href="https://www.le-systeme-solaire.net/lune.html" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Le Système solaire — Fiche complète sur la Lune</a> : dimensions, orbite, périgée et apogée.</li>
+                            <li><a href="https://astronomes.com/systeme-solaire-interne/eclipse-lune-soleil/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Astronomes.com — L'orbite lunaire, inclinaison et éclipses</a> : pourquoi la Lune ne passe pas toujours dans l'ombre de la Terre.</li>
+                            <li><a href="https://promenade.imcce.fr/en/pages3/386.html" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">IMCCE — Le mouvement orbital de la Lune (en anglais)</a> : paramètres astronomiques de référence.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 9 : Les deux ceintures du Système solaire -->
+                <section id="section-belts-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-purple-300">☄️ 9. Les deux ceintures du Système solaire</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
+                        <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                            <h4 class="text-xs sm:text-sm font-semibold text-white">Ceinture principale d'astéroïdes (2,2 – 3,3 UA)</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Située entre <strong class="text-white">Mars et Jupiter</strong>, elle rassemble des millions de corps rocheux et métalliques que les perturbations gravitationnelles de Jupiter ont empêchés de s'agréger en planète. Elle abrite la planète naine <strong class="text-white">Cérès</strong>.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                            <h4 class="text-xs sm:text-sm font-semibold text-purple-200">Ceinture de Kuiper (30 – 50 UA)</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Vaste anneau glacé au-delà de <strong class="text-white">Neptune</strong>, vestige de la formation du Système solaire externe et principal réservoir des comètes à courte période. Elle héberge <strong class="text-white">Pluton, Hauméa et Makémaké</strong> (tandis qu'<strong class="text-white">Éris</strong> évolue encore plus loin dans le disque dispersé).
+                            </p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                        <h4 class="text-xs sm:text-sm font-semibold text-amber-300">Une densité visuelle volontairement schématique</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Bien que la Ceinture de Kuiper soit beaucoup plus large (~20 UA) et plus massive (20 à 200 fois) que la ceinture principale d'astéroïdes, ces deux zones restent <strong class="text-white">presque entièrement vides en réalité</strong> : les objets y sont séparés en moyenne par <strong class="text-white">des millions de kilomètres</strong>. L'effet d'anneau compact à l'écran sert uniquement à rendre leur étendue et leur position lisibles (et leurs orbites réelles sont souvent inclinées et regroupées par résonances avec Neptune).
+                        </p>
+                    </div>
+                    <div class="pt-2 space-y-1.5">
+                        <p class="text-xs text-slate-400">Sources de qualité pour approfondir :</p>
+                        <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                            <li><strong class="text-white">Ceinture d'astéroïdes :</strong> <a href="https://observatoiredeparis.psl.eu/nouvelle-vision-de-la.html" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Observatoire de Paris (PSL) — Nouvelle vision de la ceinture d'astéroïdes</a>, <a href="https://www.youtube.com/watch?v=xsyDHrLcXVE" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">présentation vidéo (YouTube)</a> et <a href="https://fr.wikipedia.org/wiki/Ceinture_d%27ast%C3%A9ro%C3%AFdes" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">fiche Wikipédia</a>.</li>
+                            <li><strong class="text-purple-200">Ceinture de Kuiper :</strong> <a href="https://www.college-de-france.fr/fr/agenda/cours/origine-et-evolution-du-systeme-solaire-externe/la-ceinture-de-kuiper" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Collège de France — La ceinture de Kuiper (cours vidéo)</a>, <a href="https://www.youtube.com/watch?v=8HCwih5TcyM" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">vidéo explicative (YouTube)</a> et <a href="https://fr.wikipedia.org/wiki/Ceinture_de_Kuiper" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">fiche Wikipédia</a>.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 10 : L'effet de marée Terre–Lune -->
+                <section id="section-tides-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-cyan-300">🌊 10. L'effet de marée Terre–Lune</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        La vue <strong class="text-white">Effet de marée</strong> de l'onglet <em>Focus Terre</em> illustre (avec des déformations volontairement exagérées) l'interaction gravitationnelle réciproque entre la Terre et la Lune.
+                    </p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
+                        <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                            <h4 class="text-xs sm:text-sm font-semibold text-amber-300">Verrouillage gravitationnel de la Lune</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                La gravité de la Terre a légèrement étiré la Lune en un bourrelet rocheux. Les forces de friction internes ont progressivement freiné sa rotation jusqu'à la <strong class="text-white">verrouiller</strong> sur son orbite : sa période de rotation est exactement égale à sa période de révolution (<strong class="text-white">27,32 jours</strong>), si bien qu'elle nous présente toujours la même face.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                            <h4 class="text-xs sm:text-sm font-semibold text-cyan-200">Pourquoi deux bourrelets océaniques sur Terre ?</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                La marée vient d'une <strong class="text-white">différence de gravité</strong> sur le diamètre terrestre (~12 740 km). L'océan situé <strong class="text-white">côté Lune</strong> (~6 370 km plus près que le centre) est attiré plus fortement que le centre de la Terre et s'en écarte vers la Lune. À l'inverse, le centre de la Terre est attiré plus fortement que l'océan <strong class="text-white">côté opposé</strong> (~6 370 km plus loin) : la Terre s'en écarte légèrement, laissant cette eau en retrait par rapport au centre. La propre gravité terrestre stoppe vite cet étirement symétrique (~50 cm au large), créant ainsi <strong class="text-white">deux bourrelets opposés</strong>.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                        <h4 class="text-xs sm:text-sm font-semibold text-emerald-300">Pourquoi la marée monte et descend sur une plage ?</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            La Terre tourne sur elle-même en <strong class="text-white">~24 h</strong>, soit beaucoup plus vite que la Lune ne parcourt son orbite (27,32 j). Pour un observateur sur Terre, les deux bourrelets d'eau restent quasiment alignés sous la Lune : c'est donc <strong class="text-white">la plage qui se déplace avec la Terre</strong> et traverse successivement deux bourrelets (<strong class="text-white">2 marées hautes</strong>) et deux creux (<strong class="text-white">2 marées basses</strong>) par jour (cycle complet de ~24 h 50 min). Par friction des fonds marins, la Terre entraîne légèrement ces bourrelets en avance, ce qui freine très lentement sa rotation et éloigne la Lune d'environ <strong class="text-white">3,8 cm par an</strong>.
+                        </p>
+                    </div>
+                    <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                        <h4 class="text-xs sm:text-sm font-semibold text-amber-300">Ordres de grandeur réels (vs déformation exagérée à l'écran)</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Dans la simulation, les bourrelets sont volontairement exagérés pour être visibles (à l'échelle réelle, ils feraient moins d'un cent-millième de pixel). En réalité :
+                        </p>
+                        <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                            <li><strong class="text-white">En plein océan (au large) :</strong> la Lune seule soulève l'eau d'environ <strong class="text-white">54 cm</strong>, et le Soleil y ajoute ~24 cm lors des grandes marées (soit <strong class="text-white">75 à 80 cm</strong> maximum au large).</li>
+                            <li><strong class="text-white">Sur les côtes (effet d'entonnoir &amp; résonance) :</strong> en arrivant sur des fonds peu profonds, l'onde s'amplifie localement : <strong class="text-white">20–40 cm</strong> en Méditerranée, <strong class="text-white">4–6 m</strong> sur la façade atlantique, jusqu'à <strong class="text-white">13–15 m</strong> dans la baie du Mont-Saint-Michel et <strong class="text-white">16–17 m</strong> en baie de Fundy (Canada, record mondial).</li>
+                            <li><strong class="text-white">Marée terrestre :</strong> la croûte rocheuse des continents se soulève elle-même de <strong class="text-white">20 à 30 cm</strong> deux fois par jour.</li>
+                        </ul>
+                    </div>
+                    <div class="pt-2 space-y-1.5">
+                        <p class="text-xs text-slate-400">Sources pour approfondir :</p>
+                        <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                            <li><a href="https://refmar.shom.fr/sites/default/files/2024-01/TIPE_generalite.pdf" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">SHOM — Généralités sur le phénomène des marées (PDF)</a> : explication claire des marées par l'organisme officiel français.</li>
+                            <li><a href="https://refmar.shom.fr/sites/default/files/2024-01/TIPE_force-theo.pdf" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">SHOM — Théorie de la force génératrice des marées (PDF)</a> : origine physique des deux bourrelets opposés.</li>
+                            <li><a href="https://maree.shom.fr/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Portail officiel des marées du SHOM</a> : horaires, hauteurs et coefficients réels des ports français.</li>
+                            <li><a href="https://www.youtube.com/watch?v=WhCMKTu0Yq4" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Futura-Sciences — Comment fonctionnent les marées ? (vidéo)</a> : vulgarisation animée du rôle de la Lune et du Soleil.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <div class="text-center text-xs text-slate-400/80 pt-2 flex items-center justify-center gap-2">
+                    <span>Conçu avec soin par <a href="https://www.gaillard-thierry.fr" target="_blank" rel="noopener noreferrer" class="text-cyan-300/90 hover:text-cyan-300 hover:underline transition">Thierry P. Gaillard</a> - Code source ouvert sous licence MIT.</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Fenêtre modale : Guide d'utilisation -->
+    <dialog id="help-modal" closedby="any" aria-labelledby="help-modal-title">
+        <div class="glass-panel rounded-2xl w-full p-5 shadow-2xl border border-cyan-400/30 max-h-[85vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300 font-bold" aria-hidden="true">?</div>
+                    <div>
+                        <h1 id="help-modal-title" class="text-base font-bold text-white leading-tight">Guide d'utilisation</h1>
+                        <p class="text-[11px] text-slate-400">Comprendre les réglages de la simulation</p>
+                    </div>
+                </div>
+                <button type="button" id="btn-close-help" command="close" commandfor="help-modal" aria-label="Fermer le guide d'utilisation" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 text-sm transition">✕</button>
+            </div>
+
+            <div class="space-y-4 text-xs text-slate-300 leading-relaxed">
+                <!-- Section Vitesse du temps -->
+                <div class="bg-slate-900/70 rounded-xl p-3.5 border border-white/10">
+                    <h3 class="text-xs font-semibold text-amber-300 uppercase tracking-wider mb-2">⏱ Vitesse du temps</h3>
+                    <p class="mb-2">Indique combien de temps simulé s'écoule à chaque seconde réelle devant votre écran :</p>
+                    <ul class="space-y-1.5 ml-1">
+                        <li><span class="font-mono text-amber-200 bg-slate-800 px-1.5 py-0.5 rounded">1 j/s</span> : <strong>1 jour par seconde</strong> — la Terre fait un tour en ~6 min (idéal pour observer les planètes intérieures).</li>
+                        <li><span class="font-mono text-amber-200 bg-slate-800 px-1.5 py-0.5 rounded">30 j/s</span> : <strong>1 mois par seconde</strong> — la Terre boucle son orbite en ~12 secondes.</li>
+                        <li><span class="font-mono text-amber-200 bg-slate-800 px-1.5 py-0.5 rounded">1 an/s</span> : <strong>1 année par seconde</strong> — idéal pour voir Saturne avancer nettement.</li>
+                        <li><span class="font-mono text-amber-200 bg-slate-800 px-1.5 py-0.5 rounded">10 ans/s</span> : <strong>10 années par seconde</strong> — permet d'observer les révolutions lentes de Saturne (~30 ans), Uranus (~84 ans) et Neptune (~165 ans).</li>
+                    </ul>
+                </div>
+
+                <!-- Section Exagération excentricité -->
+                <div class="bg-slate-900/70 rounded-xl p-3.5 border border-white/10">
+                    <h3 class="text-xs font-semibold text-cyan-300 uppercase tracking-wider mb-2">🪐 Exagération de l'excentricité</h3>
+                    <p class="mb-2">En réalité, la plupart des orbites elliptiques de Kepler (comme celle de la Terre, <span class="font-mono text-white">e = 0,0167</span>) sont si proches d'un cercle qu'on ne distingue pas leur aplatissement à l'œil nu.</p>
+                    <ul class="space-y-1.5 ml-1">
+                        <li><strong class="text-white">1× (réelle) :</strong> affiche les proportions exactes. Seules Mercure (<span class="font-mono">0,206</span>) et Mars (<span class="font-mono">0,093</span>) montrent un léger décentrage.</li>
+                        <li><strong class="text-white">2× à 4× :</strong> amplifie visuellement l'ellipse (plafonnée à <span class="font-mono">e = 0,85</span>) pour faire ressortir le <span class="text-orange-300 font-medium">Périhélie</span> (au plus près du Soleil), l'<span class="text-blue-300 font-medium">Aphélie</span> (au plus loin) et la différence avec le <strong>cercle de référence en pointillés</strong>.</li>
+                    </ul>
+                </div>
+
+                <!-- Astuce rapide -->
+                <div class="bg-slate-900/50 rounded-xl p-3 border border-white/5 text-[11px] text-slate-400">
+                    <strong class="text-slate-200">Astuce :</strong> cliquez sur n'importe quelle planète pour afficher ses données, ou double-cliquez sur la <strong>Terre</strong> pour ouvrir la vue <em>Focus Terre</em> (inclinaison, saisons et climat).
+                </div>
+            </div>
+
+            <button type="button" id="btn-ok-help" command="close" commandfor="help-modal" autofocus class="mt-4 w-full py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs sm:text-sm transition">
+                Compris
+            </button>
+        </div>
+    </dialog>
+
+    <script defer src="systeme-solaire.js?v=26.12.29"></script>
+
+</body>
+</html>
