@@ -572,3 +572,70 @@ dialog#help-modal::backdrop {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* SOMMAIRE CHAPITRES (modèle articles du site) */
+.headline-tags-title {
+    width: 100%;
+    text-align: center;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: #e2e8f0;
+    margin: 0.75rem 0 0.5rem 0;
+}
+
+.headline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin: 0.75rem auto 1.25rem auto;
+    max-width: 56rem;
+}
+
+a.headline-tag[href] {
+    align-items: center;
+    background: #18233f;
+    border-radius: 1rem;
+    color: #e2e8f0;
+    display: inline-flex;
+    font-size: 1rem;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.headline-tags a.headline-tag:hover {
+    background: #f7bf3e;
+    color: #10192f;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@media screen and (max-width: 768px) {
+    .headline-tags {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.4rem 0.5rem 0.8rem 0.5rem;
+        margin: 0.5rem auto 1rem auto;
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+    }
+    .headline-tags::-webkit-scrollbar {
+        display: none;
+    }
+    .headline-tags-title {
+        font-size: 0.85rem;
+    }
+    a.headline-tag[href] {
+        font-size: 0.85rem;
+        padding: 0.45rem 0.85rem;
+        flex-shrink: 0;
+        white-space: nowrap;
+        scroll-snap-align: start;
+    }
+}
