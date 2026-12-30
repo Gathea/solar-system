@@ -1132,6 +1132,39 @@ function getTidesPanelMetrics() {
     return { hours, rawPct, levelPct, alignCos };
 }
 
+function updateTidesPanelUI() {
+    const { hours, rawPct, levelPct, alignCos } = getTidesPanelMetrics();
+    const hrs = Math.floor(hours);
+    const mins = Math.floor((hours - hrs) * 60);
+    const hourLabel = document.getElementById('tides-hour-label');
+    if (hourLabel) hourLabel.textContent = `${String(hrs).padStart(2, '0')} h ${String(mins).padStart(2, '0')}`;
+    const tidesSlider = document.getElementById('tides-hour-slider');
+    if (tidesSlider) tidesSlider.value = hours.toFixed(1);
+
+    const isHigh = rawPct >= 50;
+    const statusBadge = document.getElementById('tides-status-badge');
+    if (statusBadge) {
+        statusBadge.textContent = isHigh ? 'Marée haute' : 'Marée basse';
+        statusBadge.className = isHigh ? 'text-xs font-semibold text-amber-300' : 'text-xs font-semibold text-slate-300';
+    }
+    const heightBar = document.getElementById('tides-height-bar');
+    if (heightBar) heightBar.style.width = `${Math.max(8, levelPct)}%`;
+
+    const tidesSunRegime = document.getElementById('tides-sun-regime');
+    if (showTidesSun && tidesSunRegime) {
+        if (alignCos >= 0.72) {
+            tidesSunRegime.textContent = 'Vives-eaux (alignés)';
+            tidesSunRegime.className = 'font-semibold text-amber-300';
+        } else if (alignCos <= 0.3) {
+            tidesSunRegime.textContent = 'Mortes-eaux (à 90°)';
+            tidesSunRegime.className = 'font-semibold text-cyan-300';
+        } else {
+            tidesSunRegime.textContent = 'Intermédiaire';
+            tidesSunRegime.className = 'font-semibold text-slate-200';
+        }
+    }
+}
+
 function drawEarthTidesView(ctx, w, h) {
     drawStarfield(ctx, w, h);
 
@@ -2119,38 +2152,6 @@ function initEventListeners() {
     btnOrbitPlay?.addEventListener('click', toggleEarthOrbit);
     btnOrbitSliderPlay?.addEventListener('click', toggleEarthOrbit);
     btnTidesPlay?.addEventListener('click', toggleEarthOrbit);
-
-    const updateTidesPanelUI = () => {
-        const { hours, rawPct, levelPct, alignCos } = getTidesPanelMetrics();
-        const hrs = Math.floor(hours);
-        const mins = Math.floor((hours - hrs) * 60);
-        const hourLabel = document.getElementById('tides-hour-label');
-        if (hourLabel) hourLabel.textContent = `${String(hrs).padStart(2, '0')} h ${String(mins).padStart(2, '0')}`;
-        const tidesSlider = document.getElementById('tides-hour-slider');
-        if (tidesSlider) tidesSlider.value = hours.toFixed(1);
-
-        const isHigh = rawPct >= 50;
-        const statusBadge = document.getElementById('tides-status-badge');
-        if (statusBadge) {
-            statusBadge.textContent = isHigh ? 'Marée haute' : 'Marée basse';
-            statusBadge.className = isHigh ? 'text-xs font-semibold text-amber-300' : 'text-xs font-semibold text-slate-300';
-        }
-        const heightBar = document.getElementById('tides-height-bar');
-        if (heightBar) heightBar.style.width = `${Math.max(8, levelPct)}%`;
-
-        if (showTidesSun && tidesSunRegime) {
-            if (alignCos >= 0.72) {
-                tidesSunRegime.textContent = 'Vives-eaux (alignés)';
-                tidesSunRegime.className = 'font-semibold text-amber-300';
-            } else if (alignCos <= 0.3) {
-                tidesSunRegime.textContent = 'Mortes-eaux (à 90°)';
-                tidesSunRegime.className = 'font-semibold text-cyan-300';
-            } else {
-                tidesSunRegime.textContent = 'Intermédiaire';
-                tidesSunRegime.className = 'font-semibold text-slate-200';
-            }
-        }
-    };
 
     const btnTidesSun = document.getElementById('btn-tides-sun');
     const tidesSunState = document.getElementById('tides-sun-state');
