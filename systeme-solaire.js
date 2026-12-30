@@ -1209,17 +1209,12 @@ function drawEarthTidesView(ctx, w, h) {
 
     // Repère de rotation rapide de la Terre (1 tour/jour, 27,32× plus rapide que l'orbite lunaire)
     const fastSpin = -(tidesDays * Math.PI * 2);
-    ctx.strokeStyle = 'rgba(16, 185, 129, 0.85)';
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(16, 185, 129, 0.7)';
+    ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(cx, cy);
-    ctx.lineTo(cx + Math.cos(fastSpin) * earthR * 0.88, cy + Math.sin(fastSpin) * earthR * 0.88);
+    ctx.lineTo(cx + Math.cos(fastSpin) * earthR, cy + Math.sin(fastSpin) * earthR);
     ctx.stroke();
-
-    ctx.fillStyle = '#10b981';
-    ctx.beginPath();
-    ctx.arc(cx + Math.cos(fastSpin) * earthR * 0.72, cy + Math.sin(fastSpin) * earthR * 0.72, 4, 0, Math.PI * 2);
-    ctx.fill();
     ctx.restore();
 
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.6)';
@@ -1232,6 +1227,51 @@ function drawEarthTidesView(ctx, w, h) {
     ctx.fillStyle = '#f8fafc';
     ctx.textAlign = 'center';
     ctx.fillText('Terre (~24 h)', cx, cy + earthR * 0.38);
+
+    // 4.5 Repère "📍 Plage" sur le bord de la Terre + trait vers la surface de l'océan
+    const aOcean = earthR * 1.38;
+    const bOcean = earthR * 1.04;
+    const dAng = fastSpin - bulgeAng;
+    const oceanRAtBeach = (aOcean * bOcean) / Math.hypot(bOcean * Math.cos(dAng), aOcean * Math.sin(dAng));
+    const isHighTide = oceanRAtBeach >= meanOceanR;
+
+    const bx = cx + Math.cos(fastSpin) * earthR;
+    const by = cy + Math.sin(fastSpin) * earthR;
+    const wx = cx + Math.cos(fastSpin) * oceanRAtBeach;
+    const wy = cy + Math.sin(fastSpin) * oceanRAtBeach;
+
+    // Trait vertical local (hauteur d'eau à la plage)
+    ctx.strokeStyle = isHighTide ? '#fde047' : '#94a3b8';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(bx, by);
+    ctx.lineTo(wx, wy);
+    ctx.stroke();
+
+    // Point Plage sur la Terre + point surface de l'eau
+    ctx.fillStyle = '#10b981';
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(bx, by, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = isHighTide ? '#fde047' : '#cbd5e1';
+    ctx.beginPath();
+    ctx.arc(wx, wy, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Étiquette en direct suivant la plage
+    const labelDist = oceanRAtBeach + 14;
+    const lx = cx + Math.cos(fastSpin) * labelDist;
+    const ly = cy + Math.sin(fastSpin) * labelDist;
+    ctx.font = '700 10.5px Inter, sans-serif';
+    ctx.fillStyle = isHighTide ? '#fde047' : '#cbd5e1';
+    ctx.textAlign = Math.cos(fastSpin) > 0.25 ? 'left' : (Math.cos(fastSpin) < -0.25 ? 'right' : 'center');
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`📍 Plage : ${isHighTide ? 'Marée haute' : 'Marée basse'}`, lx, ly);
+    ctx.textBaseline = 'alphabetic';
 
     // 5. Lune étirée par la Terre & verrouillée gravitationnellement (face fixe)
     ctx.save();
