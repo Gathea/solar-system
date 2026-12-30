@@ -337,6 +337,10 @@
                     <div id="earth-angles-note" class="hidden glass-panel px-3 py-2 rounded-xl text-[11px] leading-relaxed text-slate-200 border border-amber-400/40 bg-slate-900/90">
                         <strong class="text-amber-300">Note pédagogique :</strong> en réalité, <strong class="text-white">l'axe de la Terre ne change jamais d'orientation</strong> dans l'espace. Cette vue schématique sert uniquement à montrer que les rayons du Soleil ne frappent pas la surface sous le même angle selon les saisons.
                     </div>
+                    <!-- Encart pédagogique affiché uniquement en "Effet de marée" -->
+                    <div id="earth-tides-note" class="hidden glass-panel px-3 py-2 rounded-xl text-[11px] leading-relaxed text-slate-200 border border-cyan-400/40 bg-slate-900/90">
+                        <strong class="text-cyan-300">Effet de marée (déformations exagérées) :</strong> la gravité de la Terre a étiré la Lune en un bourrelet rocheux qui a freiné sa rotation jusqu'à la verrouiller (<strong class="text-white">27,32 j = 1 orbite</strong>, face toujours tournée vers nous). En retour, la Lune crée deux bourrelets océaniques sur la Terre, légèrement décalés en avance par sa rotation plus rapide (~24 h).
+                    </div>
                 </div>
 
                 <!-- Contrôles de l'orbite et des vues imposées -->
@@ -353,6 +357,9 @@
                     <button type="button" id="btn-angles-earth-cam" class="glass-panel px-2.5 py-1 rounded-lg text-[11px] text-slate-300 hover:text-white border border-white/10 transition">
                         ☀️ Vue des angles
                     </button>
+                    <button type="button" id="btn-tides-earth-cam" class="glass-panel px-2.5 py-1 rounded-lg text-[11px] text-slate-300 hover:text-white border border-white/10 transition">
+                        🌊 Effet de marée
+                    </button>
                 </div>
             </div>
 
@@ -361,6 +368,10 @@
                 <!-- Note pédagogique dédiée mobile (< 768px) en "Vue des angles" -->
                 <div id="earth-angles-note-mobile" class="hidden rounded-xl p-3 text-xs leading-relaxed text-slate-200 border border-amber-400/40 bg-amber-500/10">
                     <strong class="text-amber-300">Note pédagogique :</strong> en réalité, <strong class="text-white">l'axe de la Terre ne change jamais d'orientation</strong> dans l'espace. Cette vue schématique sert uniquement à montrer que les rayons du Soleil ne frappent pas la surface sous le même angle selon les saisons.
+                </div>
+                <!-- Note pédagogique dédiée mobile (< 768px) en "Effet de marée" -->
+                <div id="earth-tides-note-mobile" class="hidden rounded-xl p-3 text-xs leading-relaxed text-slate-200 border border-cyan-400/40 bg-cyan-500/10">
+                    <strong class="text-cyan-300">Effet de marée (déformations exagérées) :</strong> la Terre a étiré et verrouillé la Lune (même face toujours tournée vers nous en 27,32 j). En retour, la Lune crée deux bourrelets océaniques sur la Terre, décalés par sa rotation rapide (~24 h).
                 </div>
 
                 <!-- 1. Position sur l'orbite (Date & Saisons) -->

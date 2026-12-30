@@ -1101,6 +1101,149 @@ function rotateToCam(wx, wy, wz) {
     return { x: x1, y: y2, z: z2 };
 }
 
+function drawEarthTidesView(ctx, w, h) {
+    drawStarfield(ctx, w, h);
+
+    const isCompact = w < 640 || h < 360;
+    const cx = w * 0.5;
+    const cy = isCompact ? h * 0.54 : h * 0.53;
+    const orbitR = isCompact
+        ? Math.max(95, Math.min(w * 0.34, h * 0.28, 145))
+        : Math.max(130, Math.min(w * 0.35, h * 0.33, 210));
+    const earthR = isCompact
+        ? Math.max(30, Math.min(44, orbitR * 0.30))
+        : Math.max(42, Math.min(64, orbitR * 0.30));
+    const moonR = Math.max(12, earthR * 0.27);
+
+    // Position orbitale de la Lune (vue de dessus, sens anti-horaire)
+    const moonAng = -((earthDayOfYear / MOON_PERIOD_DAYS) * Math.PI * 2);
+    const mx = cx + Math.cos(moonAng) * orbitR;
+    const my = cy + Math.sin(moonAng) * orbitR;
+
+    // 1. Orbite lunaire (ellipse e = 0,0549)
+    ctx.save();
+    ctx.beginPath();
+    for (let i = 0; i <= 72; i++) {
+        const a = (i / 72) * Math.PI * 2;
+        const px = cx + Math.cos(a) * orbitR;
+        const py = cy + Math.sin(a) * orbitR * Math.sqrt(1 - MOON_ECC * MOON_ECC);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = 'rgba(203, 213, 225, 0.28)';
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([4, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // 2. Axe d'attraction gravitationnelle Terre <-> Lune
+    ctx.save();
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([3, 4]);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(mx, my);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // 3. Bourrelet océanique exagéré sur la Terre (décalé légèrement en avance par la rotation terrestre)
+    const bulgeAng = moonAng - 0.22;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(bulgeAng);
+
+    const oceanBulgeGrad = ctx.createRadialGradient(0, 0, earthR * 0.7, 0, 0, earthR * 1.42);
+    oceanBulgeGrad.addColorStop(0, 'rgba(56, 189, 248, 0.25)');
+    oceanBulgeGrad.addColorStop(0.75, 'rgba(34, 211, 238, 0.45)');
+    oceanBulgeGrad.addColorStop(1, 'rgba(34, 211, 238, 0.12)');
+    ctx.fillStyle = oceanBulgeGrad;
+    ctx.strokeStyle = 'rgba(103, 232, 249, 0.85)';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, earthR * 1.40, earthR * 0.90, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // Libellés Marée haute / Marée basse autour de la Terre
+    ctx.font = '600 10px Inter, sans-serif';
+    ctx.fillStyle = '#67e8f9';
+    ctx.textAlign = 'center';
+    const highX = cx + Math.cos(bulgeAng) * (earthR * 1.58);
+    const highY = cy + Math.sin(bulgeAng) * (earthR * 1.58);
+    ctx.fillText('Marée haute', highX, highY);
+    const highOppX = cx - Math.cos(bulgeAng) * (earthR * 1.58);
+    const highOppY = cy - Math.sin(bulgeAng) * (earthR * 1.58);
+    ctx.fillText('Marée haute', highOppX, highOppY);
+
+    // 4. Globe terrestre solide en rotation rapide (~24 h)
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, earthR, 0, Math.PI * 2);
+    ctx.clip();
+
+    const earthGrad = ctx.createRadialGradient(cx - earthR * 0.25, cy - earthR * 0.25, earthR * 0.1, cx, cy, earthR);
+    earthGrad.addColorStop(0, '#0ea5e9');
+    earthGrad.addColorStop(1, '#0c4a6e');
+    ctx.fillStyle = earthGrad;
+    ctx.fillRect(cx - earthR, cy - earthR, earthR * 2, earthR * 2);
+
+    // Repère de rotation rapide de la Terre (méridien tournant)
+    const fastSpin = -earthSpinAngle * 3.2;
+    ctx.strokeStyle = 'rgba(16, 185, 129, 0.85)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(fastSpin) * earthR * 0.88, cy + Math.sin(fastSpin) * earthR * 0.88);
+    ctx.stroke();
+
+    ctx.fillStyle = '#10b981';
+    ctx.beginPath();
+    ctx.arc(cx + Math.cos(fastSpin) * earthR * 0.72, cy + Math.sin(fastSpin) * earthR * 0.72, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.6)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, earthR, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.font = '700 11px Inter, sans-serif';
+    ctx.fillStyle = '#f8fafc';
+    ctx.textAlign = 'center';
+    ctx.fillText('Terre (~24 h)', cx, cy + earthR + 16);
+
+    // 5. Lune étirée par la Terre & verrouillée gravitationnellement (face fixe)
+    ctx.save();
+    ctx.translate(mx, my);
+    ctx.rotate(moonAng);
+
+    // Ellipsoïde lunaire exagéré pointé vers la Terre
+    ctx.fillStyle = '#cbd5e1';
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.85)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, moonR * 1.34, moonR * 0.86, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Repère fixe sur la face tournée vers la Terre (verrouillage 27,32 j = 1 orbite)
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath();
+    ctx.arc(-moonR * 0.92, 0, Math.max(3, moonR * 0.22), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.font = '700 11px Inter, sans-serif';
+    ctx.fillStyle = '#fde68a';
+    ctx.textAlign = 'center';
+    ctx.fillText('Lune (face verrouillée)', mx, my - moonR - 12);
+}
+
 function drawEarthFocus() {
     const rect = earthCanvas.parentElement.getBoundingClientRect();
     const w = rect.width;
@@ -1110,6 +1253,10 @@ function drawEarthFocus() {
     const ctx = earthCtx;
     if (earthViewMode === 'angles') {
         drawEarthAnglesView(ctx, w, h);
+        return;
+    }
+    if (earthViewMode === 'tides') {
+        drawEarthTidesView(ctx, w, h);
         return;
     }
     drawStarfield(ctx, w, h);
@@ -1902,8 +2049,11 @@ function initEventListeners() {
     const btnDefaultCam = document.getElementById('btn-reset-earth-cam');
     const btnProfileCam = document.getElementById('btn-profile-earth-cam');
     const btnAnglesCam = document.getElementById('btn-angles-earth-cam');
+    const btnTidesCam = document.getElementById('btn-tides-earth-cam');
     const anglesNote = document.getElementById('earth-angles-note');
     const anglesNoteMobile = document.getElementById('earth-angles-note-mobile');
+    const tidesNote = document.getElementById('earth-tides-note');
+    const tidesNoteMobile = document.getElementById('earth-tides-note-mobile');
     const activeCamCls = 'glass-panel px-2.5 py-1 rounded-lg text-[11px] font-semibold text-cyan-200 hover:text-white border border-cyan-400/50 bg-cyan-500/20 transition';
     const inactiveCamCls = 'glass-panel px-2.5 py-1 rounded-lg text-[11px] text-slate-300 hover:text-white border border-white/10 transition';
 
@@ -1919,13 +2069,17 @@ function initEventListeners() {
         if (btnDefaultCam) btnDefaultCam.className = mode === '3d' ? activeCamCls : inactiveCamCls;
         if (btnProfileCam) btnProfileCam.className = mode === 'profile' ? activeCamCls : inactiveCamCls;
         if (btnAnglesCam) btnAnglesCam.className = mode === 'angles' ? activeCamCls : inactiveCamCls;
+        if (btnTidesCam) btnTidesCam.className = mode === 'tides' ? activeCamCls : inactiveCamCls;
         if (anglesNote) anglesNote.classList.toggle('hidden', mode !== 'angles');
         if (anglesNoteMobile) anglesNoteMobile.classList.toggle('hidden', mode !== 'angles');
+        if (tidesNote) tidesNote.classList.toggle('hidden', mode !== 'tides');
+        if (tidesNoteMobile) tidesNoteMobile.classList.toggle('hidden', mode !== 'tides');
     };
 
     btnDefaultCam?.addEventListener('click', () => setEarthViewMode('3d'));
     btnProfileCam?.addEventListener('click', () => setEarthViewMode('profile'));
     btnAnglesCam?.addEventListener('click', () => setEarthViewMode('angles'));
+    btnTidesCam?.addEventListener('click', () => setEarthViewMode('tides'));
 
     window.addEventListener('resize', () => {
         applyResponsivePanelState();
