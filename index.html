@@ -592,6 +592,12 @@
                     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                         Dans l'onglet <strong class="text-cyan-300">Focus Terre</strong>, tu peux tester ce qui arriverait à 0° (plus aucune saison), 45° (saisons extrêmes) ou 90° (comme Uranus, avec 6 mois de jour puis 6 mois de nuit aux pôles).
                     </p>
+                    <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
+                        <h4 class="text-xs sm:text-sm font-semibold text-amber-300">D'où vient cette inclinaison de 23,44° ?</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            L'hypothèse dominante est une <strong class="text-white">collision géante</strong> survenue il y a ~4,5 milliards d'années : une proto-planète de la taille de Mars (<em>Théia</em>) aurait percuté la jeune Terre en oblique, faisant basculer son axe tout en éjectant les débris qui ont formé la Lune. Depuis, la masse de la Lune agit comme un stabilisateur gravitationnel : sans elle, l'axe de la Terre oscillerait chaotiquement sur des millions d'années (comme celui de Mars).
+                        </p>
+                    </div>
                     <div class="pt-2 space-y-1.5">
                         <p class="text-xs text-slate-400">Sources pour approfondir :</p>
                         <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
@@ -743,6 +749,8 @@
                         <li><strong class="text-white">Taille proportionnelle (27 %)</strong> : son rayon à l'écran vaut exactement <strong class="text-white">27 %</strong> de celui de la Terre (1 737 km contre 6 371 km) sur toutes les vues.</li>
                         <li><strong class="text-white">Vitesse proportionnelle</strong> : sa période sidérale de <strong class="text-white">27,32 jours</strong> produit ~13,37 révolutions lunaires pour une année terrestre (365,25 jours), avec accélération au périgée et ralentissement à l'apogée.</li>
                         <li><strong class="text-white">Ellipse réelle &amp; distance compressée</strong> : son orbite respecte l'excentricité réelle (<strong class="text-white">e = 0,0549</strong>) et l'inclinaison de <strong class="text-white">5,14°</strong> par rapport à l'écliptique. Seule la distance Terre–Lune est compressée pour rester visible à l'écran (en réalité 384 400 km, soit <strong class="text-white">60,3 fois</strong> le rayon terrestre).</li>
+                        <li><strong class="text-white">Orbite indépendante de l'inclinaison terrestre (0°, 45°, 90°)</strong> : suffisamment éloignée de la Terre, la Lune est gouvernée principalement par la gravité du Soleil. Son plan orbital reste donc lié à l'<strong class="text-white">écliptique</strong> (à ~5,14°) et non à l'équateur de la Terre : modifier l'inclinaison de l'axe terrestre ne change pas sa trajectoire.</li>
+                        <li><strong class="text-white">Pourquoi la Terre tourne-t-elle plus lentement à l'écran ?</strong> La simulation fait défiler le calendrier des saisons à 24 jours par seconde : la Lune boucle ainsi un tour en ~1,1 s, alors que la rotation visuelle des continents est volontairement freinée pour rester lisible (sinon le globe tournerait à 24 tours par seconde).</li>
                     </ul>
                     <div class="pt-2 space-y-1.5">
                         <p class="text-xs text-slate-400">Sources pour approfondir :</p>
