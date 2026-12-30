@@ -482,6 +482,22 @@
                         <div class="w-full h-2.5 rounded-full overflow-hidden bg-slate-950 border border-white/10">
                             <div id="tides-height-bar" class="h-full bg-gradient-to-r from-cyan-400 to-amber-300 transition-all duration-150" style="width: 100%"></div>
                         </div>
+                        <div class="pt-1 border-t border-white/10 space-y-2">
+                            <button type="button" id="btn-tides-sun" aria-pressed="false" class="w-full py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-slate-300 hover:text-amber-200 border border-white/10 text-[11px] font-medium transition flex items-center justify-between">
+                                <span>☀️ + Effet du Soleil (vives / mortes-eaux)</span>
+                                <span id="tides-sun-state" class="text-[10px] font-mono text-slate-400">OFF</span>
+                            </button>
+                            <div id="tides-sun-controls" class="hidden space-y-2">
+                                <div class="flex items-center justify-between text-[11px]">
+                                    <span class="text-slate-400">Régime :</span>
+                                    <span id="tides-sun-regime" class="font-semibold text-amber-300">Vives-eaux (alignés)</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <button type="button" class="tides-sun-preset py-1 px-2 rounded-lg bg-amber-500/20 text-amber-200 border border-amber-400/40 text-[10px] font-semibold transition" data-sun-offset="0">Alignés (Vives-eaux)</button>
+                                    <button type="button" class="tides-sun-preset py-1 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-white/10 text-[10px] transition" data-sun-offset="90">À 90° (Mortes-eaux)</button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="bg-cyan-500/10 rounded-xl p-3.5 border border-cyan-400/20 space-y-2 text-xs text-slate-200 leading-relaxed">
@@ -520,10 +536,22 @@
                             <li><strong class="text-white">Confins encore mal connus :</strong> à l'inverse, on connaît encore mal les deux ceintures (d'astéroïdes et de Kuiper), ainsi que le <a href="https://astronomia.fr/2eme_partie/petitsCorps/nuageDeOort.php" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">nuage d'Oort</a> et la frontière gravitationnelle du Système solaire.</li>
                         </ul>
                     </div>
+                    <nav aria-label="Sommaire des explications" class="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+                        <a href="#section-kepler-guide" class="guide-toc-link px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-cyan-500/20 text-[11px] text-slate-300 hover:text-cyan-200 border border-white/10 transition">1. Lois de Kepler</a>
+                        <a href="#section-speeds-guide" class="guide-toc-link px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-cyan-500/20 text-[11px] text-slate-300 hover:text-cyan-200 border border-white/10 transition">2. Vitesses</a>
+                        <a href="#section-seasons-guide" class="guide-toc-link px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-cyan-500/20 text-[11px] text-slate-300 hover:text-cyan-200 border border-white/10 transition">3. Saisons (23,44°)</a>
+                        <a href="#section-dwarfs-guide" class="guide-toc-link px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-cyan-500/20 text-[11px] text-slate-300 hover:text-cyan-200 border border-white/10 transition">4. Planètes naines</a>
+                        <a href="#section-lagrange-guide" class="guide-toc-link px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-cyan-500/20 text-[11px] text-slate-300 hover:text-cyan-200 border border-white/10 transition">5. Lagrange L1–L5</a>
+                        <a href="#section-scales-guide" class="guide-toc-link px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-cyan-500/20 text-[11px] text-slate-300 hover:text-cyan-200 border border-white/10 transition">6. Échelles &amp; Précession</a>
+                        <a href="#section-table-guide" class="guide-toc-link px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-cyan-500/20 text-[11px] text-slate-300 hover:text-cyan-200 border border-white/10 transition">7. Tableau des planètes</a>
+                        <a href="#section-moon-guide" class="guide-toc-link px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-cyan-500/20 text-[11px] text-slate-300 hover:text-cyan-200 border border-white/10 transition">8. La Lune</a>
+                        <a href="#section-belts-guide" class="guide-toc-link px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-cyan-500/20 text-[11px] text-slate-300 hover:text-cyan-200 border border-white/10 transition">9. Ceintures</a>
+                        <a href="#section-tides-guide" class="guide-toc-link px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-cyan-500/20 text-[11px] text-slate-300 hover:text-cyan-200 border border-white/10 transition">10. Effet de marée</a>
+                    </nav>
                 </div>
 
                 <!-- Section 1 : Orbites elliptiques de Kepler -->
-                <section class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                <section id="section-kepler-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
                     <h3 class="text-base sm:text-lg font-semibold text-cyan-300">🪐 1. Les orbites elliptiques et lois de Kepler</h3>
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
                         <div class="bg-slate-900/60 rounded-xl p-4 border border-cyan-400/25 space-y-1.5">
@@ -555,7 +583,7 @@
                 </section>
 
                 <!-- Section 2 : Vitesses de révolution et de rotation propre -->
-                <section class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                <section id="section-speeds-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
                     <h3 class="text-base sm:text-lg font-semibold text-amber-300">⏱ 2. Vitesses de révolution et de rotation propre</h3>
                     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                         Dans la simulation, <strong class="text-white">les vitesses sont toutes proportionnelles entre elles par rapport à la réalité</strong>. Plus une planète est proche du Soleil, plus sa vitesse orbitale est élevée et plus son année est courte :
@@ -584,7 +612,7 @@
                 </section>
 
                 <!-- Section 3 : L'inclinaison de la Terre (23,44°) et les saisons -->
-                <section class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                <section id="section-seasons-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
                     <h3 class="text-base sm:text-lg font-semibold text-emerald-300">🌍 3. L'inclinaison de la Terre (23,44°) et les saisons</h3>
                     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                         Ce n'est pas la distance au Soleil qui crée les saisons (la Terre est d'ailleurs au plus près du Soleil début janvier !), mais l'<strong class="text-white">inclinaison de son axe de rotation</strong>. Au fil de l'année, chaque hémisphère est alternativement penché vers le Soleil (journées longues, rayons concentrés = été) ou à l'opposé (journées courtes, rayons rasants = hiver).
@@ -609,7 +637,7 @@
                 </section>
 
                 <!-- Section 4 : Les 5 planètes naines officiellement reconnues -->
-                <section class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                <section id="section-dwarfs-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
                     <h3 class="text-base sm:text-lg font-semibold text-purple-300">🟣 4. Les 5 planètes naines officiellement reconnues</h3>
                     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                         Une planète naine est suffisamment massive pour être ronde, mais n'a pas « nettoyé » le voisinage de son orbite. L'Union astronomique internationale en reconnaît officiellement cinq :
@@ -642,7 +670,7 @@
                 </section>
 
                 <!-- Section 5 : Les points de Lagrange (L1 à L5) -->
-                <section class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                <section id="section-lagrange-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
                     <h3 class="text-base sm:text-lg font-semibold text-emerald-300">🎯 5. Les points de Lagrange (L1 à L5)</h3>
                     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                         Les points de Lagrange (notés <strong class="text-white">L1 à L5</strong>) sont cinq positions d'équilibre gravitationnel où l'attraction combinée de deux gros astres (comme le Soleil et la Terre) et la force centrifuge permettent à un objet léger de garder une position fixe par rapport à eux.
@@ -677,7 +705,7 @@
                 </section>
 
                 <!-- Section 6 : Échelles réelles, 3e loi de Kepler & Précession -->
-                <section class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                <section id="section-scales-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
                     <h3 class="text-base sm:text-lg font-semibold text-amber-300">📏 6. Échelles réelles, 3ᵉ loi de Kepler &amp; Précession</h3>
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
                         <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
@@ -703,7 +731,7 @@
                 </section>
 
                 <!-- Section 7 : Tableau comparatif des 8 planètes -->
-                <section class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                <section id="section-table-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
                     <h3 class="text-base sm:text-lg font-semibold text-cyan-300">📊 7. Tableau comparatif des 8 planètes</h3>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs text-slate-300">
@@ -740,7 +768,7 @@
                 </section>
 
                 <!-- Section 8 : La Lune dans Focus Terre -->
-                <section class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                <section id="section-moon-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
                     <h3 class="text-base sm:text-lg font-semibold text-slate-200">🌙 8. La Lune dans Focus Terre (proportions &amp; orbite)</h3>
                     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                         Dans les trois vues de l'onglet <strong class="text-cyan-300">Focus Terre</strong> (3D, profil et angles), la Lune orbite autour de la Terre en respectant les lois physiques réelles :
@@ -763,7 +791,7 @@
                 </section>
 
                 <!-- Section 9 : Les deux ceintures du Système solaire -->
-                <section class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
+                <section id="section-belts-guide" class="glass-panel rounded-2xl p-6 border border-white/10 space-y-3">
                     <h3 class="text-base sm:text-lg font-semibold text-purple-300">☄️ 9. Les deux ceintures du Système solaire</h3>
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
                         <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5 space-y-1.5">
