@@ -1107,14 +1107,14 @@ function drawEarthTidesView(ctx, w, h) {
 
     const isCompact = w < 640 || h < 360;
     const cx = w * 0.5;
-    const cy = isCompact ? h * 0.54 : h * 0.53;
+    const cy = isCompact ? h * 0.50 : h * 0.49;
     const orbitR = isCompact
-        ? Math.max(95, Math.min(w * 0.34, h * 0.28, 145))
-        : Math.max(130, Math.min(w * 0.35, h * 0.33, 210));
+        ? Math.max(105, Math.min(w * 0.38, h * 0.34, 185))
+        : Math.max(165, Math.min(w * 0.40, h * 0.39, 310));
     const earthR = isCompact
-        ? Math.max(30, Math.min(44, orbitR * 0.30))
-        : Math.max(42, Math.min(64, orbitR * 0.30));
-    const moonR = Math.max(12, earthR * 0.27);
+        ? Math.max(34, Math.min(58, orbitR * 0.32))
+        : Math.max(54, Math.min(98, orbitR * 0.32));
+    const moonR = Math.max(14, earthR * 0.27);
 
     // Position orbitale de la Lune (vue de dessus, sens anti-horaire, 27,32 j/tour vs 1 j/tour pour la Terre)
     const moonAng = -((tidesDays / MOON_PERIOD_DAYS) * Math.PI * 2);
@@ -2196,6 +2196,12 @@ function initEventListeners() {
     btnProfileCam?.addEventListener('click', () => setEarthViewMode('profile'));
     btnAnglesCam?.addEventListener('click', () => setEarthViewMode('angles'));
     btnTidesCam?.addEventListener('click', () => setEarthViewMode('tides'));
+    document.getElementById('btn-tides-open-guide')?.addEventListener('click', () => {
+        switchMode('guide');
+        requestAnimationFrame(() => {
+            document.getElementById('section-tides-guide')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
 
     window.addEventListener('resize', () => {
         applyResponsivePanelState();
