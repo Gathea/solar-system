@@ -332,6 +332,7 @@ let instantSpeeds = {}; // Stocke la vitesse orbitale instantanée (km/s) de cha
 let earthDayOfYear = getDayOfYearFromDate(startDate);
 let earthTiltDeg = 23.44;
 let earthSpinAngle = 0;
+let tidesDays = 0;
 let isEarthOrbitPlaying = true;
 let selectedLat = 48.85;
 
@@ -1115,8 +1116,8 @@ function drawEarthTidesView(ctx, w, h) {
         : Math.max(42, Math.min(64, orbitR * 0.30));
     const moonR = Math.max(12, earthR * 0.27);
 
-    // Position orbitale de la Lune (vue de dessus, sens anti-horaire)
-    const moonAng = -((earthDayOfYear / MOON_PERIOD_DAYS) * Math.PI * 2);
+    // Position orbitale de la Lune (vue de dessus, sens anti-horaire, 27,32 j/tour vs 1 j/tour pour la Terre)
+    const moonAng = -((tidesDays / MOON_PERIOD_DAYS) * Math.PI * 2);
     const mx = cx + Math.cos(moonAng) * orbitR;
     const my = cy + Math.sin(moonAng) * orbitR;
 
@@ -1191,8 +1192,8 @@ function drawEarthTidesView(ctx, w, h) {
     ctx.fillStyle = earthGrad;
     ctx.fillRect(cx - earthR, cy - earthR, earthR * 2, earthR * 2);
 
-    // Repère de rotation rapide de la Terre (méridien tournant)
-    const fastSpin = -earthSpinAngle * 3.2;
+    // Repère de rotation rapide de la Terre (1 tour/jour, 27,32× plus rapide que l'orbite lunaire)
+    const fastSpin = -(tidesDays * Math.PI * 2);
     ctx.strokeStyle = 'rgba(16, 185, 129, 0.85)';
     ctx.lineWidth = 3;
     ctx.beginPath();
@@ -2148,6 +2149,7 @@ function animate(timestamp) {
         earthSpinAngle += dt * 1.1;
         if (isEarthOrbitPlaying) {
             earthDayOfYear = (earthDayOfYear + dt * 24) % 365.25;
+            tidesDays += dt * 1.5;
             if (timestamp - lastInfoRefresh > 80) {
                 lastInfoRefresh = timestamp;
                 const orbitSlider = document.getElementById('orbit-day-slider');
