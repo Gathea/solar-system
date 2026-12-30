@@ -1813,17 +1813,6 @@ function updateEarthFocusUI() {
         tiltDesc = "Inclinaison extrême (comme Uranus à 97,8°) : les pôles subissent 6 mois de soleil au zénith puis 6 mois de nuit glaciale totale.";
     }
     setTxt('tilt-consequence-text', tiltDesc);
-
-    // Impact sur la vie
-    const lifeEl = document.getElementById('life-impact-content');
-    if (lifeEl) {
-        lifeEl.innerHTML = `
-            <p>• <strong>Rayonnement :</strong> avec un soleil culminant à <strong>${maxAltDeg.toFixed(0)}°</strong>, l'énergie reçue au sol atteint <strong>${insolationPct}%</strong> du maximum tropical.</p>
-            <p>• <strong>Écosystèmes :</strong> la durée du jour (${formatHours(dayHours)}) rythme la photosynthèse, la floraison et les migrations animales.</p>
-            <p>• <strong>Rôle de la Lune :</strong> sa masse agit comme un gyroscope qui stabilise l'inclinaison autour de 23,4° (sans elle, l'axe oscillerait chaotiquement comme Mars).</p>
-            <p>• <strong>Zone habitable :</strong> à 1,00 UA, la Terre conserve de l'eau liquide en surface entre une Vénus surchauffée et une Mars glacée.</p>
-        `;
-    }
 }
 
 // =========================================================================
