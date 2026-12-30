@@ -1150,35 +1150,50 @@ function drawEarthTidesView(ctx, w, h) {
     ctx.setLineDash([]);
     ctx.restore();
 
-    // 3. Bourrelet océanique exagéré sur la Terre (décalé légèrement en avance par la rotation terrestre)
+    // 3. Niveau moyen de l'océan (pointillés) + Bourrelet océanique exagéré (Marée haute / Marée basse)
     const bulgeAng = moonAng - 0.22;
+    const meanOceanR = earthR * 1.15;
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.arc(cx, cy, meanOceanR, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(bulgeAng);
 
-    const oceanBulgeGrad = ctx.createRadialGradient(0, 0, earthR * 0.7, 0, 0, earthR * 1.42);
-    oceanBulgeGrad.addColorStop(0, 'rgba(56, 189, 248, 0.25)');
+    const oceanBulgeGrad = ctx.createRadialGradient(0, 0, earthR * 0.75, 0, 0, earthR * 1.42);
+    oceanBulgeGrad.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
     oceanBulgeGrad.addColorStop(0.75, 'rgba(34, 211, 238, 0.45)');
-    oceanBulgeGrad.addColorStop(1, 'rgba(34, 211, 238, 0.12)');
+    oceanBulgeGrad.addColorStop(1, 'rgba(34, 211, 238, 0.14)');
     ctx.fillStyle = oceanBulgeGrad;
-    ctx.strokeStyle = 'rgba(103, 232, 249, 0.85)';
+    ctx.strokeStyle = 'rgba(103, 232, 249, 0.9)';
     ctx.lineWidth = 1.8;
     ctx.beginPath();
-    ctx.ellipse(0, 0, earthR * 1.40, earthR * 0.90, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, earthR * 1.38, earthR * 1.04, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
     ctx.restore();
 
-    // Libellés Marée haute / Marée basse autour de la Terre
+    // Libellés Marée haute (axe Terre-Lune) et Marée basse (perpendiculaire)
     ctx.font = '600 10px Inter, sans-serif';
-    ctx.fillStyle = '#67e8f9';
     ctx.textAlign = 'center';
-    const highX = cx + Math.cos(bulgeAng) * (earthR * 1.58);
-    const highY = cy + Math.sin(bulgeAng) * (earthR * 1.58);
-    ctx.fillText('Marée haute', highX, highY);
-    const highOppX = cx - Math.cos(bulgeAng) * (earthR * 1.58);
-    const highOppY = cy - Math.sin(bulgeAng) * (earthR * 1.58);
-    ctx.fillText('Marée haute', highOppX, highOppY);
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#67e8f9';
+    ctx.fillText('Marée haute', cx + Math.cos(bulgeAng) * (earthR * 1.56), cy + Math.sin(bulgeAng) * (earthR * 1.56));
+    ctx.fillText('Marée haute', cx - Math.cos(bulgeAng) * (earthR * 1.56), cy - Math.sin(bulgeAng) * (earthR * 1.56));
+
+    const lowAng = bulgeAng + Math.PI / 2;
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText('Marée basse', cx + Math.cos(lowAng) * (earthR * 1.34), cy + Math.sin(lowAng) * (earthR * 1.34));
+    ctx.fillText('Marée basse', cx - Math.cos(lowAng) * (earthR * 1.34), cy - Math.sin(lowAng) * (earthR * 1.34));
+    ctx.textBaseline = 'alphabetic';
 
     // 4. Globe terrestre solide en rotation rapide (~24 h)
     ctx.save();
@@ -1213,10 +1228,10 @@ function drawEarthTidesView(ctx, w, h) {
     ctx.arc(cx, cy, earthR, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.font = '700 11px Inter, sans-serif';
+    ctx.font = '700 10.5px Inter, sans-serif';
     ctx.fillStyle = '#f8fafc';
     ctx.textAlign = 'center';
-    ctx.fillText('Terre (~24 h)', cx, cy + earthR + 16);
+    ctx.fillText('Terre (~24 h)', cx, cy + earthR * 0.38);
 
     // 5. Lune étirée par la Terre & verrouillée gravitationnellement (face fixe)
     ctx.save();
