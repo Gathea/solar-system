@@ -1262,15 +1262,16 @@ function drawEarthTidesView(ctx, w, h) {
     ctx.arc(wx, wy, 3, 0, Math.PI * 2);
     ctx.fill();
 
-    // Étiquette en direct suivant la plage
-    const labelDist = oceanRAtBeach + 14;
-    const lx = cx + Math.cos(fastSpin) * labelDist;
-    const ly = cy + Math.sin(fastSpin) * labelDist;
+    // Étiquette en direct suivant la plage (positionnement radial continu, sans saut d'alignement)
     ctx.font = '700 10.5px Inter, sans-serif';
+    const beachLabel = '📍 Plage';
+    const halfLabelW = ctx.measureText(beachLabel).width * 0.5;
+    const lx = cx + Math.cos(fastSpin) * (oceanRAtBeach + 14 + halfLabelW);
+    const ly = cy + Math.sin(fastSpin) * (oceanRAtBeach + 18);
     ctx.fillStyle = '#6ee7b7';
-    ctx.textAlign = Math.cos(fastSpin) > 0.25 ? 'left' : (Math.cos(fastSpin) < -0.25 ? 'right' : 'center');
+    ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('📍 Plage', lx, ly);
+    ctx.fillText(beachLabel, lx, ly);
     ctx.textBaseline = 'alphabetic';
 
     // 5. Lune étirée par la Terre & verrouillée gravitationnellement (face fixe)
