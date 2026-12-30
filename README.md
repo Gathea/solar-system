@@ -1,26 +1,24 @@
-# Système Solaire & Inclinaison de la Terre
+# Solar System & Earth's Axial Tilt
 
-Application Web interactive **100 % Vanilla HTML/CSS/JS** (sans dépendance externe) simulant les orbites elliptiques de Kepler, les éphémérides astronomiques depuis J2000.0, les marées Terre–Lune–Soleil et l'impact de l'inclinaison de la Terre (23,44°) sur les saisons, l'ensoleillement et le climat.
+Interactive **100% Vanilla HTML/CSS/JS** web application (zero external dependencies) simulating Keplerian elliptical orbits, real-time astronomical ephemerides since J2000.0, Moon–Sun ocean tides, and the impact of Earth's axial tilt (23.44°) on seasons, solar insolation, and climate.
 
-- **Démo en ligne (FR)** : [gaillard-thierry.fr/outils/systeme-solaire/](https://www.gaillard-thierry.fr/outils/systeme-solaire/)
-- **Live Demo (EN)** : [gaillard-thierry.com/tools/solar-system/](https://www.gaillard-thierry.com/tools/solar-system/)
+- **Live Demo (EN)**: [gaillard-thierry.com/tools/solar-system/](https://www.gaillard-thierry.com/tools/solar-system/)
+- **Démo en ligne (FR)**: [gaillard-thierry.fr/outils/systeme-solaire/](https://www.gaillard-thierry.fr/outils/systeme-solaire/)
 
-## Fonctionnalités
+## Features
 
-- **Système Solaire (Kepler & Lagrange)** : vitesses orbitales et rotations propres proportionnelles à la réalité, éphémérides J2000.0, curseur de vitesse (1 j/s à 10 ans/s), exagération de l'excentricité (1× à 4×) avec points de *Périhélie* / *Aphélie*, **Ceinture principale d'astéroïdes** et **Ceinture de Kuiper**, 5 planètes naines UAI (Cérès, Pluton, Hauméa, Makémaké, Éris) et points de Lagrange L1–L5.
-- **Focus Terre (23,4°)** :
-  - **Vues 3D, Profil et Angles** : contours continentaux réels (*Natural Earth 110m Land*), terminateur jour/nuit exact, calcul de la durée du jour, de la hauteur solaire maximale et de l'insolation selon la date, la latitude et l'inclinaison (0° à 90°), avec bloc synthétique *Repères clés*.
-  - **Lune proportionnelle** : rayon à 27 %, orbite à 27,32 j (e = 0,0549, inclinaison 5,14°) et assombrissement réaliste lors du passage dans l'ombre de la Terre (éclipse lunaire).
-  - **4ᵉ vue « Effet de marée »** : verrouillage gravitationnel de la Lune, deux bourrelets océaniques opposés, repère mobile `📍 Plage` (positionnement radial continu sans à-coup), curseur manuel 0–24 h synchronisé avec l'angle relatif plage/bourrelet, et option **+ Effet du Soleil** (rayons solaires fixes à gauche) pour comparer *vives-eaux* (Lune alignée) et *mortes-eaux* (Lune à 90°).
-- **Onglet Explications (FR & EN)** : 10 sections pédagogiques avec sommaire en pilules (`.headline-tags` et transition `:hover` dorée), et sources scientifiques vérifiées (Observatoire de Paris / IMCCE, CEA, SHOM, NASA, ESA, NOAA).
-- **Autonome & accessible** : fonctionne directement en local (`index.html`), vignettes planétaires locales en `.webp`, modale `<dialog>` native et prise en charge de `prefers-reduced-motion`.
+- **Solar System (Kepler & Lagrange)**: proportional orbital and rotational speeds, J2000.0 ephemerides, speed slider (`1 d/s` to `10 yr/s`), eccentricity exaggeration (`1×` to `4×`) with *Perihelion* / *Aphelion* markers, **Main Asteroid Belt** and **Kuiper Belt**, all 5 IAU dwarf planets (Ceres, Pluto, Haumea, Makemake, Eris), and Sun–Earth Lagrange points `L1–L5`.
+- **Earth Focus (23.4°)**:
+  - **3D, Side, and Sun Angles Views**: real continental coastlines (*Natural Earth 110m Land*), exact day/night terminator, daylight duration, maximum solar altitude, and insolation metrics by date, latitude, and axial tilt (`0°` to `90°`), plus a concise *Key Takeaways* summary.
+  - **Proportional Moon**: 27% radius scale, 27.32-day sidereal orbit (`e = 0.0549`, `5.14°` inclination), and realistic lunar eclipse darkening when passing through Earth's shadow.
+  - **4th View — Tidal Effect**: Moon tidal locking, two opposite oceanic bulges, smooth radial `📍 Beach` marker, synchronized `0–24 h` manual slider, and an optional **+ Sun's pull** toggle (fixed parallel solar rays from the left) to compare *spring tides* (Moon aligned) and *neap tides* (Moon at 90°).
+- **Explanations Tab (EN & FR)**: 10 educational sections with a chapter jump bar (`.headline-tags` with smooth hover transition) and verified scientific references (NASA, ESA, NOAA, IMCCE / Paris Observatory, CEA, SHOM).
+- **Standalone & Accessible**: runs directly from local `index.html`, local `.webp` planetary thumbnails, native `<dialog>` modal, and `prefers-reduced-motion` support.
 
-## Dernières évolutions intégrées
+## Running Locally
 
-- **Modèle physique des marées Lune–Soleil corrigé** : rayons solaires fixes à gauche (`☀ Rayons solaires`) pour éviter toute illusion géocentrique, déplacement de la Lune selon le régime (*Vives-eaux* / *Mortes-eaux*), étiquette `📍 Plage` dégagée et synchronisation exacte du cycle `0 h → 24 h` (`updateTidesPanelUI` / `getTidesPanelMetrics`).
-- **Sommaire harmonisé** : adoption du modèle officiel `.headline-tags-title` + `.headline-tags` / `.headline-tag` sur les onglets *Explications* (FR) et *Explanations* (EN).
-- **Intégration complète FR / EN & SEO** : pages de présentation dédiées avec sélecteur `🌐 FR` / `🌐 EN`, recommandation plein écran, indexation `index, follow` explicite, présence dans `/outils/`, `/tools/`, les pages d'accueil, `mapsite.xml`, `plan-de-site.html` et `sitemap.html`, validées par `build-production.py` et `check-preprod.py` (0 erreur).
+Open `index.html` directly in any modern browser (no build step, no server, no external CDN required).
 
-## Licence
+## License
 
 MIT — © Thierry P. Gaillard
