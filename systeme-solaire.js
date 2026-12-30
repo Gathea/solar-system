@@ -1,4 +1,4 @@
-// =========================================================================
+﻿// =========================================================================
 // 1. DONNÉES ASTROPHYSIQUES RÉELLES (SYSTÈME SOLAIRE & ORBITES DE KEPLER)
 // =========================================================================
 const CELESTIAL_BODIES = [
@@ -1267,10 +1267,10 @@ function drawEarthTidesView(ctx, w, h) {
     const lx = cx + Math.cos(fastSpin) * labelDist;
     const ly = cy + Math.sin(fastSpin) * labelDist;
     ctx.font = '700 10.5px Inter, sans-serif';
-    ctx.fillStyle = isHighTide ? '#fde047' : '#cbd5e1';
+    ctx.fillStyle = '#6ee7b7';
     ctx.textAlign = Math.cos(fastSpin) > 0.25 ? 'left' : (Math.cos(fastSpin) < -0.25 ? 'right' : 'center');
     ctx.textBaseline = 'middle';
-    ctx.fillText(`📍 Plage : ${isHighTide ? 'Marée haute' : 'Marée basse'}`, lx, ly);
+    ctx.fillText('📍 Plage', lx, ly);
     ctx.textBaseline = 'alphabetic';
 
     // 5. Lune étirée par la Terre & verrouillée gravitationnellement (face fixe)
