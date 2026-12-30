@@ -334,7 +334,6 @@ let earthTiltDeg = 23.44;
 let earthSpinAngle = 0;
 let tidesDays = 0;
 let showTidesSun = false;
-let tidesSunOffsetDeg = 0;
 let isEarthOrbitPlaying = true;
 let selectedLat = 48.85;
 
@@ -1108,16 +1107,29 @@ function computeTidesBulge(moonAng) {
     const lunarAng = moonAng - 0.22;
     const lunarAmp = 0.21;
     if (!showTidesSun) {
-        return { bulgeAng: lunarAng, ampFactor: 1.0, sunAng: null };
+        return { bulgeAng: lunarAng, ampFactor: 1.0, sunAng: null, alignCos: 1 };
     }
-    const sunAng = moonAng + (tidesSunOffsetDeg * Math.PI) / 180;
+    // Soleil fixe à gauche (rayons parallèles venant de -X) : il ne tourne jamais autour de la Terre
+    const sunAng = Math.PI;
     const sunBulgeAng = sunAng - 0.14;
     const sunAmp = 0.095;
     const cx2 = lunarAmp * Math.cos(2 * lunarAng) + sunAmp * Math.cos(2 * sunBulgeAng);
     const cy2 = lunarAmp * Math.sin(2 * lunarAng) + sunAmp * Math.sin(2 * sunBulgeAng);
     const combinedAmp = Math.hypot(cx2, cy2);
     const bulgeAng = 0.5 * Math.atan2(cy2, cx2);
-    return { bulgeAng, ampFactor: combinedAmp / lunarAmp, sunAng };
+    const alignCos = Math.abs(Math.cos(moonAng - sunAng));
+    return { bulgeAng, ampFactor: combinedAmp / lunarAmp, sunAng, alignCos };
+}
+
+function getTidesPanelMetrics() {
+    const moonAng = -((tidesDays / MOON_PERIOD_DAYS) * Math.PI * 2);
+    const { bulgeAng, ampFactor, alignCos } = computeTidesBulge(moonAng);
+    const fastSpin = -(tidesDays * Math.PI * 2);
+    const relAng = (((bulgeAng - fastSpin) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    const hours = (relAng / (Math.PI * 2)) * 24;
+    const rawPct = Math.pow(Math.cos(relAng), 2) * 100;
+    const levelPct = Math.min(100, Math.round(rawPct * (showTidesSun ? (ampFactor / 1.45) : 1)));
+    return { hours, rawPct, levelPct, alignCos };
 }
 
 function drawEarthTidesView(ctx, w, h) {
@@ -1174,34 +1186,34 @@ function drawEarthTidesView(ctx, w, h) {
     const aOcean = meanOceanR + earthR * 0.23 * ampFactor;
     const bOcean = Math.max(earthR * 1.005, meanOceanR - earthR * 0.11 * ampFactor);
 
-    // Direction du Soleil si l'option Vives-eaux / Mortes-eaux est activée
+    // Rayons solaires parallèles fixes venant de la gauche si l'option Vives-eaux / Mortes-eaux est activée
     if (sunAng !== null) {
-        const sunDist = orbitR + Math.min(w, h) * 0.095;
-        const sx = cx + Math.cos(sunAng) * sunDist;
-        const sy = cy + Math.sin(sunAng) * sunDist;
+        const rayStartX = Math.max(12, cx - orbitR - 80);
+        const rayEndX = cx - orbitR - 18;
         ctx.save();
-        ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
-        ctx.lineWidth = 1.4;
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(sx, sy);
-        ctx.stroke();
-        ctx.setLineDash([]);
+        ctx.font = '600 10.5px Inter, sans-serif';
+        ctx.fillStyle = '#fbbf24';
+        ctx.textAlign = 'left';
+        ctx.fillText('☀ Rayons solaires', rayStartX, cy - earthR * 1.15 - 12);
 
-        const sGrad = ctx.createRadialGradient(sx, sy, 2, sx, sy, 16);
-        sGrad.addColorStop(0, '#fde047');
-        sGrad.addColorStop(0.5, 'rgba(251, 191, 36, 0.65)');
-        sGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
-        ctx.fillStyle = sGrad;
-        ctx.beginPath();
-        ctx.arc(sx, sy, 16, 0, Math.PI * 2);
-        ctx.fill();
+        const rayOffsets = [-0.95, -0.48, 0, 0.48, 0.95];
+        rayOffsets.forEach(factor => {
+            const ry = cy + factor * earthR * 1.15;
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.moveTo(rayStartX, ry);
+            ctx.lineTo(rayEndX, ry);
+            ctx.stroke();
 
-        ctx.font = '700 10.5px Inter, sans-serif';
-        ctx.fillStyle = '#fde047';
-        ctx.textAlign = 'center';
-        ctx.fillText('☀️ Soleil', sx, sy - 16);
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.8)';
+            ctx.beginPath();
+            ctx.moveTo(rayEndX, ry);
+            ctx.lineTo(rayEndX - 6, ry - 3);
+            ctx.lineTo(rayEndX - 6, ry + 3);
+            ctx.closePath();
+            ctx.fill();
+        });
         ctx.restore();
     }
 
@@ -1311,12 +1323,12 @@ function drawEarthTidesView(ctx, w, h) {
     ctx.arc(wx, wy, 3, 0, Math.PI * 2);
     ctx.fill();
 
-    // Étiquette en direct suivant la plage (positionnement radial continu, sans saut d'alignement)
+    // Étiquette en direct suivant la plage (positionnement radial continu, dégagée des libellés Marée haute/basse)
     ctx.font = '700 10.5px Inter, sans-serif';
     const beachLabel = '📍 Plage';
     const halfLabelW = ctx.measureText(beachLabel).width * 0.5;
-    const lx = cx + Math.cos(fastSpin) * (oceanRAtBeach + 14 + halfLabelW);
-    const ly = cy + Math.sin(fastSpin) * (oceanRAtBeach + 18);
+    const lx = cx + Math.cos(fastSpin) * (oceanRAtBeach + 26 + halfLabelW);
+    const ly = cy + Math.sin(fastSpin) * (oceanRAtBeach + 28);
     ctx.fillStyle = '#6ee7b7';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -2109,7 +2121,7 @@ function initEventListeners() {
     btnTidesPlay?.addEventListener('click', toggleEarthOrbit);
 
     const updateTidesPanelUI = () => {
-        const hours = ((tidesDays % 1) + 1) % 1 * 24;
+        const { hours, rawPct, levelPct, alignCos } = getTidesPanelMetrics();
         const hrs = Math.floor(hours);
         const mins = Math.floor((hours - hrs) * 60);
         const hourLabel = document.getElementById('tides-hour-label');
@@ -2117,13 +2129,7 @@ function initEventListeners() {
         const tidesSlider = document.getElementById('tides-hour-slider');
         if (tidesSlider) tidesSlider.value = hours.toFixed(1);
 
-        const moonAng = -((tidesDays / MOON_PERIOD_DAYS) * Math.PI * 2);
-        const { bulgeAng, ampFactor } = computeTidesBulge(moonAng);
-        const fastSpin = -(tidesDays * Math.PI * 2);
-        const rawPct = Math.pow(Math.cos(fastSpin - bulgeAng), 2) * 100;
-        const levelPct = Math.min(100, Math.round(rawPct * (showTidesSun ? (ampFactor / 1.45) : 1)));
         const isHigh = rawPct >= 50;
-
         const statusBadge = document.getElementById('tides-status-badge');
         if (statusBadge) {
             statusBadge.textContent = isHigh ? 'Marée haute' : 'Marée basse';
@@ -2131,6 +2137,19 @@ function initEventListeners() {
         }
         const heightBar = document.getElementById('tides-height-bar');
         if (heightBar) heightBar.style.width = `${Math.max(8, levelPct)}%`;
+
+        if (showTidesSun && tidesSunRegime) {
+            if (alignCos >= 0.72) {
+                tidesSunRegime.textContent = 'Vives-eaux (alignés)';
+                tidesSunRegime.className = 'font-semibold text-amber-300';
+            } else if (alignCos <= 0.3) {
+                tidesSunRegime.textContent = 'Mortes-eaux (à 90°)';
+                tidesSunRegime.className = 'font-semibold text-cyan-300';
+            } else {
+                tidesSunRegime.textContent = 'Intermédiaire';
+                tidesSunRegime.className = 'font-semibold text-slate-200';
+            }
+        }
     };
 
     const btnTidesSun = document.getElementById('btn-tides-sun');
@@ -2153,14 +2172,20 @@ function initEventListeners() {
 
     document.querySelectorAll('.tides-sun-preset').forEach(btn => {
         btn.addEventListener('click', () => {
-            tidesSunOffsetDeg = Number(btn.dataset.sunOffset);
+            const offsetDeg = Number(btn.dataset.sunOffset);
             document.querySelectorAll('.tides-sun-preset').forEach(b => {
-                b.className = Number(b.dataset.sunOffset) === tidesSunOffsetDeg ? activeSunPresetCls : inactiveSunPresetCls;
+                b.className = Number(b.dataset.sunOffset) === offsetDeg ? activeSunPresetCls : inactiveSunPresetCls;
             });
-            if (tidesSunRegime) {
-                tidesSunRegime.textContent = tidesSunOffsetDeg === 0 ? 'Vives-eaux (alignés)' : 'Mortes-eaux (à 90°)';
-                tidesSunRegime.className = tidesSunOffsetDeg === 0 ? 'font-semibold text-amber-300' : 'font-semibold text-cyan-300';
-            }
+            // Déplacer la Lune par rapport au Soleil fixe à gauche (0° = alignée à gauche, 90° = en haut)
+            const currentHour = getTidesPanelMetrics().hours;
+            const targetMoonFrac = offsetDeg === 0 ? 0.5 : 0.25;
+            tidesDays = MOON_PERIOD_DAYS * targetMoonFrac;
+            const newMoonAng = -((tidesDays / MOON_PERIOD_DAYS) * Math.PI * 2);
+            const { bulgeAng } = computeTidesBulge(newMoonAng);
+            const targetSpin = bulgeAng - (currentHour / 24) * Math.PI * 2;
+            const baseSpin = -(tidesDays * Math.PI * 2);
+            const deltaDays = (((baseSpin - targetSpin) / (Math.PI * 2)) % 1 + 1) % 1;
+            tidesDays = Math.floor(tidesDays) + deltaDays;
             updateTidesPanelUI();
         });
     });
@@ -2349,26 +2374,7 @@ function animate(timestamp) {
                 if (orbitSlider) orbitSlider.value = Math.floor(earthDayOfYear);
                 updateEarthFocusUI();
                 if (earthViewMode === 'tides') {
-                    const hours = (((tidesDays % 1) + 1) % 1) * 24;
-                    const hrs = Math.floor(hours);
-                    const mins = Math.floor((hours - hrs) * 60);
-                    const hourLabel = document.getElementById('tides-hour-label');
-                    if (hourLabel) hourLabel.textContent = `${String(hrs).padStart(2, '0')} h ${String(mins).padStart(2, '0')}`;
-                    const tidesSlider = document.getElementById('tides-hour-slider');
-                    if (tidesSlider) tidesSlider.value = hours.toFixed(1);
-                    const moonAng = -((tidesDays / MOON_PERIOD_DAYS) * Math.PI * 2);
-                    const { bulgeAng, ampFactor } = computeTidesBulge(moonAng);
-                    const fastSpin = -(tidesDays * Math.PI * 2);
-                    const rawPct = Math.pow(Math.cos(fastSpin - bulgeAng), 2) * 100;
-                    const levelPct = Math.min(100, Math.round(rawPct * (showTidesSun ? (ampFactor / 1.45) : 1)));
-                    const isHigh = rawPct >= 50;
-                    const statusBadge = document.getElementById('tides-status-badge');
-                    if (statusBadge) {
-                        statusBadge.textContent = isHigh ? 'Marée haute' : 'Marée basse';
-                        statusBadge.className = isHigh ? 'text-xs font-semibold text-amber-300' : 'text-xs font-semibold text-slate-300';
-                    }
-                    const heightBar = document.getElementById('tides-height-bar');
-                    if (heightBar) heightBar.style.width = `${Math.max(8, levelPct)}%`;
+                    updateTidesPanelUI();
                 }
             }
         }
